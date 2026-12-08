@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<link rel="icon" type="image/x-icon" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/favicon.ico">
+<title>Sri Sankara Arts and Science College</title>
+
+<!--CSS Start-->
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/style.css" />
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/ddsmoothmenu.css" />
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/nivo-slider.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/owl.carousel.css" />
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/datepicker.css" />
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/smk-accordion.css" />
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/jquery.fancybox.css" />
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/jquery.mmenu.all.css" type="text/css">
+
+<!--Responsive CSS-->
+<link rel="stylesheet" href="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/media.css" />
+
+<script>(function(html){html.className = html.className.replace(/\bno-js\b/,'js')})(document.documentElement);</script>
+<title>Sankara College &#8211; Just another WordPress site</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="Sankara College &raquo; Feed" href="https://www.sankaracollege.edu.in/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Sankara College &raquo; Comments Feed" href="https://www.sankaracollege.edu.in/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.sankaracollege.edu.in/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.sankaracollege.edu.in%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.sankaracollege.edu.in/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.sankaracollege.edu.in%2F&#038;format=xml" />
+<style id='wp-img-auto-sizes-contain-inline-css'>
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.sankaracollege.edu.in/wp-includes/css/dist/block-library/style.min.css?ver=6.9.12' media='all' />
+
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='contact-form-7-css' href='https://www.sankaracollege.edu.in/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.1.5' media='all' />
+<link rel='stylesheet' id='spam-protect-for-contact-form7-css' href='https://www.sankaracollege.edu.in/wp-content/plugins/wp-contact-form-7-spam-blocker/frontend/css/spam-protect-for-contact-form7.css?ver=1.0.0' media='all' />
+<link rel='stylesheet' id='pmfcf-sweetalert2-style-css' href='https://www.sankaracollege.edu.in/wp-content/plugins/popup-message-contact-form-7/css/sweetalert2.min.css?ver=6.9.12' media='all' />
+<link rel='stylesheet' id='pmfcf-style-css' href='https://www.sankaracollege.edu.in/wp-content/plugins/popup-message-contact-form-7/css/style.css?ver=6.9.12' media='all' />
+<link rel='stylesheet' id='twentyseventeen-fonts-css' href='https://fonts.googleapis.com/css?family=Libre+Franklin%3A300%2C300i%2C400%2C400i%2C600%2C600i%2C800%2C800i&#038;subset=latin%2Clatin-ext&#038;display=fallback' media='all' />
+<link rel='stylesheet' id='twentyseventeen-style-css' href='https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/style.css?ver=20190507' media='all' />
+<link rel='stylesheet' id='twentyseventeen-block-style-css' href='https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/css/blocks.css?ver=20190105' media='all' />
+<script src="https://www.sankaracollege.edu.in/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-content/plugins/wp-contact-form-7-spam-blocker/frontend/js/spam-protect-for-contact-form7.js?ver=1.0.0" id="spam-protect-for-contact-form7-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-content/plugins/popup-message-contact-form-7/js/popupscript.js?ver=6.9.12" id="pmfcf-script-popupscript-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-content/plugins/popup-message-contact-form-7/js/sweetalert2.all.min.js?ver=6.9.12" id="pmfcf-script-sweetalert2-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-content/plugins/popup-message-contact-form-7/js/jscolor.js?ver=6.9.12" id="pmfcf-jscolor-js"></script>
+<link rel="https://api.w.org/" href="https://www.sankaracollege.edu.in/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.sankaracollege.edu.in/wp-json/wp/v2/pages/7" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.sankaracollege.edu.in/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.9.12" />
+<link rel="canonical" href="https://www.sankaracollege.edu.in/" />
+<link rel='shortlink' href='https://www.sankaracollege.edu.in/' />
+<style>.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>				<style type="text/css" id="c4wp-checkout-css">
+					.woocommerce-checkout .c4wp_captcha_field {
+						margin-bottom: 10px;
+						margin-top: 15px;
+						position: relative;
+						display: inline-block;
+					}
+				</style>
+							<style type="text/css" id="c4wp-v3-lp-form-css">
+				.login #login, .login #lostpasswordform {
+					min-width: 350px !important;
+				}
+				.wpforms-field-c4wp iframe {
+					width: 100% !important;
+				}
+			</style>
+			
+<!--Common Script-->
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/respond.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/html5.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery-1.9.1.min.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.sticky.js"></script>
+<style>
+    span.wpcf7-not-valid-tip { font-size:13px!important; line-height: 18px;float:left;}
+</style>
+</head>
+<body>
+
+<div id="page">
+<!--header starts-->
+<header>
+<div class="top-head">
+<div class="row">
+	<div id="smoothmenu" class="ddsmoothmenu">  
+	<ul id="menu-main-menu" class="menu"><li id="menu-item-30" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-7 current_page_item menu-item-30"><a href="https://www.sankaracollege.edu.in/" aria-current="page">Home</a></li>
+<li id="menu-item-108" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-108"><a href="https://www.sankaracollege.edu.in/about-us/">About Us<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-110" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-110"><a href="https://www.sankaracollege.edu.in/about-us/history/">History</a></li>
+	<li id="menu-item-115" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-115"><a href="https://www.sankaracollege.edu.in/about-us/vision-and-mission/">Vision and Mission</a></li>
+	<li id="menu-item-465" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-465"><a href="https://www.sankaracollege.edu.in/about-us/management-commitee/">Management Commitee</a></li>
+	<li id="menu-item-116" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-116"><a href="https://www.sankaracollege.edu.in/about-us/academic-council/">Academic Council</a></li>
+	<li id="menu-item-113" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-113"><a href="https://www.sankaracollege.edu.in/about-us/statutory-bodies-under-autonomous-scheme/">Governing Body</a></li>
+	<li id="menu-item-4869" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4869"><a href="https://www.sankaracollege.edu.in/about-us/finance-committee/">Finance  Committee</a></li>
+	<li id="menu-item-4901" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4901"><a href="https://www.sankaracollege.edu.in/about-us/external-evaluation-committee/">External Evaluation Committee</a></li>
+	<li id="menu-item-109" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-109"><a href="https://www.sankaracollege.edu.in/about-us/approvals-and-recognitions/">Approvals and Recognitions</a></li>
+	<li id="menu-item-114" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-114"><a href="https://www.sankaracollege.edu.in/about-us/the-campus/">The Campus</a></li>
+	<li id="menu-item-112" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-112"><a href="https://www.sankaracollege.edu.in/about-us/special-features/">Special Features</a></li>
+	<li id="menu-item-4838" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4838"><a href="https://www.sankaracollege.edu.in/about-us/non-statutory-bodies-under-autonomous-scheme/">NON STATUTORY BODIES UNDER AUTONOMOUS SCHEME</a></li>
+</ul>
+</li>
+<li id="menu-item-331" class="dept-wid menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-331"><a href="https://www.sankaracollege.edu.in/departments/">Departments<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-332" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-332"><a href="https://www.sankaracollege.edu.in/departments/biochemistry/">Department of Biochemistry</a></li>
+	<li id="menu-item-333" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-333"><a href="https://www.sankaracollege.edu.in/departments/biotechnology/">Department of BioTechnology</a></li>
+	<li id="menu-item-334" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-334"><a href="https://www.sankaracollege.edu.in/departments/business-administration/">Department of Business Administration</a></li>
+	<li id="menu-item-335" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-335"><a href="https://www.sankaracollege.edu.in/departments/chemistry/">Department of Chemistry</a></li>
+	<li id="menu-item-336" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-336"><a href="https://www.sankaracollege.edu.in/departments/commerce/">Department of Commerce</a></li>
+	<li id="menu-item-337" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-337"><a href="https://www.sankaracollege.edu.in/departments/computer-science/">Department of Computer Science</a></li>
+	<li id="menu-item-338" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-338"><a href="https://www.sankaracollege.edu.in/departments/english/">Department of English</a></li>
+	<li id="menu-item-339" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-339"><a href="https://www.sankaracollege.edu.in/departments/mathematics/">Department of Mathematics</a></li>
+	<li id="menu-item-340" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-340"><a href="https://www.sankaracollege.edu.in/departments/micro-biology/">Department of Micro Biology</a></li>
+	<li id="menu-item-341" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-341"><a href="https://www.sankaracollege.edu.in/departments/physical-education/">Department of Physical Education</a></li>
+	<li id="menu-item-342" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-342"><a href="https://www.sankaracollege.edu.in/departments/physics/">Department of Physics</a></li>
+	<li id="menu-item-343" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-343"><a href="https://www.sankaracollege.edu.in/departments/sanskrit/">Department of Sanskrit</a></li>
+	<li id="menu-item-344" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-344"><a href="https://www.sankaracollege.edu.in/departments/tamil/">Department of Tamil</a></li>
+	<li id="menu-item-345" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-345"><a href="https://www.sankaracollege.edu.in/departments/iqac/">Internal Quality Assurance Cell (IQAC)</a></li>
+	<li id="menu-item-346" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-346"><a href="https://www.sankaracollege.edu.in/departments/library/">Library</a></li>
+</ul>
+</li>
+<li id="menu-item-141" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-141"><a href="https://www.sankaracollege.edu.in/courses/">Courses<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-143" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-143"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/">Under Graduate<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-581" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-581"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-a-english/">B.A ENGLISH</a></li>
+		<li id="menu-item-580" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-580"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-a-tamil/">B.A TAMIL</a></li>
+		<li id="menu-item-579" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-579"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-com/">B.Com</a></li>
+		<li id="menu-item-578" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-578"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-biochemistry/">B.Sc Biochemistry</a></li>
+		<li id="menu-item-577" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-577"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-biotechnology/">B.Sc Biotechnology</a></li>
+		<li id="menu-item-576" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-576"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-computer-science/">B.Sc Computer Science</a></li>
+		<li id="menu-item-575" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-575"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-maths/">B.Sc MATHS</a></li>
+		<li id="menu-item-574" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-574"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-microbiology/">B.Sc Microbiology</a></li>
+		<li id="menu-item-573" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-573"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-physics/">B.Sc Physics</a></li>
+		<li id="menu-item-572" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-572"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/bba/">BBA</a></li>
+		<li id="menu-item-571" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-571"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/bca/">BCA</a></li>
+	</ul>
+</li>
+	<li id="menu-item-142" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-142"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/">Post Graduate<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-611" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-611"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-com/">M COM</a></li>
+		<li id="menu-item-610" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-610"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-a-english/">M.A ENGLISH</a></li>
+		<li id="menu-item-609" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-609"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-a-tamil/">M.A Tamil</a></li>
+		<li id="menu-item-608" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-608"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-applied-microbiology/">M.Sc Applied Microbiology</a></li>
+		<li id="menu-item-607" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-607"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-biochemistry/">M.Sc Biochemistry</a></li>
+		<li id="menu-item-606" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-606"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-biotechnology/">M.Sc Biotechnology</a></li>
+		<li id="menu-item-605" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-605"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-computer-science/">M.Sc Computer Science</a></li>
+		<li id="menu-item-604" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-604"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-computer-science-technology/">M.Sc Computer Science &#038; Technology</a></li>
+		<li id="menu-item-603" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-603"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-maths/">M.SC MATHS</a></li>
+		<li id="menu-item-602" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-602"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/mba/">MBA</a></li>
+		<li id="menu-item-4684" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4684"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-physics/">M.Sc PHYSICS</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-137" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-137"><a href="https://www.sankaracollege.edu.in/admission/">Admission<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-138" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-138"><a href="https://www.sankaracollege.edu.in/admission/admission-procedure/">Admission Procedure</a></li>
+	<li id="menu-item-140" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-140"><a href="https://www.sankaracollege.edu.in/admission/fee-structure/">Fee Structure</a></li>
+	<li id="menu-item-139" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-139"><a href="https://www.sankaracollege.edu.in/admission/download-applications/">Download Applications</a></li>
+	<li id="menu-item-3213" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3213"><a href="https://www.sankaracollege.edu.in/admission/online-admission/">Online Admission Registration</a></li>
+	<li id="menu-item-4007" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4007"><a href="https://www.sankaracollege.edu.in/admission/minutes-of-the-admission-committee-meetings/">Minutes of the Admission Committee</a></li>
+</ul>
+</li>
+<li id="menu-item-522" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-522"><a href="https://www.sankaracollege.edu.in/activities/">Activities<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-528" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-528"><a href="https://www.sankaracollege.edu.in/activities/nss/">NSS</a></li>
+	<li id="menu-item-525" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-525"><a href="https://www.sankaracollege.edu.in/activities/co-curricular/">Co-Curricular</a></li>
+	<li id="menu-item-527" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-527"><a href="https://www.sankaracollege.edu.in/activities/extra-curricular/">Extra-Curricular</a></li>
+	<li id="menu-item-523" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-523"><a href="https://www.sankaracollege.edu.in/activities/alumni/">Alumni</a></li>
+	<li id="menu-item-536" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-536"><a href="https://www.sankaracollege.edu.in/activities/placement-cell/">Placement Cell</a></li>
+	<li id="menu-item-524" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-524"><a href="https://www.sankaracollege.edu.in/activities/anti-ragging-committee/">Anti Ragging Committee</a></li>
+	<li id="menu-item-530" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-530"><a href="https://www.sankaracollege.edu.in/activities/srushti-enactus/">Srushti Enactus<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-3184" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3184"><a href="https://www.sankaracollege.edu.in/activities/srushti-enactus/srushti-enactus-events/">Srushti Enactus Events</a></li>
+	</ul>
+</li>
+	<li id="menu-item-529" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-529"><a href="https://www.sankaracollege.edu.in/activities/sankara-society/">Sankara Society</a></li>
+	<li id="menu-item-748" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-748"><a>Community College<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-747" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-747"><a href="https://www.sankaracollege.edu.in/activities/community-college/2016-2017/">2016 – 2017</a></li>
+		<li id="menu-item-746" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-746"><a href="https://www.sankaracollege.edu.in/activities/community-college/2017-2018/">2017 – 2018</a></li>
+		<li id="menu-item-745" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-745"><a href="https://www.sankaracollege.edu.in/activities/community-college/2018-2019/">2018 – 2019</a></li>
+		<li id="menu-item-744" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-744"><a href="https://www.sankaracollege.edu.in/activities/community-college/2019-2020/">2019 – 2020</a></li>
+	</ul>
+</li>
+	<li id="menu-item-6943" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6943"><a href="https://www.sankaracollege.edu.in/activities/student-grievance-redressal-committee/">STUDENT GRIEVANCE REDRESSAL COMMITTEE</a></li>
+	<li id="menu-item-7692" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7692"><a href="https://www.sankaracollege.edu.in/activities/gender-sensitization-against-sexual-harrassment/">Gender Sensitization Against Sexual Harrassment</a></li>
+</ul>
+</li>
+<li id="menu-item-133" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-133"><a href="https://www.sankaracollege.edu.in/academics/">Academics<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-136" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-136"><a href="https://www.sankaracollege.edu.in/academics/regulations/">Regulations</a></li>
+	<li id="menu-item-134" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-134"><a href="https://www.sankaracollege.edu.in/academics/colloborative-programme/">Colloborative Programme</a></li>
+	<li id="menu-item-135" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-135"><a href="https://www.sankaracollege.edu.in/academics/academic-calendar/">Academic Calendar</a></li>
+	<li id="menu-item-5112" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5112"><a href="https://www.sankaracollege.edu.in/academics/publications/">Publications</a></li>
+</ul>
+</li>
+<li id="menu-item-164" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-164"><a href="https://www.sankaracollege.edu.in/media/">Media<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-168" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-168"><a href="https://www.sankaracollege.edu.in/media/news/">News</a></li>
+	<li id="menu-item-167" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-167"><a href="https://www.sankaracollege.edu.in/media/events/">Events</a></li>
+	<li id="menu-item-166" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-166"><a href="https://www.sankaracollege.edu.in/media/conference-seminars/">Conference Seminars</a></li>
+	<li id="menu-item-165" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-165"><a href="https://www.sankaracollege.edu.in/media/archives/">Archives</a></li>
+	<li id="menu-item-169" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-169"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/">Radio Enabled Learning<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-2578" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2578"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/radio-enabled-learning/">Radio Enabled Learning</a></li>
+		<li id="menu-item-2577" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2577"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-1/">Chapter 1</a></li>
+		<li id="menu-item-2576" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2576"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-2/">Chapter 2</a></li>
+		<li id="menu-item-2575" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2575"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-3/">Chapter 3</a></li>
+		<li id="menu-item-2574" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2574"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-4/">Chapter 4</a></li>
+		<li id="menu-item-2573" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2573"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-5/">Chapter 5</a></li>
+		<li id="menu-item-2572" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2572"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-6/">Chapter 6</a></li>
+		<li id="menu-item-2571" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2571"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-7/">Chapter 7</a></li>
+		<li id="menu-item-2570" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2570"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-8/">Chapter 8</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-170" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-170"><a href="https://www.sankaracollege.edu.in/nirf/">NIRF<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li id="menu-item-3960" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3960"><a target="_blank" href="https://www.sankaracollege.edu.in/nirf/aicte/">AICTE MANDATORY DISCLOSURE</a></li>
+	<li id="menu-item-679" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-679"><a href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/FULL-REPORT-2018-2018.pdf">College<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-7785" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7785"><a href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/FULL-REPORT-2018-2018.pdf">NIRF College 2018 &#8211; 2019</a></li>
+		<li id="menu-item-7786" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7786"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2021/03/Sri-Sankara-Arts-Science-College20210308-.pdf">NIRF College &#8211; 2021</a></li>
+		<li id="menu-item-5238" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5238"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2022/03/NIRF-College-2020-2021.pdf">NIRF College &#8211; 2022</a></li>
+		<li id="menu-item-5873" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5873"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2023/02/NIRF-22.pdf%20NIRF%20College%20-%202023">NIRF College &#8211; 2023</a></li>
+		<li id="menu-item-6797" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6797"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2024/03/Sri-Sankara-Arts-and-Science-College-NIRF-college-2024.pdf">NIRF College &#8211; 2024</a></li>
+		<li id="menu-item-7769" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7769"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2025/02/NIRF-Sri-Sankara-Arts-and-Science-College20250110-.pdf">NIRF College &#8211; 2025</a></li>
+		<li id="menu-item-8369" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8369"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2026/04/Sri-Sankara-Arts-and-Science-College2026-1.pdf">NIRF College &#8211; 2026</a></li>
+	</ul>
+</li>
+	<li id="menu-item-681" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-681"><a target="_blank" href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/OVERALL-FULL-REPORT-2018-2019.pdf">Overall<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-7788" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7788"><a href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/OVERALL-FULL-REPORT-2018-2019.pdf">NIRF Overall 2018 &#8211; 2019</a></li>
+		<li id="menu-item-7787" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7787"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2021/03/Sri-Sankara-Arts-Science-College20210308-1-Overall-1.pdf">NIRF Overall &#8211; 2021</a></li>
+		<li id="menu-item-5239" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5239"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2022/03/NIRF-Overall-2020-2021.pdf">NIRF Overall &#8211; 2022</a></li>
+		<li id="menu-item-5875" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5875"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2023/02/NIRF-Overall-22.pdf">NIRF Overall &#8211; 2023</a></li>
+		<li id="menu-item-6798" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6798"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2024/03/Sri-Sankara-Arts-and-Science-College-NIRF-Overall-2024.pdf">NIRF Overall &#8211; 2024</a></li>
+		<li id="menu-item-7767" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7767"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2025/02/NIRF-Sri-Sankara-Arts-and-Science-College20250110-Overall-.pdf">NIRF Overall &#8211; 2025</a></li>
+		<li id="menu-item-8367" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8367"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2026/04/Sri-Sankara-Arts-and-Science-College-Overall2026-1.pdf">NIRF Overall &#8211; 2026</a></li>
+	</ul>
+</li>
+	<li id="menu-item-834" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-834"><a target="_blank" href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/ARIIA.pdf">ARIIA</a></li>
+	<li id="menu-item-3799" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3799"><a href="https://www.sankaracollege.edu.in/nirf/nisp/">NISP</a></li>
+	<li id="menu-item-174" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-174"><a href="https://www.sankaracollege.edu.in/nirf/iqac/">IQAC<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-877" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-877"><a href="https://www.sankaracollege.edu.in/nirf/iqac/iqac-members/">IQAC Members</a></li>
+		<li id="menu-item-876" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-876"><a href="https://www.sankaracollege.edu.in/nirf/iqac/iqac-events/">IQAC Events</a></li>
+		<li id="menu-item-4400" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4400"><a href="https://www.sankaracollege.edu.in/nirf/iqac/minutes-of-the-internal-quality-assurance-cell-iqac-committee/">Minutes of the Internal Quality Assurance Cell  (IQAC)</a></li>
+		<li id="menu-item-874" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-874"><a href="https://www.sankaracollege.edu.in/nirf/iqac/minutes-of-meetings-and-action-taken-report/">Minutes of Meetings and Action Taken Report</a></li>
+		<li id="menu-item-875" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-875"><a href="https://www.sankaracollege.edu.in/nirf/iqac/aqar-reports/">AQAR Reports</a></li>
+		<li id="menu-item-922" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-922"><a href="https://www.sankaracollege.edu.in/nirf/iqac/feedbacks-on-institution/">Feedbacks on Institution</a></li>
+		<li id="menu-item-921" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-921"><a href="https://www.sankaracollege.edu.in/nirf/iqac/feedback-on-curriculum/">Feedback on Curriculum</a></li>
+		<li id="menu-item-920" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-920"><a href="https://www.sankaracollege.edu.in/nirf/iqac/student-satisfaction-survey/">Student Satisfaction Survey</a></li>
+		<li id="menu-item-919" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-919"><a href="https://www.sankaracollege.edu.in/nirf/iqac/po-pso-co-pso-co-matrix/">PO/PSO/CO/PSO-CO Matrix</a></li>
+		<li id="menu-item-3796" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3796"><a href="https://www.sankaracollege.edu.in/nirf/iqac/maintenance-policy/">Maintenance Policy</a></li>
+		<li id="menu-item-3795" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3795"><a href="https://www.sankaracollege.edu.in/nirf/iqac/institutional-distinctiveness/">Institutional Distinctiveness</a></li>
+		<li id="menu-item-963" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-963"><a target="_blank" href="https://www.sankaracollege.edu.in/wp-content/uploads/2020/12/Best_Practices_-_2019-20.pdf">Best Practices</a></li>
+		<li id="menu-item-4750" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4750"><a href="https://www.sankaracollege.edu.in/nirf/iqac/external-peer-team-members/">External Peer Team Members</a></li>
+		<li id="menu-item-4752" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4752"><a href="https://www.sankaracollege.edu.in/nirf/iqac/report-of-the-external-peer-team/">Report of the External Peer Team</a></li>
+	</ul>
+</li>
+	<li id="menu-item-4774" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-4774"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/">MANDATORY DISCLOSURE<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li id="menu-item-4301" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4301"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-planning-and-evaluation-committee/">Planning and Evaluation Committee</a></li>
+		<li id="menu-item-4206" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4206"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/grievance-redressal-committee/">Grievance Redressal Committee</a></li>
+		<li id="menu-item-4412" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4412"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-examination-committee/">Examination Committee</a></li>
+		<li id="menu-item-4139" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4139"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-student-welfare-committee/">Student Welfare Committee</a></li>
+		<li id="menu-item-4192" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4192"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/sexual-harassment-cell-for-women/">Gender Sensitization Against Sexual Harrassment</a></li>
+		<li id="menu-item-4088" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4088"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-extra-curricular-committee-meeting/">Extra Curricular Committee Meeting</a></li>
+		<li id="menu-item-4298" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4298"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/academic-audit-committee/">Internal Academic and Administrative Audit</a></li>
+		<li id="menu-item-4794" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4794"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/finance-committee/">Finance Committee</a></li>
+		<li id="menu-item-4817" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4817"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/academic-council-meetings/">Academic Council Meetings</a></li>
+		<li id="menu-item-4824" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4824"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-governing-body/">Minutes of the Governing Body</a></li>
+		<li id="menu-item-4846" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4846"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/undertaking-uploaded-on-college-website/">Undertaking Uploaded on College Website</a></li>
+	</ul>
+</li>
+	<li id="menu-item-822" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-822"><a target="_blank" href="http://www.sankaracollege.net/coe/">COE</a></li>
+	<li id="menu-item-5389" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5389"><a href="https://www.sankaracollege.edu.in/nirf/online-grievance-redressal-mechanism/">GRIEVANCE REDRESSAL MECHANISM</a></li>
+</ul>
+</li>
+<li id="menu-item-38" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-38"><a href="https://www.sankaracollege.edu.in/gallery/">Gallery</a></li>
+<li id="menu-item-35" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-35"><a href="https://www.sankaracollege.edu.in/contact-us/">Contact Us</a></li>
+</ul>	</div>
+</div>
+</div>
+<div class="m-menu"><a href="#mobNav"><div><span></span> <span></span><span></span></div></a></div>
+</header>
+<!--header ends-->
+
+<div class="logo-pad">
+<div class="row">
+	<div class="logo"><a href="https://www.sankaracollege.edu.in/"><img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/logo.png" title="Sri Sankara Arts and Science College" alt="Sri Sankara Arts and Science College"></a></div>
+	<div class="logo-rht">
+	<ul>
+				<li><a href="javascript:void(0);" >
+			 <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/naac-img.png"></a>
+		</li>
+				<li><a href="javascript:void(0);" >
+			 <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/iso-img.png"></a>
+		</li>
+				<li><a href="javascript:void(0);" >
+			 <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/swamiji-img1.png"></a>
+		</li>
+				<li><a href="javascript:void(0);" >
+			 <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/swamiji-img4.png"></a>
+		</li>
+				<li><a href="javascript:void(0);" >
+			 <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/swamiji-img3.png"></a>
+		</li>
+				<li><a href="javascript:void(0);" >
+			 <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/swamiji-img2.png"></a>
+		</li>
+			</ul>
+	</div>
+</div>
+</div>	
+
+<!--quick news-->
+<section class="scroll-quick-news">
+    <div class="row1">
+        <div class="quick-news">
+            <ul>
+            <!--<li><a href="http://www.sankaracollege.edu.in/courses/under-graduate/b-a-english/">Commencement of classes for all first year UG courses on 24.6.2024</a></li>-->
+            <!--<li><a target="_blank" href="https://www.sankaracollege.edu.in/admission/download-applications/">Admissions open for the academic year 2026-2027</a></li>-->
+            <li><a target="_blank" href="https://www.sankaracollege.edu.in/wp-content/uploads/2024/06/antiragging-information.pdf" class="blink_me">National Ragging Prevention Programme</a></li>
+            </ul>
+            
+            <marquee width="auto" height="30" onmouseover="this.setAttribute('scrollamount', 0, 0);this.stop();"
+                onmouseout="this.setAttribute('scrollamount', 5, 0);this.start();" scrollamount="5" direction="left">
+                 <ul>
+                <li><a target="_blank" href="https://www.sankaracollege.edu.in/admission/download-applications/">Admissions open for the academic year 2026-2027</a></li>
+                <li><a target="_blank" href="https://ntf.education.gov.in">Constitution of National Task Force to address the mental health concerns of students and prevent the commission of suicides in HEls - https://ntf.education.gov.in</a></li>
+                </ul>
+            </marquee>
+           
+            <!--<marquee width="auto" height="30" onmouseover="this.setAttribute('scrollamount', 0, 0);this.stop();"-->
+            <!--    onmouseout="this.setAttribute('scrollamount', 5, 0);this.start();" scrollamount="5" direction="left">-->
+                
+            <!--</marquee>-->
+           
+            <!--<marquee width="100%" height="30" onmouseover="this.setAttribute('scrollamount', 0, 0);this.stop();"
+                onmouseout="this.setAttribute('scrollamount', 5, 0);this.start();" scrollamount="5" direction="left">
+                <a target="_blank" href="javascript:void(0);">Commencement of classes for all first year UG courses on 24.6.2024</a>
+            </marquee>-->
+        </div>
+    </div>
+</section>
+<div id="primary" class="content-area">
+	<main id="main" class="site-main" role="main">
+
+		
+<!-- banner starts -->
+<div class="hm-slider">
+    <div id="slider" class="nivoSlider">
+	        <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2021/03/IMG-20210301-WA0002-1-new.jpg" alt="" />    
+	        <img src="https://www.sankaracollege.edu.in//wp-content/uploads/2020/05/banner.jpg" alt="" />    
+	        <img src="https://www.sankaracollege.edu.in//wp-content/uploads/2020/05/banner3.jpg" alt="" />    
+	        <img src="https://www.sankaracollege.edu.in//wp-content/uploads/2020/05/banner2.jpg" alt="" />    
+	        <img src="https://www.sankaracollege.edu.in//wp-content/uploads/2020/05/banner5.jpg" alt="" />    
+	        <img src="https://www.sankaracollege.edu.in//wp-content/uploads/2020/05/banner4.jpg" alt="" />    
+			
+    </div>
+    <!-- <div class="row">
+        <div class="cap-wid">
+            <div class="hm-caption">
+                           </div>
+        </div>
+    </div> -->
+    
+    <div class="row">
+    	<div class="cap-wid app-btns">
+        	<a href="https://www.sankaracollege.edu.in/admission/online-admission/"><img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/adm-ico.png"> Apply on line Portal</a>
+        	<a href="https://www.sankaracollege.edu.in/admission/examination-account/"><img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/exam-ico.png"> Examination Account</a>
+        </div>
+    </div>
+</div>
+<!-- banner ends -->
+
+
+<div class="facility-hm">
+    <div class="row">
+        <ul>        
+                    <li>
+            <a href="https://www.sankaracollege.edu.in//courses/under-graduate/b-a-english/">
+                <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/course-ico.png">
+                <div class="fac-txt">
+                    <h3>Courses</h3>
+                    <span>Read More</span>
+                </div>
+            </a>
+            </li>
+		            <li>
+            <a href="https://www.sankaracollege.edu.in//admission/admission-procedure/">
+                <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/admission-ico.png">
+                <div class="fac-txt">
+                    <h3>Admission</h3>
+                    <span>Read More</span>
+                </div>
+            </a>
+            </li>
+		            <li>
+            <a href="https://www.sankaracollege.edu.in//activities/nss/">
+                <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/activities-ico.png">
+                <div class="fac-txt">
+                    <h3>Activities</h3>
+                    <span>Read More</span>
+                </div>
+            </a>
+            </li>
+		            <li>
+            <a href="https://www.sankaracollege.edu.in//academics/regulations/">
+                <img src="https://www.sankaracollege.edu.in/wp-content/uploads/2020/05/academics-ico.png">
+                <div class="fac-txt">
+                    <h3>Academics</h3>
+                    <span>Read More</span>
+                </div>
+            </a>
+            </li>
+		        </ul>
+    </div>
+</div>
+
+
+<div class="welcome-pad">
+    <div class="fullwid">
+        <div class="wel-lft">
+            <img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/wel-img.jpg">
+            <div class="wel-caption">
+            <h1><span>Welcome to</span>Sankara College</h1>
+<p>Kancheepuram, one of the Seven Mokshapuris has been blessed by the great Ascetic Preceptor Lord Sankara, in the guise of Sri Sankara Baghavdapada who had established the Sarvgna Peeta to foster Sanadhana Dharma.</p>
+<p><a href="https://www.sankaracollege.edu.in//about-us/history/">View More</a></p>
+                
+            </div>
+        </div>
+        <div class="wel-rht">
+            <div class="awar-img">
+                <img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/awarness-img.jpg">
+            </div>
+            <p>District collector gives Prize in World Consumer awareness day</p>
+            <a href="https://www.sankaracollege.edu.in/media/events/">Read More</a>
+        </div>
+    </div>
+</div>
+
+<div class="latest-news">
+    <div class="row">
+        <h1>Latest News & Events </h1>
+        <div class="owl-carousel" id="latest-news">
+                    <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/fire-safety-awareness-program/">
+                    <h2>01</h2>
+                    <!-- <p>Fire Safety Awareness Program</p> -->
+                    <p>Fire Safety Awareness Program</p>
+                    
+                                        <span>24 Jun 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/%e0%ae%9a%e0%ae%99%e0%af%8d%e0%ae%95%e0%ae%b0%e0%ae%be-%e0%ae%95%e0%ae%b2%e0%af%8d%e0%ae%b2%e0%af%82%e0%ae%b0%e0%ae%bf%e0%ae%af%e0%ae%bf%e0%ae%b2%e0%af%8d-%e0%ae%b5%e0%af%87%e0%ae%b2%e0%af%88%e0%ae%b5/">
+                    <h2>02</h2>
+                    <!-- <p>சங்கரா கல்லூரியில் வேலைவாய்ப்பு முகாம்</p> -->
+                    <p>சங்கரா கல்லூரியில் வேலைவாய்ப்பு முகாம்</p>
+                    
+                                        <span>14 Jun 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/%e0%ae%b8%e0%af%8d%e0%ae%b0%e0%af%80-%e0%ae%9a%e0%ae%99%e0%af%8d%e0%ae%95%e0%ae%b0%e0%ae%be-%e0%ae%95%e0%ae%b2%e0%af%88-%e0%ae%ae%e0%ae%b1%e0%af%8d%e0%ae%b1%e0%af%81%e0%ae%ae%e0%af%8d-%e0%ae%85-4/">
+                    <h2>03</h2>
+                    <!-- <p>ஸ்ரீ சங்கரா கலை மற்றும் அறிவியல் கல்லூரி மாணவ மாணவியருக்கு சிறந்த தன்னார்வலர்களுக்கான விருது</p> -->
+                    <p>ஸ்ரீ சங்கரா கலை மற்றும் அறிவியல் கல்லூரி மாணவ மாணவியருக்கு சிறந்த தன்னார்வலர்களுக்கான விருது</p>
+                    
+                                        <span>23 Mar 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/crs-volunteers-were-honoured-by-hh-in-sri-mutt-yesterday-for-their-wonderful-service-during-kamakshi-amman-temple-festival-%f0%9f%99%8f/">
+                    <h2>04</h2>
+                    <!-- <p>CRS volunteers were honoured by HH in Sri mutt yesterday for their wonderful service during Kamakshi Amman temple festival 🙏</p> -->
+                    <p>CRS volunteers were honoured by HH in Sri mutt yesterday for their wonderful service during Kamakshi Amman temple festival 🙏</p>
+                    
+                                        <span>23 Mar 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/a-guest-lecture-on-skills-for-financial-sector/">
+                    <h2>05</h2>
+                    <!-- <p>A Guest Lecture on skills for financial sector</p> -->
+                    <p>A Guest Lecture on skills for financial sector</p>
+                    
+                                        <span>04 Mar 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/swathyayam-career-and-placement-cell-organizes-placement-week/">
+                    <h2>06</h2>
+                    <!-- <p>Swathyayam Career and Placement Cell organizes Placement Week</p> -->
+                    <p>Swathyayam Career and Placement Cell organizes Placement Week</p>
+                    
+                                        <span>02 Feb 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/%e0%ae%b8%e0%af%8d%e0%ae%b0%e0%af%80-%e0%ae%9a%e0%ae%99%e0%af%8d%e0%ae%95%e0%ae%b0%e0%ae%be-%e0%ae%95%e0%ae%b2%e0%af%88-%e0%ae%ae%e0%ae%b1%e0%af%8d%e0%ae%b1%e0%af%81%e0%ae%ae%e0%af%8d-%e0%ae%85-3/">
+                    <h2>07</h2>
+                    <!-- <p>ஸ்ரீ சங்கரா கலை மற்றும் அறிவியல் கல்லூரி &#8211; சிஐபிஇடி புரிந்துணர்வு ஒப்பந்தம்</p> -->
+                    <p>ஸ்ரீ சங்கரா கலை மற்றும் அறிவியல் கல்லூரி &#8211; சிஐபிஇடி புரிந்துணர்வு ஒப்பந்தம்</p>
+                    
+                                        <span>31 Jan 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/%e0%ae%89%e0%ae%af%e0%ae%b0%e0%af%8d%e0%ae%a8%e0%af%80%e0%ae%a4%e0%ae%bf%e0%ae%ae%e0%ae%a9%e0%af%8d%e0%ae%b1-%e0%ae%a8%e0%af%80%e0%ae%a4%e0%ae%bf%e0%ae%aa%e0%ae%a4%e0%ae%bf-%e0%ae%9c%e0%ae%bf/">
+                    <h2>08</h2>
+                    <!-- <p>உயர்நீதிமன்ற நீதிபதி ஜி. ஆர். சுவாமிநாதன் அவர்களிடம் கல்வி மற்றும் சமயப்பணியில்  சிறந்த விளங்கியமைக்காக தாரா விருது பெறும் காஞ்சிபுரம் சங்கரா கல்லூரி முதல்வர் முனைவர் கே . ஆர். வெங்கடேசன்.</p> -->
+                    <p>உயர்நீதிமன்ற நீதிபதி ஜி. ஆர். சுவாமிநாதன் அவர்களிடம் கல்வி மற்றும் சமயப்பணியில்  சிறந்த விளங்கியமைக்காக தாரா விருது பெறும் காஞ்சிபுரம் சங்கரா கல்லூரி முதல்வர் முனைவர் கே . ஆர். வெங்கடேசன். </p>
+                    
+                                        <span>28 Jan 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/nss-po-of-our-college-led-the-madras-university-nss-volunteers-as-contingent-leader-in-the-republic-day-parade-in-chennai-secretariat/">
+                    <h2>09</h2>
+                    <!-- <p>NSS PO of our college led the Madras University NSS volunteers as Contingent Leader in the Republic Day Parade in Chennai secretariat.</p> -->
+                    <p>NSS PO of our college led the Madras University NSS volunteers as Contingent Leader in the Republic Day Parade in Chennai secretariat.</p>
+                    
+                                        <span>27 Jan 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	                <div class="item">
+                <a href="https://www.sankaracollege.edu.in/sankara-news/%e0%ae%9a%e0%af%86%e0%ae%a9%e0%af%8d%e0%ae%a9%e0%af%88%e0%ae%af%e0%ae%bf%e0%ae%b2%e0%af%8d-%e0%ae%a8%e0%ae%9f%e0%af%88%e0%ae%aa%e0%af%86%e0%ae%b1%e0%af%8d%e0%ae%b1-%e0%ae%95%e0%af%81%e0%ae%9f%e0%ae%bf/">
+                    <h2>10</h2>
+                    <!-- <p>சென்னையில் நடைபெற்ற குடியரசு தின அணிவகுப்பில் கலந்து கொண்ட நம் கல்லூரி மாணவி Dhivayapriya (II BSC Micro Biology) Right marker ஆக இருந்து பெண்கள் அணியினை வழி நடத்தியுள்ளார்.</p> -->
+                    <p>சென்னையில் நடைபெற்ற குடியரசு தின அணிவகுப்பில் கலந்து கொண்ட நம் கல்லூரி மாணவி Dhivayapriya (II BSC Micro Biology) Right marker ஆக இருந்து பெண்கள் அணியினை வழி நடத்தியுள்ளார்.</p>
+                    
+                                        <span>27 Jan 2026</span>
+                                        <div class="plus-ico">+</div>
+                </a>
+            </div>
+	            </div>
+    </div>
+</div>
+
+<div class="campus">
+    <div class="fullwid">
+        <ul>
+            <li>
+                <div class="camp-title">
+                    <a href="https://www.sankaracollege.edu.in/media/conference-seminars/">
+                        <h2>Conference &
+                            <br> Seminar</h2>
+                        <span>
+                            <img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/camp-arr.png">
+                        </span>
+                    </a>
+                </div>
+                <div class="camp-img">
+                    <img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/campus-img1.jpg">
+                </div>
+            </li>
+            <li>
+                <div class="camp-title pink">
+                    <a href="https://www.sankaracollege.edu.in/about-us/the-campus/">
+                        <h2>Campus Life
+                            <br> @ Sankara</h2>
+                        <span>
+                            <img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/camp-arr.png">
+                        </span>
+                    </a>
+                </div>
+                <div class="camp-img">
+                    <img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/campus-img2.jpg">
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="circular">
+    <div class="row">
+        <div class="cir-lft">
+            <h2>Circular</h2>
+            <div class="owl-carousel" id="circular-news">
+                            <div class="item">
+                    <div class="cir-img">
+                        <img src="">
+                    </div>
+                    <h3><a href="https://www.sankaracollege.edu.in/circular/radio-enabled-learning-programme-online-classes/">Radio Enabled Learning Programme / Online classes</a></h3>
+                    <p>Radio Enabled Learning Programme (REL) /On line classes will commence from 01 July 2020.</p>
+                    <a class="link" href="https://www.sankaracollege.edu.in/circular/radio-enabled-learning-programme-online-classes/">Read More</a>
+                </div>
+                        </div>
+        </div>
+        <div class="cir-rht">
+            <h2>Announcement</h2>
+            <div class="demo5">
+                <ul>
+                                    <li>
+                        <a href="javascript:void(0);">
+                            <a target="_blank" href="https://ntf.education.gov.in" rel="noopener">Constitution of National Task Force to address the mental health concerns of students and prevent the commission of suicides in HEls &#8211; https://ntf.education.gov.in</a>                        </a>
+                    </li>   
+                                        <li>
+                        <a href="javascript:void(0);">
+                            <p class="font-13">மாணவர்கள் இக்கல்வித் திட்டத்தில் Radio enabled Learning (வானொலி வழிக் கல்வி) சேறும்போது பயன்படுத்திய&#8230; மின்னஞ்சல் முகவரி&#8230; மற்றும் அலைபேசி எண்ணைப் பயன்படுத்தவும்.</p>                        </a>
+                    </li>   
+                                        <li>
+                        <a href="javascript:void(0);">
+                            <p class="font-13">சமுதாய வானொலிகளின் ஒலிபரப்பு விதிகளைப் பின்பற்றி பின்வரும் தலைப்புகளில் குறைந்தபட்சம் 5 நிமிடங்கள் சொந்தக் குரலில் பதிவுசெய்து</p>                        </a>
+                    </li>   
+                                        <li>
+                        <a href="javascript:void(0);">
+                            <p>“Diploma in Community Radio &#038; Mass Communication”Radio Enabled Learning</p>
+                        </a>
+                    </li>   
+                                   
+                </ul>
+            </div>
+            <div class="list-group">
+                <a href="#" class="list-group-item btnUp">Move Up</a>
+                <a href="#" class="list-group-item btnDown">Move Down</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+		
+	</main><!-- #main -->
+</div><!-- #primary -->
+
+
+<footer>
+<div class="footer-top">
+<div class="row">
+	<div class="first-col">
+        <h3>Quick Links</h3>
+	    <ul id="menu-quick-links" class="nav"><li id="menu-item-78" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-7 current_page_item menu-item-78"><a href="https://www.sankaracollege.edu.in/" aria-current="page">Home</a></li>
+<li id="menu-item-79" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-79"><a href="https://www.sankaracollege.edu.in/about-us/">About Us</a></li>
+<li id="menu-item-80" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-80"><a href="https://www.sankaracollege.edu.in/academics/">Academics</a></li>
+<li id="menu-item-81" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-81"><a href="https://www.sankaracollege.edu.in/activities/">Activities</a></li>
+<li id="menu-item-82" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-82"><a href="https://www.sankaracollege.edu.in/admission/">Admission</a></li>
+<li id="menu-item-83" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-83"><a href="https://www.sankaracollege.edu.in/contact-us/">Contact Us</a></li>
+<li id="menu-item-84" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-84"><a href="https://www.sankaracollege.edu.in/courses/">Courses</a></li>
+<li id="menu-item-85" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-85"><a href="https://www.sankaracollege.edu.in/departments/">Departments</a></li>
+<li id="menu-item-86" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-86"><a href="https://www.sankaracollege.edu.in/gallery/">Gallery</a></li>
+<li id="menu-item-87" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-87"><a href="https://www.sankaracollege.edu.in/media/">Media</a></li>
+<li id="menu-item-88" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-88"><a href="https://www.sankaracollege.edu.in/nirf/">NIRF</a></li>
+</ul>    		
+	</div>
+    
+    
+ 
+
+	<div class="first-col sec-col">
+		<h3>Contact Us</h3>
+		<p><span>Sri Sankara Arts & Science College</span>
+<br> (Autonomous)
+<br> Enathur, Kancheepuram - 631561</p>       
+		<p><span>Phone :</span> 044 - 27264066</p>
+		<p><span>Fax :</span> 044 - 27264066</p>
+		<p><span>Email :</span> <a href="/cdn-cgi/l/email-protection#6d0c090004032d1e0c03060c1f0c0e020101080a0843080918430403"><span class="__cf_email__" data-cfemail="741510191d1a3407151a1f150615171b18181113115a1110015a1d1a">[email&#160;protected]</span></a></p>
+		<p><span>Website :</span> <a href="http://sankaracollege.edu.in/" target="_blank">sankaracollege.edu.in</a></p>
+	</div>
+			
+	<div class="first-col third-col">
+		<div class="calendar"></div>
+	</div>      
+</div> 
+</div>
+
+<div class="ftr-btm">   
+	<div class="row">      	
+	<div class="social-rht">   
+		<ul>   
+			<li><a href="javascript:void(0);" ><img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/ftr-fb-ico.png" alt="Facebook"></a></li>   
+			<li><a href="javascript:void(0);" ><img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/ftr-twt-ico.png" alt="Twitter"></a></li>   
+			<li><a href="javascript:void(0);" ><img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/ftr-in-ico.png" alt="Linkedin"></a></li>   
+			<li><a href="javascript:void(0);" ><img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/ftr-gplus-ico.png" alt="Google Plus"></a></li>   
+		</ul>   
+	</div>   
+	<div class="copyrights"><p>Copyright &copy; Sri Sankara Arts and Science College. All Rights Reserved</p></div>   
+	</div>   
+</div>   
+</footer>
+
+
+<!-- Mobile Navigation -->
+<div id="mobNav" class="mobNav">
+    <figure class="mobi-logo"> <a href="https://www.sankaracollege.edu.in/" title=""> <img src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/images/logo.png" title="" class="logo-m"> </a> </figure>
+    <ul id="menu-main-menu-1" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-7 current_page_item menu-item-30"><a href="https://www.sankaracollege.edu.in/" aria-current="page">Home</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-108"><a href="https://www.sankaracollege.edu.in/about-us/">About Us<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-110"><a href="https://www.sankaracollege.edu.in/about-us/history/">History</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-115"><a href="https://www.sankaracollege.edu.in/about-us/vision-and-mission/">Vision and Mission</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-465"><a href="https://www.sankaracollege.edu.in/about-us/management-commitee/">Management Commitee</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-116"><a href="https://www.sankaracollege.edu.in/about-us/academic-council/">Academic Council</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-113"><a href="https://www.sankaracollege.edu.in/about-us/statutory-bodies-under-autonomous-scheme/">Governing Body</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4869"><a href="https://www.sankaracollege.edu.in/about-us/finance-committee/">Finance  Committee</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4901"><a href="https://www.sankaracollege.edu.in/about-us/external-evaluation-committee/">External Evaluation Committee</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-109"><a href="https://www.sankaracollege.edu.in/about-us/approvals-and-recognitions/">Approvals and Recognitions</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-114"><a href="https://www.sankaracollege.edu.in/about-us/the-campus/">The Campus</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-112"><a href="https://www.sankaracollege.edu.in/about-us/special-features/">Special Features</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4838"><a href="https://www.sankaracollege.edu.in/about-us/non-statutory-bodies-under-autonomous-scheme/">NON STATUTORY BODIES UNDER AUTONOMOUS SCHEME</a></li>
+</ul>
+</li>
+<li class="dept-wid menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-331"><a href="https://www.sankaracollege.edu.in/departments/">Departments<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-332"><a href="https://www.sankaracollege.edu.in/departments/biochemistry/">Department of Biochemistry</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-333"><a href="https://www.sankaracollege.edu.in/departments/biotechnology/">Department of BioTechnology</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-334"><a href="https://www.sankaracollege.edu.in/departments/business-administration/">Department of Business Administration</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-335"><a href="https://www.sankaracollege.edu.in/departments/chemistry/">Department of Chemistry</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-336"><a href="https://www.sankaracollege.edu.in/departments/commerce/">Department of Commerce</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-337"><a href="https://www.sankaracollege.edu.in/departments/computer-science/">Department of Computer Science</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-338"><a href="https://www.sankaracollege.edu.in/departments/english/">Department of English</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-339"><a href="https://www.sankaracollege.edu.in/departments/mathematics/">Department of Mathematics</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-340"><a href="https://www.sankaracollege.edu.in/departments/micro-biology/">Department of Micro Biology</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-341"><a href="https://www.sankaracollege.edu.in/departments/physical-education/">Department of Physical Education</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-342"><a href="https://www.sankaracollege.edu.in/departments/physics/">Department of Physics</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-343"><a href="https://www.sankaracollege.edu.in/departments/sanskrit/">Department of Sanskrit</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-344"><a href="https://www.sankaracollege.edu.in/departments/tamil/">Department of Tamil</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-345"><a href="https://www.sankaracollege.edu.in/departments/iqac/">Internal Quality Assurance Cell (IQAC)</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-346"><a href="https://www.sankaracollege.edu.in/departments/library/">Library</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-141"><a href="https://www.sankaracollege.edu.in/courses/">Courses<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-143"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/">Under Graduate<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-581"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-a-english/">B.A ENGLISH</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-580"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-a-tamil/">B.A TAMIL</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-579"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-com/">B.Com</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-578"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-biochemistry/">B.Sc Biochemistry</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-577"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-biotechnology/">B.Sc Biotechnology</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-576"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-computer-science/">B.Sc Computer Science</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-575"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-maths/">B.Sc MATHS</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-574"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-microbiology/">B.Sc Microbiology</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-573"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/b-sc-physics/">B.Sc Physics</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-572"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/bba/">BBA</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-571"><a href="https://www.sankaracollege.edu.in/courses/under-graduate/bca/">BCA</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-142"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/">Post Graduate<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-611"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-com/">M COM</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-610"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-a-english/">M.A ENGLISH</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-609"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-a-tamil/">M.A Tamil</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-608"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-applied-microbiology/">M.Sc Applied Microbiology</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-607"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-biochemistry/">M.Sc Biochemistry</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-606"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-biotechnology/">M.Sc Biotechnology</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-605"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-computer-science/">M.Sc Computer Science</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-604"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-computer-science-technology/">M.Sc Computer Science &#038; Technology</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-603"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-maths/">M.SC MATHS</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-602"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/mba/">MBA</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4684"><a href="https://www.sankaracollege.edu.in/courses/post-graduate/m-sc-physics/">M.Sc PHYSICS</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-137"><a href="https://www.sankaracollege.edu.in/admission/">Admission<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-138"><a href="https://www.sankaracollege.edu.in/admission/admission-procedure/">Admission Procedure</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-140"><a href="https://www.sankaracollege.edu.in/admission/fee-structure/">Fee Structure</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-139"><a href="https://www.sankaracollege.edu.in/admission/download-applications/">Download Applications</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3213"><a href="https://www.sankaracollege.edu.in/admission/online-admission/">Online Admission Registration</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4007"><a href="https://www.sankaracollege.edu.in/admission/minutes-of-the-admission-committee-meetings/">Minutes of the Admission Committee</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-522"><a href="https://www.sankaracollege.edu.in/activities/">Activities<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-528"><a href="https://www.sankaracollege.edu.in/activities/nss/">NSS</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-525"><a href="https://www.sankaracollege.edu.in/activities/co-curricular/">Co-Curricular</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-527"><a href="https://www.sankaracollege.edu.in/activities/extra-curricular/">Extra-Curricular</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-523"><a href="https://www.sankaracollege.edu.in/activities/alumni/">Alumni</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-536"><a href="https://www.sankaracollege.edu.in/activities/placement-cell/">Placement Cell</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-524"><a href="https://www.sankaracollege.edu.in/activities/anti-ragging-committee/">Anti Ragging Committee</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-530"><a href="https://www.sankaracollege.edu.in/activities/srushti-enactus/">Srushti Enactus<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3184"><a href="https://www.sankaracollege.edu.in/activities/srushti-enactus/srushti-enactus-events/">Srushti Enactus Events</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-529"><a href="https://www.sankaracollege.edu.in/activities/sankara-society/">Sankara Society</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-748"><a>Community College<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-747"><a href="https://www.sankaracollege.edu.in/activities/community-college/2016-2017/">2016 – 2017</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-746"><a href="https://www.sankaracollege.edu.in/activities/community-college/2017-2018/">2017 – 2018</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-745"><a href="https://www.sankaracollege.edu.in/activities/community-college/2018-2019/">2018 – 2019</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-744"><a href="https://www.sankaracollege.edu.in/activities/community-college/2019-2020/">2019 – 2020</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6943"><a href="https://www.sankaracollege.edu.in/activities/student-grievance-redressal-committee/">STUDENT GRIEVANCE REDRESSAL COMMITTEE</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7692"><a href="https://www.sankaracollege.edu.in/activities/gender-sensitization-against-sexual-harrassment/">Gender Sensitization Against Sexual Harrassment</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-133"><a href="https://www.sankaracollege.edu.in/academics/">Academics<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-136"><a href="https://www.sankaracollege.edu.in/academics/regulations/">Regulations</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-134"><a href="https://www.sankaracollege.edu.in/academics/colloborative-programme/">Colloborative Programme</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-135"><a href="https://www.sankaracollege.edu.in/academics/academic-calendar/">Academic Calendar</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5112"><a href="https://www.sankaracollege.edu.in/academics/publications/">Publications</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-164"><a href="https://www.sankaracollege.edu.in/media/">Media<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-168"><a href="https://www.sankaracollege.edu.in/media/news/">News</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-167"><a href="https://www.sankaracollege.edu.in/media/events/">Events</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-166"><a href="https://www.sankaracollege.edu.in/media/conference-seminars/">Conference Seminars</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-165"><a href="https://www.sankaracollege.edu.in/media/archives/">Archives</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-169"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/">Radio Enabled Learning<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2578"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/radio-enabled-learning/">Radio Enabled Learning</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2577"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-1/">Chapter 1</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2576"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-2/">Chapter 2</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2575"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-3/">Chapter 3</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2574"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-4/">Chapter 4</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2573"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-5/">Chapter 5</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2572"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-6/">Chapter 6</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2571"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-7/">Chapter 7</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2570"><a href="https://www.sankaracollege.edu.in/media/radio-enabled-learning/chapter-8/">Chapter 8</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-170"><a href="https://www.sankaracollege.edu.in/nirf/">NIRF<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3960"><a target="_blank" href="https://www.sankaracollege.edu.in/nirf/aicte/">AICTE MANDATORY DISCLOSURE</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-679"><a href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/FULL-REPORT-2018-2018.pdf">College<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7785"><a href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/FULL-REPORT-2018-2018.pdf">NIRF College 2018 &#8211; 2019</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7786"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2021/03/Sri-Sankara-Arts-Science-College20210308-.pdf">NIRF College &#8211; 2021</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5238"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2022/03/NIRF-College-2020-2021.pdf">NIRF College &#8211; 2022</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5873"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2023/02/NIRF-22.pdf%20NIRF%20College%20-%202023">NIRF College &#8211; 2023</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6797"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2024/03/Sri-Sankara-Arts-and-Science-College-NIRF-college-2024.pdf">NIRF College &#8211; 2024</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7769"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2025/02/NIRF-Sri-Sankara-Arts-and-Science-College20250110-.pdf">NIRF College &#8211; 2025</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8369"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2026/04/Sri-Sankara-Arts-and-Science-College2026-1.pdf">NIRF College &#8211; 2026</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-681"><a target="_blank" href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/OVERALL-FULL-REPORT-2018-2019.pdf">Overall<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7788"><a href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/OVERALL-FULL-REPORT-2018-2019.pdf">NIRF Overall 2018 &#8211; 2019</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7787"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2021/03/Sri-Sankara-Arts-Science-College20210308-1-Overall-1.pdf">NIRF Overall &#8211; 2021</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5239"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2022/03/NIRF-Overall-2020-2021.pdf">NIRF Overall &#8211; 2022</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5875"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2023/02/NIRF-Overall-22.pdf">NIRF Overall &#8211; 2023</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6798"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2024/03/Sri-Sankara-Arts-and-Science-College-NIRF-Overall-2024.pdf">NIRF Overall &#8211; 2024</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7767"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2025/02/NIRF-Sri-Sankara-Arts-and-Science-College20250110-Overall-.pdf">NIRF Overall &#8211; 2025</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8367"><a href="https://www.sankaracollege.edu.in/wp-content/uploads/2026/04/Sri-Sankara-Arts-and-Science-College-Overall2026-1.pdf">NIRF Overall &#8211; 2026</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-834"><a target="_blank" href="https://www.sankaracollege.edu.in//wp-content/uploads/2020/06/ARIIA.pdf">ARIIA</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3799"><a href="https://www.sankaracollege.edu.in/nirf/nisp/">NISP</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-174"><a href="https://www.sankaracollege.edu.in/nirf/iqac/">IQAC<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-877"><a href="https://www.sankaracollege.edu.in/nirf/iqac/iqac-members/">IQAC Members</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-876"><a href="https://www.sankaracollege.edu.in/nirf/iqac/iqac-events/">IQAC Events</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4400"><a href="https://www.sankaracollege.edu.in/nirf/iqac/minutes-of-the-internal-quality-assurance-cell-iqac-committee/">Minutes of the Internal Quality Assurance Cell  (IQAC)</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-874"><a href="https://www.sankaracollege.edu.in/nirf/iqac/minutes-of-meetings-and-action-taken-report/">Minutes of Meetings and Action Taken Report</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-875"><a href="https://www.sankaracollege.edu.in/nirf/iqac/aqar-reports/">AQAR Reports</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-922"><a href="https://www.sankaracollege.edu.in/nirf/iqac/feedbacks-on-institution/">Feedbacks on Institution</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-921"><a href="https://www.sankaracollege.edu.in/nirf/iqac/feedback-on-curriculum/">Feedback on Curriculum</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-920"><a href="https://www.sankaracollege.edu.in/nirf/iqac/student-satisfaction-survey/">Student Satisfaction Survey</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-919"><a href="https://www.sankaracollege.edu.in/nirf/iqac/po-pso-co-pso-co-matrix/">PO/PSO/CO/PSO-CO Matrix</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3796"><a href="https://www.sankaracollege.edu.in/nirf/iqac/maintenance-policy/">Maintenance Policy</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3795"><a href="https://www.sankaracollege.edu.in/nirf/iqac/institutional-distinctiveness/">Institutional Distinctiveness</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-963"><a target="_blank" href="https://www.sankaracollege.edu.in/wp-content/uploads/2020/12/Best_Practices_-_2019-20.pdf">Best Practices</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4750"><a href="https://www.sankaracollege.edu.in/nirf/iqac/external-peer-team-members/">External Peer Team Members</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4752"><a href="https://www.sankaracollege.edu.in/nirf/iqac/report-of-the-external-peer-team/">Report of the External Peer Team</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-4774"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/">MANDATORY DISCLOSURE<svg class="icon icon-angle-down" aria-hidden="true" role="img"> <use href="#icon-angle-down" xlink:href="#icon-angle-down"></use> </svg></a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4301"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-planning-and-evaluation-committee/">Planning and Evaluation Committee</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4206"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/grievance-redressal-committee/">Grievance Redressal Committee</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4412"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-examination-committee/">Examination Committee</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4139"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-student-welfare-committee/">Student Welfare Committee</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4192"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/sexual-harassment-cell-for-women/">Gender Sensitization Against Sexual Harrassment</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4088"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-extra-curricular-committee-meeting/">Extra Curricular Committee Meeting</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4298"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/academic-audit-committee/">Internal Academic and Administrative Audit</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4794"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/finance-committee/">Finance Committee</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4817"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/academic-council-meetings/">Academic Council Meetings</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4824"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/minutes-of-the-governing-body/">Minutes of the Governing Body</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4846"><a href="https://www.sankaracollege.edu.in/nirf/mandatory-disclosure/undertaking-uploaded-on-college-website/">Undertaking Uploaded on College Website</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-822"><a target="_blank" href="http://www.sankaracollege.net/coe/">COE</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5389"><a href="https://www.sankaracollege.edu.in/nirf/online-grievance-redressal-mechanism/">GRIEVANCE REDRESSAL MECHANISM</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-38"><a href="https://www.sankaracollege.edu.in/gallery/">Gallery</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-35"><a href="https://www.sankaracollege.edu.in/contact-us/">Contact Us</a></li>
+</ul> </div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/sankaracollege/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+		<style>
+			:root {
+				-webkit-user-select: none;
+				-webkit-touch-callout: none;
+				-ms-user-select: none;
+				-moz-user-select: none;
+				user-select: none;
+			}
+		</style>
+		<script type="text/javascript">
+			/*<![CDATA[*/
+			document.oncontextmenu = function(event) {
+				if (event.target.tagName != 'INPUT' && event.target.tagName != 'TEXTAREA') {
+					event.preventDefault();
+				}
+			};
+			document.ondragstart = function() {
+				if (event.target.tagName != 'INPUT' && event.target.tagName != 'TEXTAREA') {
+					event.preventDefault();
+				}
+			};
+			/*]]>*/
+		</script>
+		<script src="https://www.sankaracollege.edu.in/wp-includes/js/dist/hooks.min.js?ver=dd5603f07f9220ed27f1" id="wp-hooks-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-includes/js/dist/i18n.min.js?ver=c26c3dc7bed366793375" id="wp-i18n-js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script src="https://www.sankaracollege.edu.in/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.1.5" id="swv-js"></script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/www.sankaracollege.edu.in\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    }
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script src="https://www.sankaracollege.edu.in/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.1.5" id="contact-form-7-js"></script>
+<script id="twentyseventeen-skip-link-focus-fix-js-extra">
+var twentyseventeenScreenReaderText = {"quote":"\u003Csvg class=\"icon icon-quote-right\" aria-hidden=\"true\" role=\"img\"\u003E \u003Cuse href=\"#icon-quote-right\" xlink:href=\"#icon-quote-right\"\u003E\u003C/use\u003E \u003C/svg\u003E","expand":"Expand child menu","collapse":"Collapse child menu","icon":"\u003Csvg class=\"icon icon-angle-down\" aria-hidden=\"true\" role=\"img\"\u003E \u003Cuse href=\"#icon-angle-down\" xlink:href=\"#icon-angle-down\"\u003E\u003C/use\u003E \u003Cspan class=\"svg-fallback icon-angle-down\"\u003E\u003C/span\u003E\u003C/svg\u003E"};
+//# sourceURL=twentyseventeen-skip-link-focus-fix-js-extra
+</script>
+<script src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/skip-link-focus-fix.js?ver=20161114" id="twentyseventeen-skip-link-focus-fix-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/navigation.js?ver=20161203" id="twentyseventeen-navigation-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/global.js?ver=20190121" id="twentyseventeen-global-js"></script>
+<script src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.scrollTo.js?ver=2.1.2" id="jquery-scrollto-js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://www.sankaracollege.edu.in/wp-includes/js/wp-emoji-release.min.js?ver=6.9.12"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://www.sankaracollege.edu.in/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</div>
+<!-- content starts-->
+<script>
+    function swapImages() {
+        var $active = $('#myGallery .active');
+        var $next = ($('#myGallery .active').next().length > 0) ? $('#myGallery .active').next() : $('#myGallery img:first');
+        $active.fadeOut(function () {
+            $active.removeClass('active');
+            $next.fadeIn().addClass('active');
+        });
+    }
+
+    $(document).ready(function () {
+        // Run our swapImages() function every 5secs
+        setInterval('swapImages()', 5000);
+    })
+</script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.flexslider.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.fancybox.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.nivo.slider.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/ddsmoothmenu.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/owl.carousel.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.mmenu.min.all.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.easy-ticker.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.easing.min.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery.selectbox-0.2.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/smk-accordion.js"></script>
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/common.js"></script>
+
+<script>
+//fancybox
+$(".fancybox").fancybox();
+</script>
+<script>
+
+	jQuery(document).ready(function($){
+        $(".accordion_in:first-child()").addClass('acc_active');
+	  $(".accordion-faculty").smk_Accordion({
+		closeAble: true, //boolean
+	  }); 
+	}); 	
+    
+    $(window).load(function () {
+        $('#slider').nivoSlider({
+            effect: 'fold', // Specify sets like: 'fold,fade,sliceDown'   
+            pauseOnHover: false // Stop animation while hovering      
+        });
+    });
+
+    $(function () {
+        $('.demo5').easyTicker({
+            direction: 'up',
+            visible: 3,
+            interval: 3500,
+            controls: {
+                up: '.btnUp',
+                down: '.btnDown'
+            }
+        });
+    });
+
+    var owl = $('#dept-car');
+        owl.owlCarousel({
+            loop: true,
+            items: 1,
+            margin: 0,
+            slideSpeed: 500,
+            autoplayTimeout: 3000,
+            autoplayHoverPause: true,
+            autoplay: false,
+            nav: false,
+            dots: true,
+            responsive: {
+            },
+            smartSpeed: 500
+        });
+
+
+    var owl = $('#latest-news');
+    owl.owlCarousel({
+        loop: true,
+        items: 4,
+        margin: 28,
+        slideSpeed: 500,
+        autoplayTimeout: 3000,
+        autoplayHoverPause: true,
+        autoplay: false,
+        nav: true,
+        dots: false,
+        responsive: {
+            0: { items: 1, autoplay: true, margin: 20 },
+            480: { items: 2, autoplay: true, margin: 20 },
+            640: { items: 2, autoplay: true, margin: 28 },
+            767: { items: 3, autoplay: true, margin: 28 },
+            1024: { items: 4 },
+            1280: { items: 4 }
+        },
+        smartSpeed: 500
+    });
+
+    var owl = $('#circular-news');
+    owl.owlCarousel({
+        loop: true,
+        items: 3,
+        margin: 28,
+        slideSpeed: 500,
+        autoplayTimeout: 3000,
+        autoplayHoverPause: true,
+        autoplay: false,
+        nav: true,
+        dots: false,
+        responsive: {
+            0: { items: 1, autoplay: true, margin: 20 },
+            480: { items: 2, autoplay: true, margin: 20 },
+            640: { items: 2, autoplay: true, margin: 28 },
+            768: { items: 2, autoplay: true, margin: 28 },
+            1024: { items: 3 },
+            1280: { items: 3 }
+        },
+        smartSpeed: 500
+    });	
+
+
+$(document).ready(function () {	
+// Sticky Header		
+//$(".select_box").selectbox();
+$(".top-head").sticky({topSpacing:0});			
+//jsUpdateSize();
+});
+
+</script>
+
+<script type = "text/javascript" language = "javascript">
+$(document).ready(function() {
+	var content = '<div class = "tabel-wrap"></div>';
+	$("table").wrap( content );
+});
+</script>
+
+<!-- jQuery (necessary for JavaScript plugins) -->
+<script type="text/javascript" src="https://www.sankaracollege.edu.in/wp-content/themes/sankaracollege/assets/js/jquery-ui.min.js"></script>
+<script>
+    $(function () {
+        $(".calendar").datepicker({
+            dateFormat: 'dd/mm/yy',
+            firstDay: 0,
+            //monthNames: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+            dayNamesMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+        })
+    });
+</script>
+
+</body>
+</html>
