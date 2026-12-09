@@ -1204,7 +1204,7 @@ export interface Navigation {
   createdAt?: string | null;
 }
 /**
- * Control hosted website URL, SEO metadata, favicon, inner page banner, header badges/ticker, Contact Us page details, and Footer links.
+ * Control header branding, ticker alerts, Contact Us page details, and Footer links.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -1289,17 +1289,11 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Your live hosted domain URL used for Canonical SEO tags, /sitemap.xml, and /robots.txt.
-   */
   siteBaseUrl?: string | null;
   seoTitle?: string | null;
   seoTitleTemplate?: string | null;
   seoDescription?: string | null;
   favicon?: (number | null) | Media;
-  /**
-   * Default campus banner photo shown behind page titles on all inner pages.
-   */
   innerBannerImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1452,8 +1446,8 @@ export interface AboutUs {
   inaugurationImages?:
     | {
         thumbImage: number | Media;
-        fullImage: number | Media;
         caption?: string | null;
+        fullImage?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -2436,8 +2430,8 @@ export interface AboutUsSelect<T extends boolean = true> {
     | T
     | {
         thumbImage?: T;
-        fullImage?: T;
         caption?: T;
+        fullImage?: T;
         id?: T;
       };
   collectorTitle?: T;

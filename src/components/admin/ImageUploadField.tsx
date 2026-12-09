@@ -1,9 +1,9 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
-import { UploadField, useField } from '@payloadcms/ui'
+import { FieldError, FieldLabel, useDocumentDrawer, useField } from '@payloadcms/ui'
 import type { UploadFieldClientComponent } from 'payload'
-import { Eye, FolderSearch, Image as ImageIcon, MonitorUp, X } from 'lucide-react'
+import { Eye, FolderOpen, Image as ImageIcon, MonitorUp, Pencil, Trash2, X } from 'lucide-react'
 
 interface MediaDocSummary {
   id: number | string
@@ -37,18 +37,20 @@ function isTransparentIcon(filename?: string | null): boolean {
   )
 }
 
-function extractMediaId(val: unknown): number | string | null {
-  if (typeof val === 'number' || typeof val === 'string') return val
+function extractMediaId(val: unknown): number | null {
+  if (typeof val === 'number' && Number.isFinite(val)) return val
+  if (typeof val === 'string' && /^\d+$/.test(val.trim())) return Number(val.trim())
   if (val && typeof val === 'object' && 'id' in val) {
     const idVal = (val as { id?: unknown }).id
-    if (typeof idVal === 'number' || typeof idVal === 'string') return idVal
+    if (typeof idVal === 'number' && Number.isFinite(idVal)) return idVal
+    if (typeof idVal === 'string' && /^\d+$/.test(idVal.trim())) return Number(idVal.trim())
   }
   return null
 }
 
 export const ImageUploadField: UploadFieldClientComponent = (props) => {
-  const { path, readOnly } = props
-  const { value, setValue } = useField<unknown>({ path })
+  const { field, path, readOnly } = props
+  const { value, setValue, showError, errorMessage } = useField<unknown>({ path })
 
   const [mediaDoc, setMediaDoc] = useState<MediaDocSummary | null>(null)
   const [zoomOpen, setZoomOpen] = useState(false)
@@ -61,14 +63,26 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
   const [loadingList, setLoadingList] = useState(false)
   const [uploadingLocal, setUploadingLocal] = useState(false)
   const [actionError, setActionError] = useState('')
+  const [refreshTick, setRefreshTick] = useState(0)
 
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const mediaId = extractMediaId(value)
 
-  // Fetch selected media document metadata for full preview card
+  const [DocumentDrawer, , { openDrawer }] = useDocumentDrawer({
+    collectionSlug: 'media',
+    id: mediaId || undefined,
+  })
+
+  // Fetch selected media document metadata for preview card
   useEffect(() => {
     let active = true
-    if (value && typeof value === 'object' && 'url' in value && (value as MediaDocSummary).url) {
+    if (
+      refreshTick === 0 &&
+      value &&
+      typeof value === 'object' &&
+      'url' in value &&
+      (value as MediaDocSummary).url
+    ) {
       setMediaDoc(value as MediaDocSummary)
       return
     }
@@ -84,12 +98,12 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
         }
       })
       .catch(() => {
-        // Keep silent if document unavailable
+        // Ignore transient lookup error
       })
     return () => {
       active = false
     }
-  }, [mediaId, value])
+  }, [mediaId, value, refreshTick])
 
   // Load Media Library or System Folder images when visual picker modal opens
   useEffect(() => {
@@ -127,7 +141,7 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
             setSystemResults(Array.isArray(data?.images) ? data.images : [])
           })
           .catch(() => {
-            if (active) setActionError('Could not load System folder images.')
+            if (active) setActionError('Could not load System Folder images.')
           })
           .finally(() => {
             if (active) setLoadingList(false)
@@ -158,7 +172,8 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
     try {
       const form = new FormData()
       form.append('file', file)
-      const cleanAlt = file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim() || 'Uploaded Image'
+      const cleanAlt =
+        file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim() || 'Uploaded Image'
       form.append('_payload', JSON.stringify({ alt: cleanAlt }))
       const res = await fetch('/api/media', {
         method: 'POST',
@@ -206,13 +221,15 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
   }
 
   const previewUrl =
-    mediaDoc?.url || (mediaDoc?.filename ? `/api/media/file/${encodeURIComponent(mediaDoc.filename)}` : '')
+    mediaDoc?.url ||
+    (mediaDoc?.filename ? `/api/media/file/${encodeURIComponent(mediaDoc.filename)}` : '')
   const isImage = !mediaDoc?.mimeType || mediaDoc.mimeType.startsWith('image/')
   const darkIconBox = isTransparentIcon(mediaDoc?.filename || previewUrl)
 
   return (
-    <div className="sankara-upload-enhanced">
-      <UploadField {...props} />
+    <div className={`sankara-img-field${showError ? ' error' : ''}`}>
+      <FieldLabel label={field.label} path={path} required={field.required} />
+      <FieldError message={errorMessage} path={path} showError={showError} />
 
       <input
         ref={fileInputRef}
@@ -222,69 +239,146 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
         onChange={handleLocalFileChange}
       />
 
-      {/* Quick System Upload & Visual Image Picker Bar */}
-      {!readOnly && (
-        <div className="sankara-upload-actions">
-          <button
-            type="button"
-            className="sankara-upload-btn is-primary"
-            disabled={uploadingLocal}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <MonitorUp size={14} strokeWidth={2} />
-            <span>{uploadingLocal ? 'Uploading...' : 'Upload'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="sankara-upload-btn"
-            disabled={uploadingLocal}
-            onClick={() => {
-              setMediaPage(1)
-              setPickerTab('media')
-              setPickerOpen(true)
-            }}
-          >
-            <FolderSearch size={14} strokeWidth={2} />
-            <span>Browse Gallery &amp; System Assets</span>
-          </button>
-        </div>
-      )}
-
-      {actionError && <div className="sankara-upload-error">{actionError}</div>}
-
-      {/* Large Live Visual Image Preview Card */}
-      {previewUrl && isImage && (
-        <div className="sankara-image-preview-card">
+      {previewUrl && isImage ? (
+        <div className="sankara-img-card">
           <div
-            className={`sankara-image-preview-stage${darkIconBox ? ' is-dark-backdrop' : ''}`}
+            className={`sankara-img-stage${darkIconBox ? ' is-dark-backdrop' : ''}`}
             onClick={() => setZoomOpen(true)}
-            title="Click to inspect full-size preview"
+            title="Click to inspect full-size image"
           >
-            <img src={previewUrl} alt={mediaDoc?.alt || mediaDoc?.filename || 'Image preview'} />
-          </div>
-          <div className="sankara-image-preview-meta">
-            <div className="sankara-image-preview-info">
-              <strong>{mediaDoc?.filename || `Media #${mediaId}`}</strong>
-              <span>
-                {mediaDoc?.width && mediaDoc?.height
-                  ? `${mediaDoc.width} × ${mediaDoc.height} px`
-                  : 'Image'}
-                {typeof mediaDoc?.filesize === 'number'
-                  ? ` · ${Math.max(1, Math.round(mediaDoc.filesize / 1024))} KB`
-                  : ''}
-              </span>
-            </div>
+            <img src={previewUrl} alt={mediaDoc?.alt || mediaDoc?.filename || 'Selected image'} />
             <button
               type="button"
-              className="sankara-upload-btn is-compact"
-              onClick={() => setZoomOpen(true)}
+              className="sankara-img-zoom-pill"
+              onClick={(e) => {
+                e.stopPropagation()
+                setZoomOpen(true)
+              }}
+              aria-label="Open full preview"
             >
               <Eye size={13} strokeWidth={2} />
               <span>Preview</span>
             </button>
           </div>
+
+          <div className="sankara-img-meta">
+            <strong title={mediaDoc?.filename || ''}>
+              {mediaDoc?.filename || `Image #${mediaId}`}
+            </strong>
+            <span>
+              {mediaDoc?.width && mediaDoc?.height
+                ? `${mediaDoc.width} × ${mediaDoc.height} px`
+                : 'Image'}
+              {typeof mediaDoc?.filesize === 'number'
+                ? ` · ${Math.max(1, Math.round(mediaDoc.filesize / 1024))} KB`
+                : ''}
+            </span>
+          </div>
+
+          {!readOnly && (
+            <div className="sankara-img-actions">
+              <button
+                type="button"
+                className="sankara-img-btn is-primary"
+                disabled={uploadingLocal}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <MonitorUp size={13} strokeWidth={2} />
+                <span>{uploadingLocal ? 'Uploading...' : 'Upload'}</span>
+              </button>
+
+              <button
+                type="button"
+                className="sankara-img-btn"
+                disabled={uploadingLocal}
+                onClick={() => {
+                  setMediaPage(1)
+                  setPickerTab('media')
+                  setPickerOpen(true)
+                }}
+              >
+                <FolderOpen size={13} strokeWidth={2} />
+                <span>Choose</span>
+              </button>
+
+              <button
+                type="button"
+                className="sankara-img-btn"
+                disabled={uploadingLocal || !mediaId}
+                onClick={() => openDrawer()}
+              >
+                <Pencil size={13} strokeWidth={2} />
+                <span>Edit</span>
+              </button>
+
+              <button
+                type="button"
+                className="sankara-img-btn is-danger"
+                disabled={uploadingLocal}
+                onClick={() => {
+                  setMediaDoc(null)
+                  setValue(null)
+                }}
+              >
+                <Trash2 size={13} strokeWidth={2} />
+                <span>Remove</span>
+              </button>
+            </div>
+          )}
         </div>
+      ) : (
+        <div className="sankara-img-card is-empty">
+          <div className="sankara-img-empty-stage">
+            <ImageIcon size={24} strokeWidth={1.6} aria-hidden="true" />
+            <span>No image selected</span>
+          </div>
+
+          {!readOnly && (
+            <div className="sankara-img-actions is-two">
+              <button
+                type="button"
+                className="sankara-img-btn is-primary"
+                disabled={uploadingLocal}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <MonitorUp size={13} strokeWidth={2} />
+                <span>{uploadingLocal ? 'Uploading...' : 'Upload Image'}</span>
+              </button>
+
+              <button
+                type="button"
+                className="sankara-img-btn"
+                disabled={uploadingLocal}
+                onClick={() => {
+                  setMediaPage(1)
+                  setPickerTab('media')
+                  setPickerOpen(true)
+                }}
+              >
+                <FolderOpen size={13} strokeWidth={2} />
+                <span>Choose from Library</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {actionError && <div className="sankara-upload-error">{actionError}</div>}
+
+      {mediaId && (
+        <DocumentDrawer
+          onSave={({ doc }) => {
+            if (doc && doc.id) {
+              setMediaDoc(doc as MediaDocSummary)
+              setValue(doc.id)
+              setRefreshTick((t) => t + 1)
+            }
+          }}
+          onDelete={() => {
+            setMediaDoc(null)
+            setValue(null)
+          }}
+        />
       )}
 
       {/* Full-Size Lightbox Preview Modal */}
@@ -336,8 +430,8 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
               <div className="sankara-picker-title">
                 <ImageIcon size={18} strokeWidth={2} />
                 <div>
-                  <strong>Select Image</strong>
-                  <span>Choose from uploaded Media Library, System Assets, or upload from your PC.</span>
+                  <strong>Choose Image</strong>
+                  <span>Media Library or System Assets</span>
                 </div>
               </div>
               <button
@@ -350,7 +444,15 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
               </button>
             </div>
 
-            <div className="sankara-picker-toolbar" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+            <div
+              className="sankara-picker-toolbar"
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+              }}
+            >
               <div className="sankara-picker-tabs">
                 <button
                   type="button"
@@ -360,14 +462,14 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
                     setMediaPage(1)
                   }}
                 >
-                  Website Media Library
+                  Media Library
                 </button>
                 <button
                   type="button"
                   className={`sankara-tab-pill${pickerTab === 'system' ? ' is-active' : ''}`}
                   onClick={() => setPickerTab('system')}
                 >
-                  System Folder (/assets/images)
+                  System Images
                 </button>
               </div>
 
@@ -387,12 +489,13 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
                 <div className="sankara-picker-empty">Loading images...</div>
               ) : pickerTab === 'media' ? (
                 mediaResults.length === 0 ? (
-                  <div className="sankara-picker-empty">No matching images found in Media Library.</div>
+                  <div className="sankara-picker-empty">No images in Media Library.</div>
                 ) : (
                   <div className="sankara-picker-grid">
                     {mediaResults.map((doc) => {
                       const src =
-                        doc.url || (doc.filename ? `/api/media/file/${encodeURIComponent(doc.filename)}` : '')
+                        doc.url ||
+                        (doc.filename ? `/api/media/file/${encodeURIComponent(doc.filename)}` : '')
                       const dark = isTransparentIcon(doc.filename)
                       const isSelected = String(mediaId) === String(doc.id)
                       return (
@@ -407,10 +510,14 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
                           }}
                         >
                           <div className={`sankara-picker-thumb${dark ? ' is-dark-backdrop' : ''}`}>
-                            {src && <img src={src} alt={doc.alt || doc.filename || ''} loading="lazy" />}
+                            {src && (
+                              <img src={src} alt={doc.alt || doc.filename || ''} loading="lazy" />
+                            )}
                           </div>
                           <div className="sankara-picker-caption">
-                            <strong title={doc.filename}>{doc.filename || `Media #${doc.id}`}</strong>
+                            <strong title={doc.filename}>
+                              {doc.filename || `Media #${doc.id}`}
+                            </strong>
                             <span>
                               {doc.width && doc.height ? `${doc.width}×${doc.height}` : 'Image'}
                             </span>
@@ -421,7 +528,7 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
                   </div>
                 )
               ) : systemResults.length === 0 ? (
-                <div className="sankara-picker-empty">No matching system images found under /public/assets.</div>
+                <div className="sankara-picker-empty">No system images found.</div>
               ) : (
                 <div className="sankara-picker-grid">
                   {systemResults.slice(0, 120).map((item) => {
@@ -439,7 +546,7 @@ export const ImageUploadField: UploadFieldClientComponent = (props) => {
                         </div>
                         <div className="sankara-picker-caption">
                           <strong title={item.relativeUrl}>{item.filename}</strong>
-                          <span>{Math.max(1, Math.round(item.size / 1024))} KB · System</span>
+                          <span>{Math.max(1, Math.round(item.size / 1024))} KB</span>
                         </div>
                       </button>
                     )

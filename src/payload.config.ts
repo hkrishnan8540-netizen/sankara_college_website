@@ -41,6 +41,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
+      actions: ['@/components/admin/AdminAuthActions#AdminAuthActions'],
       graphics: {
         Logo: '@/components/admin/AdminGraphics#AdminLogo',
         Icon: '@/components/admin/AdminGraphics#AdminIcon',

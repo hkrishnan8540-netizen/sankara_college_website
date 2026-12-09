@@ -175,7 +175,7 @@ export async function WebsiteUiDashboard() {
             {
               id: 'vision-gallery',
               title: '2. Inauguration & Collector Photo Gallery',
-              detail: `${(aboutUs.inaugurationImages || []).length} lightbox gallery thumbnails plus District Collector photo.`,
+              detail: `${(aboutUs.inaugurationImages || []).length} gallery photos plus District Collector photo.`,
               editHref: '/admin/globals/about-us?tab=2',
               liveHref: '/about-us/vision-and-mission',
             },
@@ -904,9 +904,9 @@ export async function WebsiteUiDashboard() {
     },
     {
       id: 'site-setup',
-      title: 'Site Setup & Hosting',
+      title: 'Site Setup & Navigation',
       livePath: '/',
-      summary: 'Header Branding, Top Navigation Menu, Notice Ticker, Footer Links, Hosting Domain/SEO & Custom Pages.',
+      summary: 'Header Branding, Top Navigation Menu, Notice Ticker, Footer Links & Custom Pages.',
       subPages: [
         {
           id: 'setup-header',
@@ -986,20 +986,6 @@ export async function WebsiteUiDashboard() {
               title: '4. Home Page Section Order & Visibility',
               detail: 'Rearrange section order or toggle Hero Slider, Quick Links, Welcome Split, News Carousel, Campus & Circulars.',
               editHref: '/admin/globals/website-design?tab=4',
-            },
-          ],
-        },
-        {
-          id: 'setup-seo',
-          title: 'Hosting Domain, SEO, Favicon & Inner Banner',
-          livePath: '/sitemap.xml',
-          sections: [
-            {
-              id: 'setup-seo-sec',
-              title: '1. Hosted Domain URL, Meta Title/Description, Favicon & Banner Photo',
-              detail: `Domain: ${siteSettings.siteBaseUrl || 'Not set'} • Includes dynamic /sitemap.xml & /robots.txt.`,
-              editHref: '/admin/globals/site-settings?tab=5',
-              liveHref: '/sitemap.xml',
             },
           ],
         },

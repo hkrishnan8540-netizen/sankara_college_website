@@ -15,7 +15,6 @@ import {
   Inbox,
   Landmark,
   Layers,
-  LayoutDashboard,
   Mail,
   Newspaper,
   Palette,
@@ -214,17 +213,7 @@ export function WebsiteUiExplorer({ data }: { data: AdminDirectorySnapshot }) {
       <section className="cms-shell">
         <div className="cms-header">
           <div className="cms-header-text">
-            <div className="cms-status-line">
-              <LayoutDashboard size={14} strokeWidth={2.2} aria-hidden="true" />
-              <span>
-                Payload CMS Admin &middot; {data.stats.pagesCount} Modules &middot;{' '}
-                {data.stats.subPagesCount} Sub-Pages &middot; {data.stats.sectionsCount} Sections
-              </span>
-            </div>
             <h1>Admin Dashboard</h1>
-            <p>
-              Manage all website pages, sub-pages, departments, media, and submissions inside Payload CMS.
-            </p>
           </div>
 
           <div className="cms-toolbar-actions">
@@ -247,10 +236,6 @@ export function WebsiteUiExplorer({ data }: { data: AdminDirectorySnapshot }) {
             <a href="/admin/globals/website-design" className="cms-btn cms-btn-secondary">
               <Palette size={14} strokeWidth={2} />
               <span>Design &amp; Colors</span>
-            </a>
-            <a href="/admin/globals/site-settings?tab=5" className="cms-btn cms-btn-secondary">
-              <Settings size={14} strokeWidth={2} />
-              <span>Hosting &amp; SEO</span>
             </a>
           </div>
         </div>
@@ -352,7 +337,7 @@ export function WebsiteUiExplorer({ data }: { data: AdminDirectorySnapshot }) {
                     </div>
                     <div className="cms-card-footer">
                       <a href={hit.editHref} className="cms-btn cms-btn-primary">
-                        Edit in Payload CMS &rarr;
+                        Edit Page &rarr;
                       </a>
                     </div>
                   </div>
@@ -366,8 +351,7 @@ export function WebsiteUiExplorer({ data }: { data: AdminDirectorySnapshot }) {
           /* Mode 2: Level 1 — Website Pages Grid */
           <div className="cms-body">
             <div className="cms-step-bar">
-              <strong>Pages &amp; Sections Explorer ({data.pageGroups.length} Modules)</strong>
-              <span className="cms-step-path">Click any module to open its sub-pages and sections</span>
+              <strong>Website Modules ({data.pageGroups.length})</strong>
             </div>
             <div className="cms-grid-3">
               {data.pageGroups.map((pg, idx) => (

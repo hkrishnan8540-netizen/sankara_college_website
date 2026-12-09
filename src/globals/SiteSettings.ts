@@ -7,16 +7,15 @@ import {
   validateOptionalText,
   validatePhone,
   validateRequiredText,
-  validateTextareaField,
 } from '@/lib/adminValidators'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
-  label: 'Site, Header & SEO',
+  label: 'Site & Header Setup',
   admin: {
     group: '4. Design & Settings',
     description:
-      'Control hosted website URL, SEO metadata, favicon, inner page banner, header badges/ticker, Contact Us page details, and Footer links.',
+      'Control header branding, ticker alerts, Contact Us page details, and Footer links.',
   },
   access: {
     read: () => true,
@@ -375,65 +374,44 @@ export const SiteSettings: GlobalConfig = {
             },
           ],
         },
-        {
-          label: '5. Hosting, Domain & SEO',
-          fields: [
-            {
-              name: 'siteBaseUrl',
-              type: 'text',
-              label: 'Hosted Website Public URL (Domain)',
-              defaultValue: 'https://www.sankaracollege.edu.in',
-              validate: validateLinkHref('Hosted Website URL', { allowHash: false }),
-              admin: {
-                description:
-                  'Your live hosted domain URL used for Canonical SEO tags, /sitemap.xml, and /robots.txt.',
-              },
-            },
-            {
-              type: 'row',
-              fields: [
-                {
-                  name: 'seoTitle',
-                  type: 'text',
-                  label: 'Default Browser Title (Home)',
-                  defaultValue: 'Sri Sankara Arts and Science College (Autonomous) | Enathur, Kanchipuram',
-                  validate: validateOptionalText('SEO Title', 180),
-                  admin: { width: '55%' },
-                },
-                {
-                  name: 'seoTitleTemplate',
-                  type: 'text',
-                  label: 'Inner Page Title Suffix Template',
-                  defaultValue: '%s | Sri Sankara Arts and Science College',
-                  validate: validateOptionalText('SEO Title Template', 140),
-                  admin: { width: '45%' },
-                },
-              ],
-            },
-            {
-              name: 'seoDescription',
-              type: 'textarea',
-              label: 'Meta Description (Google Search Summary)',
-              validate: validateTextareaField('SEO Description', { maxLen: 400 }),
-              defaultValue:
-                'Sri Sankara Arts and Science College (Autonomous), Enathur, Kanchipuram - 631 561, Affiliated to University of Madras, ISO 9001:2015 Certified.',
-              admin: { rows: 3 },
-            },
-            {
-              type: 'row',
-              fields: [
-                imageUploadField({ name: 'favicon', label: 'Site Favicon Icon (Optional)', width: '50%' }),
-                imageUploadField({
-                  name: 'innerBannerImage',
-                  label: 'Inner Pages Top Banner Photo',
-                  width: '50%',
-                  description: 'Default campus banner photo shown behind page titles on all inner pages.',
-                }),
-              ],
-            },
-          ],
-        },
       ],
+    },
+    {
+      name: 'siteBaseUrl',
+      type: 'text',
+      defaultValue: 'https://www.sankaracollege.edu.in',
+      admin: { hidden: true },
+    },
+    {
+      name: 'seoTitle',
+      type: 'text',
+      defaultValue: 'Sri Sankara Arts and Science College (Autonomous) | Enathur, Kanchipuram',
+      admin: { hidden: true },
+    },
+    {
+      name: 'seoTitleTemplate',
+      type: 'text',
+      defaultValue: '%s | Sri Sankara Arts and Science College',
+      admin: { hidden: true },
+    },
+    {
+      name: 'seoDescription',
+      type: 'textarea',
+      defaultValue:
+        'Sri Sankara Arts and Science College (Autonomous), Enathur, Kanchipuram - 631 561, Affiliated to University of Madras, ISO 9001:2015 Certified.',
+      admin: { hidden: true },
+    },
+    {
+      name: 'favicon',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { hidden: true },
+    },
+    {
+      name: 'innerBannerImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { hidden: true },
     },
   ],
 }

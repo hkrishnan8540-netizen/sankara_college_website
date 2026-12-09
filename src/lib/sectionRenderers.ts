@@ -332,11 +332,16 @@ export function renderAboutVisionHtml(aboutUs: AboutUs): string {
     .join('\n')
 
   const inaug = (aboutUs.inaugurationImages || [])
-    .map(
-      (img) =>
-        `<li><a class="fancybox" href="${esc(resolveMediaUrl(img.fullImage))}" data-fancybox-group="gallery"><img src="${esc(resolveMediaUrl(img.thumbImage))}"></a></li>`,
-    )
+    .map((img) => {
+      const photoUrl = resolveMediaUrl(img.thumbImage)
+      return `<li><a class="fancybox" href="${esc(photoUrl)}" data-fancybox-group="gallery"><img src="${esc(photoUrl)}" alt="${esc(img.caption || '')}"></a></li>`
+    })
     .join('\n')
+
+  const collectorUrl = resolveMediaUrl(
+    aboutUs.collectorThumb,
+    '/api/media/file/abt-inaug-img3.jpg',
+  )
 
   return `<div class="vision-pad p-50 bdr-btm">
   <div class="row">
@@ -354,7 +359,7 @@ export function renderAboutVisionHtml(aboutUs: AboutUs): string {
       <div class="wid-32">
         <h2>${esc(aboutUs.collectorTitle || 'District Collector Inaugurates Placement Drive and Exhibition')}</h2>
         <div class="single-img">
-          <a class="fancybox" href="${esc(resolveMediaUrl(aboutUs.collectorFull, '/api/media/file/abt-inaug-img3-lar.jpg'))}" data-fancybox-group="gallery"><img src="${esc(resolveMediaUrl(aboutUs.collectorThumb, '/api/media/file/abt-inaug-img3.jpg'))}"></a>
+          <a class="fancybox" href="${esc(collectorUrl)}" data-fancybox-group="gallery"><img src="${esc(collectorUrl)}" alt="${esc(aboutUs.collectorTitle || '')}"></a>
         </div>
       </div>
     </div>

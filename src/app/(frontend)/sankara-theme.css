@@ -5529,3 +5529,213 @@ html, body {
   text-align: center;
   color: #334155;
 }
+
+/* Consistent Responsive Image Alignments (matches original reference proportions for any uploaded photo/icon) */
+.logo img {
+  max-height: 82px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logo-rht ul li img {
+  height: 76px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+}
+
+#slider.nivoSlider img.nivo-main-image {
+  width: 100% !important;
+  aspect-ratio: 1366 / 526;
+  max-height: 540px;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.cap-wid.app-btns a img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.facility-hm ul li img {
+  width: 64px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wel-lft img {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+  max-height: 500px;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.awar-img img {
+  width: 100%;
+  aspect-ratio: 366 / 235;
+  object-fit: cover;
+  object-position: center;
+}
+
+.camp-title,
+.camp-img {
+  height: 320px;
+}
+
+.camp-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cir-img {
+  aspect-ratio: 16 / 10;
+}
+
+.cir-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.depart-list ul li span {
+  overflow: hidden;
+}
+
+.depart-list ul li span img {
+  max-width: 48px;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.d-img-l img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.faculty-list li .faculty-list-img {
+  height: 205px;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.faculty-list li .faculty-list-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.genesis-r img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pat-l img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.members ul li .commit-img img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.campus-list ul li .campus-img {
+  aspect-ratio: 16 / 10;
+}
+
+.campus-list ul li .campus-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.radio-learn img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+#dept-car.owl-carousel .owl-item .fac-img img {
+  width: 100%;
+  aspect-ratio: 256 / 154;
+  object-fit: cover;
+}
+
+.depart-l.news-l img {
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.gallery-list .gal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.social-rht ul li img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.wid-60 ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.wid-60 ul li {
+  width: 100%;
+  float: none;
+  margin: 0;
+}
+
+.wid-60 ul li a,
+.single-img a {
+  display: block;
+}
+
+.wid-60 ul li img,
+.single-img img {
+  width: 100%;
+  aspect-ratio: 375 / 256;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 767px) {
+  .wid-60 ul {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .camp-title,
+  .camp-img {
+    height: 230px;
+  }
+  .wel-lft img {
+    min-height: 320px;
+  }
+  .logo-rht ul li img {
+    height: 52px;
+  }
+}

@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { formatAdminURL } from 'payload/shared'
-import { Hamburger, Link, Logout, NavGroup, useConfig, useNav } from '@payloadcms/ui'
+import { Hamburger, Link, NavGroup, useConfig, useNav } from '@payloadcms/ui'
 import {
   Bell,
   BookOpen,
@@ -162,7 +162,7 @@ export function AdminNavClient({ navGroups }: { navGroups: AdminNavGroupData[] }
             </div>
             <div className="sankara-nav-brand-meta">
               <span className="sankara-nav-brand-title">Sri Sankara CMS</span>
-              <span className="sankara-nav-brand-sub">Payload Admin Panel</span>
+              <span className="sankara-nav-brand-sub">Admin Portal</span>
             </div>
           </div>
 
@@ -217,10 +217,6 @@ export function AdminNavClient({ navGroups }: { navGroups: AdminNavGroupData[] }
               })}
             </NavGroup>
           ))}
-
-          <div className={`${baseClass}__controls sankara-nav-controls`}>
-            <Logout />
-          </div>
         </nav>
       </div>
 

@@ -126,10 +126,15 @@ export const AboutUs: GlobalConfig = {
                 {
                   type: 'row',
                   fields: [
-                    imageUploadField({ name: 'thumbImage', label: 'Thumbnail Photo', required: true, width: '34%' }),
-                    imageUploadField({ name: 'fullImage', label: 'Full-Size Photo', required: true, width: '33%' }),
-                    { name: 'caption', type: 'text', admin: { width: '33%' } },
+                    imageUploadField({ name: 'thumbImage', label: 'Photo', required: true, width: '50%' }),
+                    { name: 'caption', type: 'text', admin: { width: '50%' } },
                   ],
+                },
+                {
+                  name: 'fullImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  admin: { hidden: true },
                 },
               ],
             },
@@ -138,12 +143,12 @@ export const AboutUs: GlobalConfig = {
               type: 'text',
               defaultValue: 'District Collector Inaugurates Placement Drive and Exhibition',
             },
+            imageUploadField({ name: 'collectorThumb', label: 'Photo' }),
             {
-              type: 'row',
-              fields: [
-                imageUploadField({ name: 'collectorThumb', label: 'Thumbnail Photo', width: '50%' }),
-                imageUploadField({ name: 'collectorFull', label: 'Full-Size Photo', width: '50%' }),
-              ],
+              name: 'collectorFull',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { hidden: true },
             },
           ],
         },

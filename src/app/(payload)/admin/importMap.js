@@ -30,6 +30,7 @@ import { ColorPickerField as ColorPickerField_d572ded1c017fe858839e8cdc754e090 }
 import { AdminNav as AdminNav_2623bc737c612ce9420322f2210a7f19 } from '@/components/admin/AdminNav'
 import { AdminIcon as AdminIcon_cf05759dc79b7737cf5272e2ef70392b } from '@/components/admin/AdminGraphics'
 import { AdminLogo as AdminLogo_cf05759dc79b7737cf5272e2ef70392b } from '@/components/admin/AdminGraphics'
+import { AdminAuthActions as AdminAuthActions_bc39a159b25b5a76d46dda0838eeceee } from '@/components/admin/AdminAuthActions'
 import { WebsiteUiDashboard as WebsiteUiDashboard_646d313d8de8aa9dc37010747087f9ed } from '@/components/admin/WebsiteUiDashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -67,6 +68,7 @@ export const importMap = {
   "@/components/admin/AdminNav#AdminNav": AdminNav_2623bc737c612ce9420322f2210a7f19,
   "@/components/admin/AdminGraphics#AdminIcon": AdminIcon_cf05759dc79b7737cf5272e2ef70392b,
   "@/components/admin/AdminGraphics#AdminLogo": AdminLogo_cf05759dc79b7737cf5272e2ef70392b,
+  "@/components/admin/AdminAuthActions#AdminAuthActions": AdminAuthActions_bc39a159b25b5a76d46dda0838eeceee,
   "@/components/admin/WebsiteUiDashboard#WebsiteUiDashboard": WebsiteUiDashboard_646d313d8de8aa9dc37010747087f9ed,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

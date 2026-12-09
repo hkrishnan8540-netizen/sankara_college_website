@@ -9,8 +9,8 @@ const GLOBAL_INFO: Record<string, { section: string; tip: string }> = {
     tip: 'Switch tabs below (Hero Slider, Quick Access, Welcome Split, Latest News, Campus Showcase, Circular & Announcement) and click Save.',
   },
   'site-settings': {
-    section: 'Site Setup, Header, Footer & Hosting SEO',
-    tip: 'Switch tabs below to edit Header Branding, Ticker, Contact Details, Footer Links, or Hosting & SEO.',
+    section: 'Site Setup, Header & Footer',
+    tip: 'Switch tabs below to edit Header Branding, Ticker, Contact Details, or Footer Links.',
   },
   navigation: {
     section: 'Main Navigation Menu',
@@ -105,30 +105,22 @@ export function DocumentLiveBar() {
     return () => window.clearTimeout(timer1)
   }, [collectionSlug, globalSlug])
 
-  let sectionTitle = 'Website Content Editor'
-  let tip = 'Update any field below and click Save in the top-right to apply changes.'
+  let sectionTitle = 'Content Editor'
 
   if (globalSlug && GLOBAL_INFO[globalSlug]) {
     sectionTitle = GLOBAL_INFO[globalSlug].section
-    tip = GLOBAL_INFO[globalSlug].tip
   } else if (collectionSlug === 'departments') {
-    sectionTitle = 'Department Page Editor'
-    tip = 'Use tabs below for Card Overview, About Department, Staff Details, Syllabus PDFs & Sub-Pages.'
+    sectionTitle = 'Department Editor'
   } else if (collectionSlug === 'courses') {
-    sectionTitle = 'Course Sub-Page Editor'
-    tip = 'Edit course overview, eligibility, and semester-wise subjects below.'
+    sectionTitle = 'Course Editor'
   } else if (collectionSlug === 'pages') {
-    sectionTitle = 'Website Inner Page Editor'
-    tip = 'Edit visually with Rich Text or Structured Fields. Toggle Status to Draft to hide from visitors.'
+    sectionTitle = 'Page Editor'
   } else if (collectionSlug === 'news') {
-    sectionTitle = 'News, Events & Seminars Editor'
-    tip = 'Check "Featured on Home" to show this item in the Homepage Latest News carousel.'
+    sectionTitle = 'News & Events Editor'
   } else if (collectionSlug === 'circulars') {
-    sectionTitle = 'Circular / Announcement Editor'
-    tip = 'Check "Show on Home" to display this notice inside the Homepage Circular & Announcement boxes.'
+    sectionTitle = 'Circular & Notice Editor'
   } else if (collectionSlug === 'gallery-albums') {
     sectionTitle = 'Photo Gallery Editor'
-    tip = 'Add or reorder campus photos with captions below.'
   }
 
   return (
@@ -139,8 +131,8 @@ export function DocumentLiveBar() {
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: '12px',
-        padding: '12px 16px',
-        marginBottom: '18px',
+        padding: '10px 14px',
+        marginBottom: '16px',
         borderRadius: '6px',
         background: 'var(--theme-elevation-50, #f8fafc)',
         border: '1px solid var(--theme-elevation-150, #dbe4f0)',
@@ -148,22 +140,17 @@ export function DocumentLiveBar() {
         color: 'var(--theme-text, #0f172a)',
       }}
     >
-      <div style={{ minWidth: '240px', flex: '1 1 auto' }}>
-        <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#142c4d' }}>
-          {sectionTitle}
-        </div>
-        <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>{tip}</div>
-      </div>
+      <div style={{ fontSize: '13.5px', fontWeight: 700 }}>{sectionTitle}</div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
         <a
           href="/admin"
           style={{
-            padding: '6px 12px',
+            padding: '5px 11px',
             borderRadius: '5px',
-            border: '1px solid #cbd5e1',
-            background: '#ffffff',
-            color: '#142c4d',
+            border: '1px solid var(--theme-elevation-200, #cbd5e1)',
+            background: 'var(--theme-elevation-0, #ffffff)',
+            color: 'var(--theme-text, #142c4d)',
             fontSize: '12px',
             fontWeight: 600,
             textDecoration: 'none',
