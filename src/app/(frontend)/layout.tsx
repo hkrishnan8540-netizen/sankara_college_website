@@ -10,7 +10,7 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { siteSettings } = await getSiteShellData()
-  const faviconUrl = resolveMediaUrl(siteSettings?.favicon, '/assets/images/favicon.ico')
+  const faviconUrl = resolveMediaUrl(siteSettings?.favicon)
 
   return {
     title: {
@@ -23,9 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       siteSettings?.seoDescription ||
       'Sri Sankara Arts and Science College (Autonomous), Enathur, Kanchipuram - 631 561, Affiliated to University of Madras, ISO 9001:2015 Certified.',
-    icons: {
-      icon: faviconUrl,
-    },
+    ...(faviconUrl ? { icons: { icon: faviconUrl } } : {}),
   }
 }
 
@@ -52,6 +50,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           {children}
           <SiteFooter
             siteSettings={siteSettings}
+            navigation={navigation}
             showFooterCalendar={websiteDesign?.showFooterCalendar}
             showSocialLinks={websiteDesign?.showSocialLinks}
           />

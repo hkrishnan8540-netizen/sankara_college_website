@@ -245,15 +245,17 @@ export function HtmlContentViewer({ html }: { html: string }) {
       if (!href || href === '#' || href.startsWith('javascript:')) return
 
       if (href.startsWith('/view-document')) {
-        e.preventDefault()
-        router.push(href)
+        const downloadHref = toLocalDocumentViewerUrl(href)
+        anchor.href = downloadHref
+        anchor.setAttribute('download', '')
+        anchor.removeAttribute('target')
         return
       }
 
       if (href.startsWith('/') && isDocumentPath(href)) {
-        e.preventDefault()
-        const docTitle = anchor.textContent?.trim() || ''
-        router.push(toLocalDocumentViewerUrl(href, docTitle))
+        anchor.href = toLocalDocumentViewerUrl(href)
+        anchor.setAttribute('download', '')
+        anchor.removeAttribute('target')
         return
       }
 

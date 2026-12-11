@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import type { Media } from '@/payload-types'
-import { isExternalHttpUrl, resolveMediaUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
+import { isDocumentPath, isExternalHttpUrl, resolveMediaUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
 
 export interface HomeCircularCard {
   id: number | string
@@ -72,6 +72,7 @@ export function CircularAnnouncementSplit({
                     (c.slug ? `/circular/${encodeURIComponent(c.slug)}` : '/media/circular')
                   const href = toLocalDocumentViewerUrl(rawHref, c.title)
                   const ext = isExternalUrl(href)
+                  const download = !ext && isDocumentPath(href)
                   return (
                     <div className="owl-item" key={c.id}>
                       <div className="item">
@@ -79,7 +80,9 @@ export function CircularAnnouncementSplit({
                           {resolveMediaUrl(c.image) ? <img src={resolveMediaUrl(c.image)} alt="" /> : null}
                         </div>
                         <h3>
-                          {ext ? (
+                          {download ? (
+                            <a href={href} download>{c.title}</a>
+                          ) : ext ? (
                             <a href={href} target="_blank" rel="noopener noreferrer">
                               {c.title}
                             </a>
@@ -88,7 +91,9 @@ export function CircularAnnouncementSplit({
                           )}
                         </h3>
                         <p>{c.excerpt}</p>
-                        {ext ? (
+                        {download ? (
+                          <a className="link" href={href} download>Read More</a>
+                        ) : ext ? (
                           <a className="link" href={href} target="_blank" rel="noopener noreferrer">
                             Read More
                           </a>
@@ -133,7 +138,12 @@ export function CircularAnnouncementSplit({
           onMouseEnter={() => setAnnPaused(true)}
           onMouseLeave={() => setAnnPaused(false)}
         >
-          <h2>{announcementHeading}</h2>
+          <div className="home-announcement-heading">
+            <h2>{announcementHeading}</h2>
+            <Link className="home-announcement-explore" href="/media/announcements">
+              Explore Announcements <span aria-hidden="true">→</span>
+            </Link>
+          </div>
           <div className="demo5">
             <ul>
               {rotatedAnnouncements.map((ann) => {
@@ -142,9 +152,14 @@ export function CircularAnnouncementSplit({
                   (ann.slug ? `/circular/${encodeURIComponent(ann.slug)}` : '/media/circular')
                 const href = toLocalDocumentViewerUrl(rawHref, ann.excerpt || ann.title)
                 const ext = isExternalUrl(href)
+                const download = !ext && isDocumentPath(href)
                 return (
                   <li key={ann.id}>
-                    {ext ? (
+                    {download ? (
+                      <a href={href} download>
+                        <p className="font-13">{ann.excerpt || ann.title}</p>
+                      </a>
+                    ) : ext ? (
                       <a target="_blank" href={href} rel="noopener noreferrer">
                         <p className="font-13">{ann.excerpt || ann.title}</p>
                       </a>

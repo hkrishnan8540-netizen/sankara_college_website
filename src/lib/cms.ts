@@ -8,15 +8,15 @@ export async function getCmsPayload() {
 
 export async function getWebsiteDesignGlobal() {
   const payload = await getCmsPayload()
-  return payload.findGlobal({ slug: 'website-design' }).catch(() => null)
+  return payload.findGlobal({ slug: 'website-design', depth: 2 }).catch(() => null)
 }
 
 export async function getSiteShellData() {
   const payload = await getCmsPayload()
   const [siteSettings, navigation, websiteDesign] = await Promise.all([
-    payload.findGlobal({ slug: 'site-settings' }),
-    payload.findGlobal({ slug: 'navigation' }),
-    payload.findGlobal({ slug: 'website-design' }).catch(() => null),
+    payload.findGlobal({ slug: 'site-settings', depth: 2 }),
+    payload.findGlobal({ slug: 'navigation', depth: 2 }),
+    payload.findGlobal({ slug: 'website-design', depth: 2 }).catch(() => null),
   ])
   return { siteSettings, navigation, websiteDesign }
 }
@@ -47,18 +47,20 @@ export async function getHomepageData() {
   const payload = await getCmsPayload()
   const [homepage, websiteDesign, newsRes, circularsRes] = await Promise.all([
     payload.findGlobal({ slug: 'homepage', depth: 2 }),
-    payload.findGlobal({ slug: 'website-design' }).catch(() => null),
+    payload.findGlobal({ slug: 'website-design', depth: 2 }).catch(() => null),
     payload.find({
       collection: 'news',
       where: { featuredOnHome: { equals: true } },
       sort: 'homeOrder',
       limit: 12,
+      depth: 2,
     }),
     payload.find({
       collection: 'circulars',
       where: { showOnHome: { equals: true } },
       sort: 'sortOrder',
       limit: 20,
+      depth: 2,
     }),
   ])
 
@@ -94,6 +96,7 @@ export async function getHomepageData() {
       where: { category: { equals: 'news' } },
       sort: 'sortOrder',
       limit: 10,
+      depth: 2,
     })
     featuredNews = fallbackNews.docs
   }
@@ -185,6 +188,19 @@ export async function getNewsByCategory(category: 'news' | 'event' | 'conference
     where: { category: { equals: category } },
     sort: 'sortOrder',
     limit: 250,
+    depth: 2,
+  })
+  return res.docs
+}
+
+export async function getAnnouncements() {
+  const payload = await getCmsPayload()
+  const res = await payload.find({
+    collection: 'circulars',
+    where: { kind: { equals: 'announcement' } },
+    sort: 'sortOrder',
+    limit: 250,
+    depth: 2,
   })
   return res.docs
 }
@@ -198,6 +214,7 @@ export async function getNewsBySlug(rawSlug: string) {
       or: [{ slug: { equals: cleanSlug } }, { slug: { equals: rawSlug } }],
     },
     limit: 1,
+    depth: 2,
   })
   return res.docs[0] || null
 }
@@ -209,6 +226,7 @@ export async function getCircularBySlug(rawSlug: string) {
     collection: 'circulars',
     where: { slug: { equals: cleanSlug } },
     limit: 1,
+    depth: 2,
   })
   return res.docs[0] || null
 }
@@ -219,6 +237,7 @@ export async function getDepartmentsList() {
     collection: 'departments',
     sort: 'sortOrder',
     limit: 50,
+    depth: 2,
   })
   return res.docs
 }
@@ -229,6 +248,7 @@ export async function getCoursesList() {
     collection: 'courses',
     sort: 'sortOrder',
     limit: 100,
+    depth: 2,
   })
   return res.docs
 }
@@ -239,38 +259,39 @@ export async function getGalleryAlbums() {
     collection: 'gallery-albums',
     sort: 'sortOrder',
     limit: 20,
+    depth: 2,
   })
   return res.docs
 }
 
 export async function getAboutUsGlobal() {
   const payload = await getCmsPayload()
-  return payload.findGlobal({ slug: 'about-us' })
+  return payload.findGlobal({ slug: 'about-us', depth: 2 })
 }
 
 export async function getAdmissionsPortalGlobal() {
   const payload = await getCmsPayload()
-  return payload.findGlobal({ slug: 'admissions-portal' })
+  return payload.findGlobal({ slug: 'admissions-portal', depth: 2 })
 }
 
 export async function getAcademicsPortalGlobal() {
   const payload = await getCmsPayload()
-  return payload.findGlobal({ slug: 'academics-portal' })
+  return payload.findGlobal({ slug: 'academics-portal', depth: 2 })
 }
 
 export async function getActivitiesPortalGlobal() {
   const payload = await getCmsPayload()
-  return payload.findGlobal({ slug: 'activities-portal' })
+  return payload.findGlobal({ slug: 'activities-portal', depth: 2 })
 }
 
 export async function getMediaPortalGlobal() {
   const payload = await getCmsPayload()
-  return payload.findGlobal({ slug: 'media-portal' })
+  return payload.findGlobal({ slug: 'media-portal', depth: 2 })
 }
 
 export async function getNirfIqacPortalGlobal() {
   const payload = await getCmsPayload()
-  return payload.findGlobal({ slug: 'nirf-iqac-portal' })
+  return payload.findGlobal({ slug: 'nirf-iqac-portal', depth: 2 })
 }
 
 export async function getDepartmentBySlug(slug: string) {
@@ -280,6 +301,7 @@ export async function getDepartmentBySlug(slug: string) {
     collection: 'departments',
     where: { slug: { equals: clean } },
     limit: 1,
+    depth: 2,
   })
   return res.docs[0] || null
 }
@@ -291,6 +313,7 @@ export async function getCourseByPath(rawPath: string) {
     collection: 'courses',
     where: { pagePath: { equals: clean } },
     limit: 1,
+    depth: 2,
   })
   return res.docs[0] || null
 }
@@ -347,3 +370,4 @@ export async function searchSiteContent(query: string) {
     circulars: circularsRes.docs,
   }
 }
+

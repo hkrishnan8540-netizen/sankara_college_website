@@ -1163,6 +1163,29 @@ html[data-theme='dark'] .sankara-nav-item--active .sankara-nav-icon {
   overflow: hidden;
 }
 
+/* The media collection uses the custom visual grid as its only list view. */
+body:has(.sankara-media-gallery-panel) .table,
+body:has(.sankara-media-gallery-panel) .collection-list__table {
+  display: none !important;
+}
+
+.sankara-media-file-preview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--theme-elevation-500, #64748b);
+}
+
+.sankara-media-file-preview span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
 .sankara-media-gallery-head {
   display: flex;
   flex-wrap: wrap;
@@ -2315,4 +2338,40 @@ html[data-theme='dark'] {
     border-color: #60a5fa;
     background: rgba(59, 130, 246, 0.12);
   }
+}
+/* Live public-site preview on the Design global */
+.sankara-design-preview {
+  position: fixed;
+  z-index: 20;
+  top: 105px;
+  right: 24px;
+  width: 40vw;
+  margin: 0;
+  border: 1px solid var(--theme-elevation-200, #dbe2ea);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--theme-elevation-0, #fff);
+}
+body:has(.sankara-design-preview) .document-fields__main {
+  flex: 0 0 55%;
+  max-width: 55%;
+}
+.sankara-design-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--theme-elevation-50, #f8fafc);
+}
+.sankara-design-preview-head strong { display: block; font-size: 15px; }
+.sankara-design-preview-head p { margin: 4px 0 0; color: var(--theme-elevation-600, #64748b); font-size: 13px; }
+.sankara-design-preview-head a { white-space: nowrap; font-size: 13px; }
+.sankara-design-preview-frame-wrap { height: calc(100vh - 190px); min-height: 420px; background: #fff; }
+.sankara-design-preview iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 640px) {
+  .sankara-design-preview { position: static; width: 100%; margin: 20px 0; }
+  body:has(.sankara-design-preview) .document-fields__main { flex: 1 1 auto; max-width: 100%; }
+  .sankara-design-preview-head { align-items: flex-start; flex-direction: column; }
+  .sankara-design-preview-frame-wrap { height: 520px; }
 }

@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import type { SiteSetting } from '@/payload-types'
-import { resolveMediaUrl } from '@/lib/mediaUrl'
+import type { Navigation, SiteSetting } from '@/payload-types'
+import { isDocumentPath, isExternalHttpUrl, resolveMediaUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
 
 const MONTHS = [
   'January',
@@ -158,14 +158,25 @@ function FooterCalendar() {
 
 export function SiteFooter({
   siteSettings,
+  navigation,
   showFooterCalendar = true,
   showSocialLinks = true,
 }: {
   siteSettings: SiteSetting
+  navigation?: Navigation | null
   showFooterCalendar?: boolean | null
   showSocialLinks?: boolean | null
 }) {
   const quickLinks = siteSettings?.quickLinks || []
+  const footerOnlyNavigation = (navigation?.items || [])
+    .filter((item) => item.show === false)
+    .flatMap((item) => [
+      ...(item.href && item.href !== '#' ? [{ label: item.label, href: item.href }] : []),
+      ...(item.subItems || []).flatMap((sub) => [
+        { label: sub.label, href: sub.href },
+        ...(sub.nestedItems || []).map((nested) => ({ label: nested.label, href: nested.href })),
+      ]),
+    ])
   const socialLinks = siteSettings?.socialLinks || []
   const extraFooterContacts = (siteSettings?.extraContacts || []).filter(
     (item) => item?.showInFooter !== false && Boolean(item?.label && item?.value),
@@ -179,6 +190,17 @@ export function SiteFooter({
   const showAntiraggingEmail = Boolean(siteSettings?.showFooterAntiraggingEmail)
   const showWebsite = siteSettings?.showFooterWebsite !== false
 
+  const renderFooterLink = (rawHref: string, label: string) => {
+    const href = toLocalDocumentViewerUrl(rawHref, label)
+    if (!isExternalHttpUrl(href) && isDocumentPath(href)) {
+      return <a href={href} download>{label}</a>
+    }
+    if (isExternalHttpUrl(href)) {
+      return <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+    }
+    return <Link href={href}>{label}</Link>
+  }
+
   return (
     <footer>
       <div className="footer-top">
@@ -188,7 +210,12 @@ export function SiteFooter({
             <ul id="menu-quick-links" className="nav">
               {quickLinks.map((ql, idx) => (
                 <li key={idx} className="menu-item">
-                  <Link href={ql.href}>{ql.label}</Link>
+                  {renderFooterLink(ql.href, ql.label)}
+                </li>
+              ))}
+              {footerOnlyNavigation.map((item, idx) => (
+                <li key={`footer-nav-${idx}`} className="menu-item">
+                  {renderFooterLink(item.href, item.label)}
                 </li>
               ))}
             </ul>

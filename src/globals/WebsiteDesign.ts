@@ -98,6 +98,15 @@ export const WebsiteDesign: GlobalConfig = {
               },
             },
             {
+              name: 'websitePreview',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field: '@/components/admin/WebsiteDesignPreviewField#WebsiteDesignPreviewField',
+                },
+              },
+            },
+            {
               type: 'row',
               fields: [
                 {
@@ -211,12 +220,27 @@ export const WebsiteDesign: GlobalConfig = {
                   type: 'select',
                   label: 'Body Text Font',
                   defaultValue: 'latoregular',
+                  admin: {
+                    description: 'Current site body font: Lato Regular. Choose another bundled or system font.',
+                  },
                   options: [
                     { label: 'Lato (Classic Default)', value: 'latoregular' },
-                    { label: 'Roboto Slab', value: 'roboto_slabregular' },
-                    { label: 'Lora Editorial Serif', value: 'loraregular' },
+                    { label: 'Lato Light', value: 'latolight' },
+                    { label: 'Lato Medium', value: 'latomedium' },
+                    { label: 'Lato Semi Bold', value: 'latosemibold' },
+                    { label: 'Lato Bold', value: 'latobold' },
+                    { label: 'Roboto Slab Regular', value: 'roboto_slabregular' },
+                    { label: 'Roboto Slab Light', value: 'roboto_slablight' },
+                    { label: 'Roboto Slab Bold', value: 'roboto_slabbold' },
+                    { label: 'Lora Regular', value: 'loraregular' },
+                    { label: 'Lora Bold', value: 'lorabold' },
                     { label: 'Modern System Sans-Serif', value: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif' },
+                    { label: 'Arial', value: 'Arial, sans-serif' },
+                    { label: 'Verdana', value: 'Verdana, sans-serif' },
+                    { label: 'Trebuchet MS', value: 'Trebuchet MS, sans-serif' },
+                    { label: 'Tahoma', value: 'Tahoma, sans-serif' },
                     { label: 'Classic Serif (Georgia)', value: 'Georgia, serif' },
+                    { label: 'Times New Roman', value: 'Times New Roman, serif' },
                   ],
                 },
                 {
@@ -224,15 +248,41 @@ export const WebsiteDesign: GlobalConfig = {
                   type: 'select',
                   label: 'Headings Font',
                   defaultValue: 'roboto_slabregular',
+                  admin: {
+                    description: 'Choose a bundled or system font for page and section headings.',
+                  },
                   options: [
-                    { label: 'Roboto Slab (Classic Default)', value: 'roboto_slabregular' },
-                    { label: 'Lora Editorial Serif', value: 'loraregular' },
+                    { label: 'Roboto Slab Regular (Classic Default)', value: 'roboto_slabregular' },
+                    { label: 'Roboto Slab Light', value: 'roboto_slablight' },
+                    { label: 'Roboto Slab Bold', value: 'roboto_slabbold' },
+                    { label: 'Lora Regular', value: 'loraregular' },
+                    { label: 'Lora Bold', value: 'lorabold' },
+                    { label: 'Lato Regular', value: 'latoregular' },
+                    { label: 'Lato Light', value: 'latolight' },
+                    { label: 'Lato Medium', value: 'latomedium' },
+                    { label: 'Lato Semi Bold', value: 'latosemibold' },
                     { label: 'Lato Bold', value: 'latobold' },
                     { label: 'Modern System Sans-Serif', value: 'system-ui, -apple-system, Segoe UI, sans-serif' },
+                    { label: 'Arial', value: 'Arial, sans-serif' },
+                    { label: 'Verdana', value: 'Verdana, sans-serif' },
+                    { label: 'Trebuchet MS', value: 'Trebuchet MS, sans-serif' },
+                    { label: 'Tahoma', value: 'Tahoma, sans-serif' },
                     { label: 'Classic Serif (Georgia)', value: 'Georgia, serif' },
+                    { label: 'Times New Roman', value: 'Times New Roman, serif' },
                   ],
                 },
               ],
+            },
+            // Retain retired custom-font columns in the schema while keeping them out of the admin form.
+            {
+              name: 'customBodyFontFamily',
+              type: 'text',
+              admin: { hidden: true },
+            },
+            {
+              name: 'customBodyFontUrl',
+              type: 'text',
+              admin: { hidden: true },
             },
             {
               type: 'row',

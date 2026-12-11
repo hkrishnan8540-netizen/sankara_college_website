@@ -20,6 +20,8 @@ interface NewsDocSummary {
   dateLabel?: string
   summary?: string
   featuredImage?: number | MediaThumb | null
+  richContent?: unknown
+  contentHtml?: string
 }
 
 interface CircularDocSummary {
@@ -33,6 +35,8 @@ interface CircularDocSummary {
   attachmentFile?: number | MediaThumb | null
   attachmentUrl?: string
   externalUrl?: string
+  richContent?: unknown
+  contentHtml?: string
 }
 
 type PickerDoc = NewsDocSummary | CircularDocSummary
@@ -856,40 +860,162 @@ export const HighlightNewsPickerField: RelationshipFieldClientComponent = (props
  * Quick-Add & Tick-Box Selector for Circulars (Tab 6).
  */
 export const QuickAddCircularBar: UIFieldClientComponent = (props) => (
-  <QuickAddArrayBar
-    mode="circulars"
-    arrayPath="homeCirculars"
-    linkFieldName="linkedCircular"
-    schemaPathProp={props.schemaPath}
-    titleText="Select Existing Circulars (Tick Box Picker)"
-    descriptionText="Tick circulars to show in the Home Page Circular box, or toggle Show on Home inside each item."
-    modalHeading="Tick Circulars to Show on Home Page"
-    modalSubtitle="Check/uncheck Circulars & Notices, then click Apply Selected."
-    actionLabel="Select"
-    buttons={[
-      {
-        label: 'Select Existing Circulars',
-        filter: 'circular',
-        primary: true,
-        icon: <FileText size={14} strokeWidth={2} />,
-      },
-    ]}
-    buildSubFieldState={(picked) => {
-      const doc = picked as CircularDocSummary
-      const imgId = extractId(doc.image)
-      const pdfId = extractId(doc.attachmentFile)
-      return {
-        linkedCircular: makeFieldState(doc.id),
-        title: makeFieldState(doc.title || ''),
-        linkHref: makeFieldState(getCircularFrontendHref(doc)),
-        showOnHome: makeFieldState(true),
-        excerpt: makeFieldState(doc.excerpt || ''),
-        ...(imgId ? { image: makeFieldState(imgId) } : {}),
-        ...(pdfId ? { pdfFile: makeFieldState(pdfId) } : {}),
-      }
-    }}
-  />
+  <>
+    <QuickAddArrayBar
+      mode="circulars"
+      arrayPath="homeCirculars"
+      linkFieldName="linkedCircular"
+      schemaPathProp={props.schemaPath}
+      titleText="Select Existing Circulars (Tick Box Picker)"
+      descriptionText="Tick circulars to show in the Home Page Circular box, or toggle Show on Home inside each item."
+      modalHeading="Tick Circulars to Show on Home Page"
+      modalSubtitle="Check/uncheck Circulars & Notices, then click Apply Selected."
+      actionLabel="Select"
+      buttons={[
+        {
+          label: 'Select Existing Circulars',
+          filter: 'circular',
+          primary: true,
+          icon: <FileText size={14} strokeWidth={2} />,
+        },
+      ]}
+      buildSubFieldState={(picked) => {
+        const doc = picked as CircularDocSummary
+        const imgId = extractId(doc.image)
+        const pdfId = extractId(doc.attachmentFile)
+        return {
+          linkedCircular: makeFieldState(doc.id),
+          title: makeFieldState(doc.title || ''),
+          linkHref: makeFieldState(getCircularFrontendHref(doc)),
+          showOnHome: makeFieldState(true),
+          excerpt: makeFieldState(doc.excerpt || ''),
+          ...(imgId ? { image: makeFieldState(imgId) } : {}),
+          ...(pdfId ? { pdfFile: makeFieldState(pdfId) } : {}),
+        }
+      }}
+    />
+    <QuickAddArrayBar
+      mode="news"
+      arrayPath="homeCirculars"
+      linkFieldName="linkedNews"
+      schemaPathProp={props.schemaPath}
+      titleText="Add Existing News or Events to Circulars"
+      descriptionText="Choose previously created News or Events; their title, link, summary, and photo are copied into the Circular cards."
+      modalHeading="Add Existing News or Events to Circulars"
+      modalSubtitle="Select News or Events to add as cards in the Home Page Circular section."
+      actionLabel="Select"
+      buttons={[
+        { label: 'Add Existing News', filter: 'news', primary: true, icon: <Newspaper size={14} strokeWidth={2} /> },
+        { label: 'Add Existing Events', filter: 'event', icon: <Calendar size={14} strokeWidth={2} /> },
+      ]}
+      buildSubFieldState={(picked) => {
+        const doc = picked as NewsDocSummary
+        const imageId = extractId(doc.featuredImage)
+        return {
+          title: makeFieldState(doc.title || ''),
+          linkHref: makeFieldState(getNewsFrontendHref(doc)),
+          showOnHome: makeFieldState(true),
+          excerpt: makeFieldState(doc.summary || ''),
+          ...(imageId ? { image: makeFieldState(imageId) } : {}),
+        }
+      }}
+    />
+  </>
 )
+
+/** Fill a new Circular / Announcement form from an existing News, Event, or Circular document. */
+export const CreateCircularFromExistingField: UIFieldClientComponent = () => {
+  const { dispatchFields, setModified } = useForm()
+  const [modalOpen, setModalOpen] = useState(false)
+  const [pickerMode, setPickerMode] = useState<'news' | 'circulars'>('news')
+  const [initialFilter, setInitialFilter] = useState('news')
+  const [status, setStatus] = useState('')
+
+  const updateField = (path: string, value: unknown) => {
+    dispatchFields({ type: 'UPDATE', path, value, valid: true })
+  }
+
+  const openPicker = (mode: 'news' | 'circulars', filter: string) => {
+    setPickerMode(mode)
+    setInitialFilter(filter)
+    setStatus('')
+    setModalOpen(true)
+  }
+
+  const fillFromExisting = (picked: PickerDoc) => {
+    const title = picked.title || ''
+    const baseSlug = (picked.slug || title)
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+    const isCircular = 'kind' in picked
+    const suffix = isCircular ? `-copy-${Date.now().toString(36)}` : ''
+
+    updateField('title', title)
+    updateField('slug', `${baseSlug || 'notice'}${suffix}`)
+    updateField('dateLabel', picked.dateLabel || '')
+    updateField('showOnHome', true)
+
+    if (isCircular) {
+      const doc = picked as CircularDocSummary
+      updateField('kind', doc.kind || 'circular')
+      updateField('excerpt', doc.excerpt || '')
+      updateField('image', extractId(doc.image))
+      updateField('attachmentFile', extractId(doc.attachmentFile))
+      updateField('attachmentUrl', doc.attachmentUrl || '')
+      updateField('externalUrl', doc.externalUrl || '')
+      if (doc.richContent) updateField('richContent', doc.richContent)
+      updateField('contentHtml', doc.contentHtml || '')
+      setStatus(`Copied “${title}” into the form. Review it, then create the new item.`)
+    } else {
+      const doc = picked as NewsDocSummary
+      updateField('kind', 'circular')
+      updateField('excerpt', doc.summary || '')
+      updateField('image', extractId(doc.featuredImage))
+      updateField('attachmentFile', null)
+      updateField('attachmentUrl', '')
+      updateField('externalUrl', getNewsFrontendHref(doc))
+      if (doc.richContent) updateField('richContent', doc.richContent)
+      updateField('contentHtml', doc.contentHtml || '')
+      setStatus(`Copied ${formatCategoryBadge('news', doc)} “${title}” into the Circular form.`)
+    }
+
+    setModified(true)
+    setModalOpen(false)
+  }
+
+  return (
+    <div className="sankara-quick-add-bar">
+      <div className="sankara-quick-add-info">
+        <strong>Create from Existing</strong>
+        <span>Start a new Circular or Announcement using a previously created News, Event, or Circular.</span>
+      </div>
+      <div className="sankara-quick-add-btns">
+        <button type="button" className="sankara-upload-btn is-primary" onClick={() => openPicker('news', 'news')}>
+          <Newspaper size={14} strokeWidth={2} />
+          <span>Existing News / Event</span>
+        </button>
+        <button type="button" className="sankara-upload-btn" onClick={() => openPicker('circulars', 'all')}>
+          <FileText size={14} strokeWidth={2} />
+          <span>Existing Circular / Announcement</span>
+        </button>
+      </div>
+      {status && <div className="sankara-quick-add-status">{status}</div>}
+      <CollectionPickerModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        mode={pickerMode}
+        initialFilter={initialFilter}
+        heading="Create from Existing Item"
+        subtitle="Choose an existing item to copy into this new Circular or Announcement form."
+        actionLabel="Use This Item"
+        onSelect={fillFromExisting}
+      />
+    </div>
+  )
+}
 
 /**
  * Inline row picker inside each homeCirculars entry.

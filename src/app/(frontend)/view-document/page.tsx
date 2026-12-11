@@ -26,7 +26,7 @@ export default async function ViewDocumentPage({
   ])
 
   const displayTitle = title.trim() || doc.filename || 'Document Viewer'
-  const bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage, '/api/media/file/inner-banner.jpg')
+  const bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage)
   const badgeLabel =
     doc.fileType === 'pdf'
       ? 'PDF Document'

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { isExternalHttpUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
+import { isDocumentPath, isExternalHttpUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
 
 export interface CarouselNewsItem {
   id: number | string
@@ -44,7 +44,12 @@ export function LatestNewsCarousel({
   return (
     <div className="latest-news">
       <div className="row">
-        <h1>{heading}</h1>
+        <div className="latest-news-heading-row">
+          <h1>{heading}</h1>
+          <Link className="latest-news-explore" href="/media/news">
+            Explore News <span aria-hidden="true">→</span>
+          </Link>
+        </div>
         <div className="owl-carousel owl-theme owl-loaded" id="latest-news">
           <div className="owl-stage-outer">
             <div className="latest-news-owl-grid">
@@ -54,6 +59,7 @@ export function LatestNewsCarousel({
                   (item.slug ? `/sankara-news/${encodeURIComponent(item.slug)}` : '/media/news')
                 const href = toLocalDocumentViewerUrl(rawHref, item.title)
                 const ext = isExternalUrl(href)
+                const download = !ext && isDocumentPath(href)
                 const inner = (
                   <>
                     <h2>{badge}</h2>
@@ -65,7 +71,9 @@ export function LatestNewsCarousel({
                 return (
                   <div className="owl-item" key={`${item.id}-${badge}`}>
                     <div className="item">
-                      {ext ? (
+                      {download ? (
+                        <a href={href} download>{inner}</a>
+                      ) : ext ? (
                         <a href={href} target="_blank" rel="noopener noreferrer">
                           {inner}
                         </a>

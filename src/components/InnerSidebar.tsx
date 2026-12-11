@@ -55,10 +55,9 @@ export function InnerSidebar({
 
       {/* Radio Enabled Learning Widget */}
       <div className="radio-learn">
-        <img
-          src={resolveMediaUrl(siteSettings?.radioWidgetImage, '/api/media/file/live-stream-img.jpg')}
-          alt="Radio Enabled Learning"
-        />
+        {resolveMediaUrl(siteSettings?.radioWidgetImage) && (
+          <img src={resolveMediaUrl(siteSettings?.radioWidgetImage)} alt="Radio Enabled Learning" />
+        )}
         <div className="radio-cap">
           <h2>
             Radio
@@ -80,7 +79,9 @@ export function InnerSidebar({
             <div className="item">
               <Link href={activeFac.href || '/about-us/the-campus'}>
                 <div className="fac-img">
-                  <img src={resolveMediaUrl(activeFac.image)} alt={activeFac.caption} />
+                  {resolveMediaUrl(activeFac.image) && (
+                    <img src={resolveMediaUrl(activeFac.image)} alt={activeFac.caption} />
+                  )}
                 </div>
                 <p>{activeFac.caption}</p>
               </Link>

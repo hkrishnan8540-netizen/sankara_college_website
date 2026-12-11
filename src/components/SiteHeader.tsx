@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Navigation, SiteSetting } from '@/payload-types'
-import { isExternalHttpUrl, normalizeLocalSiteUrl, resolveMediaUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
+import { isDocumentPath, isExternalHttpUrl, normalizeLocalSiteUrl, resolveMediaUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
 
 interface Props {
   siteSettings: SiteSetting
@@ -26,10 +26,28 @@ export function SiteHeader({
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [expandedMobile, setExpandedMobile] = useState<Record<string, boolean>>({})
+  const [expandedDesktopMenu, setExpandedDesktopMenu] = useState<number | null>(null)
+  const [dismissedDesktopMenu, setDismissedDesktopMenu] = useState<number | null>(null)
 
-  const navItems = navigation?.items || []
+  const navItems = (navigation?.items || [])
+    .filter((item) => item.show !== false)
+    .map((item) => {
+      const isMediaMenu = item.href.replace(/\/+$/, '') === '/media' || item.label.toLowerCase() === 'media'
+      const subItems = item.subItems || []
+      if (!isMediaMenu || subItems.some((subItem) => subItem.href === '/media/announcements')) return item
+      return {
+        ...item,
+        subItems: [
+          ...subItems,
+          { label: 'Announcements', href: '/media/announcements', openInNewTab: false },
+        ],
+      }
+    })
   const marqueeItems = (siteSettings?.marqueeItems || []).filter((m) => m.active !== false)
   const acharyas = siteSettings?.acharyaPortraits || []
+  const logoSrc = resolveMediaUrl(siteSettings?.logo)
+  const naacBadgeSrc = resolveMediaUrl(siteSettings?.naacBadge)
+  const isoBadgeSrc = resolveMediaUrl(siteSettings?.isoBadge)
 
   const toggleMobileItem = (key: string) => {
     setExpandedMobile((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -40,10 +58,11 @@ export function SiteHeader({
     label: string,
     openInNewTab?: boolean | null,
     hasChildren?: boolean,
+    onClick?: React.MouseEventHandler<HTMLAnchorElement>,
   ) => {
     const href = toLocalDocumentViewerUrl(rawHref, label)
-    const isDocViewer = href.startsWith('/view-document')
-    const ext = !isDocViewer && (Boolean(openInNewTab) || isExternalHref(href))
+    const isDownload = !isExternalHref(href) && isDocumentPath(href)
+    const ext = !isDownload && (Boolean(openInNewTab) || isExternalHref(href))
     const content = (
       <>
         {label}
@@ -57,7 +76,7 @@ export function SiteHeader({
 
     if (!href || href === '#') {
       return (
-        <a>
+        <a onClick={onClick}>
           {content}
         </a>
       )
@@ -65,14 +84,18 @@ export function SiteHeader({
 
     if (ext) {
       return (
-        <a href={href} target="_blank" rel="noopener noreferrer">
+        <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
           {content}
         </a>
       )
     }
 
+    if (isDownload) {
+      return <a href={href} download onClick={(event) => { onClick?.(event); if (!event.defaultPrevented) setMobileOpen(false) }}>{content}</a>
+    }
+
     return (
-      <Link href={href} onClick={() => setMobileOpen(false)}>
+      <Link href={href} onClick={(event) => { onClick?.(event); if (!event.defaultPrevented) setMobileOpen(false) }}>
         {content}
       </Link>
     )
@@ -100,14 +123,26 @@ export function SiteHeader({
                         'menu-item',
                         item.isMegaMenu ? 'dept-wid' : '',
                         hasChildren ? 'menu-item-has-children' : '',
+                        expandedDesktopMenu === idx ? 'is-touch-open' : '',
+                        dismissedDesktopMenu === idx ? 'is-submenu-dismissed' : '',
                         isActive ? 'current-menu-item' : '',
                       ]
                         .filter(Boolean)
                         .join(' ')}
+                      onMouseLeave={() => {
+                        if (dismissedDesktopMenu === idx) setDismissedDesktopMenu(null)
+                        if (expandedDesktopMenu === idx) setExpandedDesktopMenu(null)
+                      }}
                     >
-                      {renderNavLink(item.href, item.label, item.openInNewTab, hasChildren)}
+                      {renderNavLink(item.href, item.label, item.openInNewTab, hasChildren, (event) => {
+                        if (hasChildren && window.matchMedia('(hover: none)').matches) {
+                          event.preventDefault()
+                          setDismissedDesktopMenu(null)
+                          setExpandedDesktopMenu((open) => open === idx ? null : idx)
+                        }
+                      })}
                       {hasChildren && (
-                        <ul className="sub-menu">
+                        <ul className="sub-menu" onClick={() => setDismissedDesktopMenu(idx)}>
                           {subItems.map((sub, sIdx) => {
                             const nested = sub.nestedItems || []
                             const subHasChildren = nested.length > 0
@@ -160,40 +195,42 @@ export function SiteHeader({
       <div className="logo-pad">
         <div className="row">
           <div className="logo">
-            <Link href="/">
-              <img
-                src={resolveMediaUrl(siteSettings?.logo, '/api/media/file/logo.png')}
-                title={siteSettings?.collegeName || 'Sri Sankara Arts and Science College'}
-                alt={siteSettings?.collegeName || 'Sri Sankara Arts and Science College'}
-              />
-            </Link>
+            {logoSrc && (
+              <Link href="/">
+                <img
+                  src={logoSrc}
+                  title={siteSettings?.collegeName || 'Sri Sankara Arts and Science College'}
+                  alt={siteSettings?.collegeName || 'Sri Sankara Arts and Science College'}
+                />
+              </Link>
+            )}
           </div>
           <div className="logo-rht">
             <ul>
-              <li>
+              {naacBadgeSrc && <li>
                 <a
                   href={siteSettings?.naacBadgeUrl || 'javascript:void(0);'}
                   target={siteSettings?.naacBadgeUrl?.startsWith('http') ? '_blank' : undefined}
                   rel={siteSettings?.naacBadgeUrl?.startsWith('http') ? 'noopener noreferrer' : undefined}
                 >
                   <img
-                    src={resolveMediaUrl(siteSettings?.naacBadge, '/api/media/file/naac-img.png')}
+                    src={naacBadgeSrc}
                     alt=""
                   />
                 </a>
-              </li>
-              <li>
+              </li>}
+              {isoBadgeSrc && <li>
                 <a
                   href={siteSettings?.isoBadgeUrl || 'javascript:void(0);'}
                   target={siteSettings?.isoBadgeUrl?.startsWith('http') ? '_blank' : undefined}
                   rel={siteSettings?.isoBadgeUrl?.startsWith('http') ? 'noopener noreferrer' : undefined}
                 >
                   <img
-                    src={resolveMediaUrl(siteSettings?.isoBadge, '/api/media/file/iso-img.png')}
+                    src={isoBadgeSrc}
                     alt=""
                   />
                 </a>
-              </li>
+              </li>}
               {showHeaderAcharyas !== false &&
                 acharyas.map((a, idx) => {
                   const portraitSrc = resolveMediaUrl(a.image)
@@ -225,6 +262,9 @@ export function SiteHeader({
                     siteSettings?.raggingBadgeUrl || '/wp-uploads/2024/06/antiragging-information.pdf',
                     raggingLabel,
                   )
+                  if (raggingHref.startsWith('/') && isDocumentPath(raggingHref)) {
+                    return <a href={raggingHref} className="blink_me" download>{raggingLabel}</a>
+                  }
                   if (raggingHref.startsWith('/')) {
                     return (
                       <Link href={raggingHref} className="blink_me">
@@ -250,7 +290,11 @@ export function SiteHeader({
               <div className="sankara-marquee-track">
                 {[...marqueeItems, ...marqueeItems].map((item, i) => {
                   const itemHref = toLocalDocumentViewerUrl(item.href, item.text)
-                  const isExt = !itemHref.startsWith('/view-document') && (Boolean(item.openInNewTab) || isExternalHref(itemHref))
+                  const itemDownload = !isExternalHref(itemHref) && isDocumentPath(itemHref)
+                  const isExt = !itemDownload && (Boolean(item.openInNewTab) || isExternalHref(itemHref))
+                  if (itemDownload) {
+                    return <a key={`${item.text}-${i}`} href={itemHref} download>{item.text}</a>
+                  }
                   return isExt ? (
                     <a
                       key={`${item.text}-${i}`}
@@ -299,13 +343,11 @@ export function SiteHeader({
             onClick={(e) => e.stopPropagation()}
           >
             <figure className="mobi-logo" style={{ padding: '10px', borderBottom: '1px solid #eee' }}>
-              <Link href="/" onClick={() => setMobileOpen(false)}>
-                <img
-                  src={resolveMediaUrl(siteSettings?.logo, '/api/media/file/logo.png')}
-                  alt=""
-                  className="logo-m"
-                />
-              </Link>
+              {logoSrc && (
+                <Link href="/" onClick={() => setMobileOpen(false)}>
+                  <img src={logoSrc} alt="" className="logo-m" />
+                </Link>
+              )}
             </figure>
             <ul className="menu" style={{ padding: 0, margin: 0 }}>
               {navItems.map((item, idx) => {
@@ -315,7 +357,12 @@ export function SiteHeader({
                 return (
                   <li key={key} style={{ borderBottom: '1px solid #eee', padding: '10px 14px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      {renderNavLink(item.href, item.label, item.openInNewTab, false)}
+                      {renderNavLink(item.href, item.label, item.openInNewTab, subItems.length > 0, (event) => {
+                        if (subItems.length > 0 && !isOpen) {
+                          event.preventDefault()
+                          toggleMobileItem(key)
+                        }
+                      })}
                       {subItems.length > 0 && (
                         <button
                           type="button"
@@ -337,6 +384,15 @@ export function SiteHeader({
                         {subItems.map((sub, sIdx) => (
                           <li key={`${key}-${sIdx}`} style={{ padding: '6px 0' }}>
                             {renderNavLink(sub.href, sub.label, sub.openInNewTab, false)}
+                            {!!sub.nestedItems?.length && (
+                              <ul style={{ paddingLeft: '16px', margin: '6px 0 0' }}>
+                                {sub.nestedItems.map((nested, nIdx) => (
+                                  <li key={`${key}-${sIdx}-${nIdx}`} style={{ padding: '5px 0' }}>
+                                    {renderNavLink(nested.href, nested.label, nested.openInNewTab, false)}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>

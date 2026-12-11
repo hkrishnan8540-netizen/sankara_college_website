@@ -298,7 +298,8 @@ export function buildWebsiteDesignCss(design?: WebsiteDesignDoc | null): string 
   ) {
     const quotedBodyFont = bodyFont.includes(',') ? bodyFont : `'${bodyFont}', sans-serif`
     rules.push(
-      `body { background: ${pageBg}; color: ${textCol}; font-family: ${quotedBodyFont}; font-size: ${baseFontSize}px; }`,
+      `body { background: ${pageBg}; color: ${textCol}; font-family: ${quotedBodyFont} !important; font-size: ${baseFontSize}px; }
+body :is(p, li, a, span, td, th, label, input, textarea, select, button, blockquote, small, strong, em):not(h1 *):not(h2 *):not(h3 *):not(h4 *):not(h5 *):not(h6 *) { font-family: ${quotedBodyFont} !important; }`,
     )
     rules.push(`p, .depart-l p { color: ${textCol}; }`)
   }

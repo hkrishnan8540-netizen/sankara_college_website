@@ -541,16 +541,19 @@ export interface News {
   createdAt: string;
 }
 /**
- * Publish Circulars & Announcements featured on the Homepage split panel.
+ * Create and edit Circulars and Announcements. Announcements also appear on /media/announcements.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "circulars".
  */
 export interface Circular {
   id: number;
+  /**
+   * Choose whether this new item is a Circular or an Announcement.
+   */
+  kind: 'circular' | 'announcement';
   title: string;
   slug: string;
-  kind: 'circular' | 'announcement';
   dateLabel?: string | null;
   showOnHome?: boolean | null;
   sortOrder?: number | null;
@@ -1005,9 +1008,9 @@ export interface NewsSelect<T extends boolean = true> {
  * via the `definition` "circulars_select".
  */
 export interface CircularsSelect<T extends boolean = true> {
+  kind?: T;
   title?: T;
   slug?: T;
-  kind?: T;
   dateLabel?: T;
   showOnHome?: T;
   sortOrder?: T;
@@ -1179,6 +1182,10 @@ export interface Navigation {
     | {
         label: string;
         href: string;
+        /**
+         * Hide this item from the main menu to keep it in the footer only.
+         */
+        show?: boolean | null;
         openInNewTab?: boolean | null;
         isMegaMenu?: boolean | null;
         subItems?:
@@ -2152,24 +2159,56 @@ export interface WebsiteDesign {
    * Main section headings (Latest News, Circulars, Inner Page H1, Footer Headings).
    */
   headingColor?: string | null;
+  /**
+   * Current site body font: Lato Regular. Choose another bundled or system font.
+   */
   bodyFont?:
     | (
         | 'latoregular'
+        | 'latolight'
+        | 'latomedium'
+        | 'latosemibold'
+        | 'latobold'
         | 'roboto_slabregular'
+        | 'roboto_slablight'
+        | 'roboto_slabbold'
         | 'loraregular'
+        | 'lorabold'
         | 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+        | 'Arial, sans-serif'
+        | 'Verdana, sans-serif'
+        | 'Trebuchet MS, sans-serif'
+        | 'Tahoma, sans-serif'
         | 'Georgia, serif'
+        | 'Times New Roman, serif'
       )
     | null;
+  /**
+   * Choose a bundled or system font for page and section headings.
+   */
   headingFont?:
     | (
         | 'roboto_slabregular'
+        | 'roboto_slablight'
+        | 'roboto_slabbold'
         | 'loraregular'
+        | 'lorabold'
+        | 'latoregular'
+        | 'latolight'
+        | 'latomedium'
+        | 'latosemibold'
         | 'latobold'
         | 'system-ui, -apple-system, Segoe UI, sans-serif'
+        | 'Arial, sans-serif'
+        | 'Verdana, sans-serif'
+        | 'Trebuchet MS, sans-serif'
+        | 'Tahoma, sans-serif'
         | 'Georgia, serif'
+        | 'Times New Roman, serif'
       )
     | null;
+  customBodyFontFamily?: string | null;
+  customBodyFontUrl?: string | null;
   baseFontSize?: ('14' | '15' | '16' | '17' | '18') | null;
   containerWidth?: ('1140' | '1220' | '1320' | '1400') | null;
   borderRadius?: ('0' | '4' | '8' | '12') | null;
@@ -2211,6 +2250,7 @@ export interface NavigationSelect<T extends boolean = true> {
     | {
         label?: T;
         href?: T;
+        show?: T;
         openInNewTab?: T;
         isMegaMenu?: T;
         subItems?:
@@ -2908,6 +2948,8 @@ export interface WebsiteDesignSelect<T extends boolean = true> {
   headingColor?: T;
   bodyFont?: T;
   headingFont?: T;
+  customBodyFontFamily?: T;
+  customBodyFontUrl?: T;
   baseFontSize?: T;
   containerWidth?: T;
   borderRadius?: T;

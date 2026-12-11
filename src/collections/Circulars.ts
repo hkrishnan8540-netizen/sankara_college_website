@@ -19,14 +19,14 @@ import {
 export const Circulars: CollectionConfig = {
   slug: 'circulars',
   labels: {
-    singular: 'Circular / Notice',
-    plural: 'Circulars',
+    singular: 'Circular / Announcement',
+    plural: 'Circulars & Announcements',
   },
   admin: {
     useAsTitle: 'title',
     group: '2. Media & Updates',
     defaultColumns: ['title', 'kind', 'showOnHome', 'sortOrder'],
-    description: 'Publish Circulars & Announcements featured on the Homepage split panel.',
+    description: 'Create and edit Circulars and Announcements. Announcements also appear on /media/announcements.',
   },
   access: {
     read: () => true,
@@ -36,6 +36,29 @@ export const Circulars: CollectionConfig = {
   },
   fields: [
     livePageBarField(),
+    {
+      name: 'createFromExisting',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/admin/HomepagePickers#CreateCircularFromExistingField',
+        },
+      },
+    },
+    {
+      name: 'kind',
+      type: 'select',
+      label: 'Create As',
+      required: true,
+      defaultValue: 'circular',
+      admin: {
+        description: 'Choose whether this new item is a Circular or an Announcement.',
+      },
+      options: [
+        { label: 'Circular', value: 'circular' },
+        { label: 'Announcement', value: 'announcement' },
+      ],
+    },
     {
       type: 'row',
       fields: [
@@ -54,17 +77,6 @@ export const Circulars: CollectionConfig = {
           index: true,
           validate: validateSlug('Circular Slug'),
           admin: { width: '35%' },
-        },
-        {
-          name: 'kind',
-          type: 'select',
-          required: true,
-          defaultValue: 'circular',
-          admin: { width: '20%' },
-          options: [
-            { label: 'Circular', value: 'circular' },
-            { label: 'Announcement', value: 'announcement' },
-          ],
         },
       ],
     },

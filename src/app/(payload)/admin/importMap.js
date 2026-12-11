@@ -24,6 +24,7 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { CreateCircularFromExistingField as CreateCircularFromExistingField_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
 import { MediaLibraryGrid as MediaLibraryGrid_88dd2315ae45bd7d5868b733c7c30dec } from '@/components/admin/MediaLibraryGrid'
 import { HighlightNewsPickerField as HighlightNewsPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
 import { QuickAddHomeNewsBar as QuickAddHomeNewsBar_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
@@ -33,6 +34,7 @@ import { RowCircularPickerField as RowCircularPickerField_bc6743a0fe7c49ccbe0f6f
 import { QuickAddAnnouncementBar as QuickAddAnnouncementBar_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
 import { RowAnnouncementPickerField as RowAnnouncementPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
 import { ColorValuesChartField as ColorValuesChartField_d2f82273ac106887c6be337bbede6a09 } from '@/components/admin/ColorValuesChartField'
+import { WebsiteDesignPreviewField as WebsiteDesignPreviewField_63c2b601f09fa73f8f860f0f8f208176 } from '@/components/admin/WebsiteDesignPreviewField'
 import { ColorPickerField as ColorPickerField_d572ded1c017fe858839e8cdc754e090 } from '@/components/admin/ColorPickerField'
 import { AdminNav as AdminNav_2623bc737c612ce9420322f2210a7f19 } from '@/components/admin/AdminNav'
 import { AdminIcon as AdminIcon_cf05759dc79b7737cf5272e2ef70392b } from '@/components/admin/AdminGraphics'
@@ -70,6 +72,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/HomepagePickers#CreateCircularFromExistingField": CreateCircularFromExistingField_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
   "@/components/admin/MediaLibraryGrid#MediaLibraryGrid": MediaLibraryGrid_88dd2315ae45bd7d5868b733c7c30dec,
   "@/components/admin/HomepagePickers#HighlightNewsPickerField": HighlightNewsPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
   "@/components/admin/HomepagePickers#QuickAddHomeNewsBar": QuickAddHomeNewsBar_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
@@ -79,6 +82,7 @@ export const importMap = {
   "@/components/admin/HomepagePickers#QuickAddAnnouncementBar": QuickAddAnnouncementBar_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
   "@/components/admin/HomepagePickers#RowAnnouncementPickerField": RowAnnouncementPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
   "@/components/admin/ColorValuesChartField#ColorValuesChartField": ColorValuesChartField_d2f82273ac106887c6be337bbede6a09,
+  "@/components/admin/WebsiteDesignPreviewField#WebsiteDesignPreviewField": WebsiteDesignPreviewField_63c2b601f09fa73f8f860f0f8f208176,
   "@/components/admin/ColorPickerField#ColorPickerField": ColorPickerField_d572ded1c017fe858839e8cdc754e090,
   "@/components/admin/AdminNav#AdminNav": AdminNav_2623bc737c612ce9420322f2210a7f19,
   "@/components/admin/AdminGraphics#AdminIcon": AdminIcon_cf05759dc79b7737cf5272e2ef70392b,

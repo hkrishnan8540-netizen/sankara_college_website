@@ -49,10 +49,7 @@ export default async function SingleNewsPage({
             { label: parentLabel, href: parentHref },
             { label: item.title, href: '' },
           ]}
-          bannerImageUrl={resolveMediaUrl(
-            siteSettings?.innerBannerImage,
-            '/api/media/file/inner-banner.jpg',
-          )}
+          bannerImageUrl={resolveMediaUrl(siteSettings?.innerBannerImage)}
         />
 
         <div className="depart-pad">

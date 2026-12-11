@@ -51,26 +51,24 @@ export function isExternalHttpUrl(url: string | null | undefined): boolean {
 }
 
 /**
- * Converts a local document path (/wp-uploads/..., /api/media/file/..., /assets/...)
- * into our in-site document viewer route (/view-document?file=...).
+ * Resolves local document links to their original website path so the browser can
+ * download the file directly instead of navigating to a document viewer page.
  */
-export function toLocalDocumentViewerUrl(rawUrl: string | null | undefined, title?: string): string {
+export function toLocalDocumentViewerUrl(rawUrl: string | null | undefined, _title?: string): string {
   const normalized = normalizeLocalSiteUrl(rawUrl)
   if (!normalized || normalized === '#') return normalized || '#'
-  if (normalized.startsWith('/view-document')) return normalized
+  if (normalized.startsWith('/view-document')) {
+    try {
+      const file = new URL(normalized, 'https://local.invalid').searchParams.get('file')
+      if (file) return normalizeLocalSiteUrl(file)
+    } catch {
+      return normalized
+    }
+    return normalized
+  }
 
   const cleanNoQuery = normalized.split('?')[0].split('#')[0]
-  if (
-    normalized.startsWith('/') &&
-    DOC_EXT_RE.test(cleanNoQuery)
-  ) {
-    const params = new URLSearchParams()
-    params.set('file', normalized)
-    if (title && title.trim()) {
-      params.set('title', title.trim())
-    }
-    return `/view-document?${params.toString()}`
-  }
+  if (normalized.startsWith('/') && DOC_EXT_RE.test(cleanNoQuery)) return normalized
 
   return normalized
 }
@@ -100,7 +98,7 @@ export function rewriteLegacyHtmlLocalLinks(html: string): string {
     '$1$2$3',
   )
 
-  // Route local document anchors directly to /view-document so PDF/Word/PPT open on our website
+  // Keep local document anchors on the file path and ask the browser to download them.
   out = out.replace(/<a\b([^>]*?)href=(["'])([^"']+)\2([^>]*)>/gi, (full, before, quote, href, after) => {
     const normalized = normalizeLocalSiteUrl(href)
     const cleanNoQuery = normalized.split('?')[0].split('#')[0]
@@ -110,11 +108,11 @@ export function rewriteLegacyHtmlLocalLinks(html: string): string {
       }
       return full
     }
-    const viewerHref = toLocalDocumentViewerUrl(normalized)
-    let attrs = `${before}href=${quote}${viewerHref}${quote}${after}`
+    const downloadHref = toLocalDocumentViewerUrl(normalized)
+    let attrs = `${before}href=${quote}${downloadHref}${quote}${after}`
     attrs = attrs.replace(/\s+download(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '')
     attrs = attrs.replace(/\s+target\s*=\s*(?:"_blank"|'_blank'|_blank)/gi, '')
-    return `<a${attrs}>`
+    return `<a${attrs} download>`
   })
 
   return out

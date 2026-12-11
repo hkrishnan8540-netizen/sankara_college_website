@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCircularBySlug, getSiteShellData } from '@/lib/cms'
-import { isExternalHttpUrl, resolveMediaUrl, rewriteLegacyHtmlLocalLinks, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
+import { isDocumentPath, isExternalHttpUrl, resolveMediaUrl, rewriteLegacyHtmlLocalLinks, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
 import { InnerBanner } from '@/components/InnerBanner'
 import { InnerSidebar } from '@/components/InnerSidebar'
 import { HtmlContentViewer } from '@/components/HtmlContentViewer'
@@ -25,7 +25,7 @@ export default async function SingleCircularPage({
     notFound()
   }
 
-  const bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage, '/api/media/file/inner-banner.jpg')
+  const bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage)
   const rawAttachment = resolveMediaUrl(item.attachmentFile) || item.attachmentUrl
   const attachmentHref = rawAttachment ? toLocalDocumentViewerUrl(rawAttachment, item.title) : ''
   const noticeHref = item.externalUrl ? toLocalDocumentViewerUrl(item.externalUrl, item.title) : ''
@@ -66,12 +66,13 @@ export default async function SingleCircularPage({
                     >
                       Open Notice &rarr;
                     </a>
+                  ) : isDocumentPath(noticeHref) ? (
+                    <a href={noticeHref} download style={{ color: '#5f0030', textDecoration: 'underline', fontWeight: 700 }}>
+                      Download Notice Document &darr;
+                    </a>
                   ) : (
-                    <Link
-                      href={noticeHref}
-                      style={{ color: '#5f0030', textDecoration: 'underline', fontWeight: 700 }}
-                    >
-                      View Notice Document &rarr;
+                    <Link href={noticeHref} style={{ color: '#5f0030', textDecoration: 'underline', fontWeight: 700 }}>
+                      Open Notice &rarr;
                     </Link>
                   )}
                 </p>
@@ -87,12 +88,13 @@ export default async function SingleCircularPage({
                     >
                       Open Attachment &rarr;
                     </a>
+                  ) : isDocumentPath(attachmentHref) ? (
+                    <a href={attachmentHref} download style={{ color: '#5f0030', textDecoration: 'underline', fontWeight: 700 }}>
+                      Download Attachment &darr;
+                    </a>
                   ) : (
-                    <Link
-                      href={attachmentHref}
-                      style={{ color: '#5f0030', textDecoration: 'underline', fontWeight: 700 }}
-                    >
-                      View Attachment Document &rarr;
+                    <Link href={attachmentHref} style={{ color: '#5f0030', textDecoration: 'underline', fontWeight: 700 }}>
+                      Open Attachment &rarr;
                     </Link>
                   )}
                 </p>

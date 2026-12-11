@@ -16,6 +16,8 @@ export default async function HomePage() {
   const portalButtons = homepage?.portalButtons || []
   const quickAccessCards = homepage?.quickAccessCards || []
   const campusCards = homepage?.campusCards || []
+  const welcomeImageSrc = resolveMediaUrl(homepage?.welcomeBgImage)
+  const highlightImageSrc = resolveMediaUrl(homepage?.highlightImage)
 
   const showHeroSlider = websiteDesign?.showHeroSlider !== false
   const showPortalButtons = websiteDesign?.showPortalButtons !== false
@@ -64,10 +66,7 @@ export default async function HomePage() {
       <div key="welcome" className="welcome-pad">
         <div className="fullwid">
           <div className="wel-lft" style={!showHighlightBox ? { width: '100%' } : undefined}>
-            <img
-              src={resolveMediaUrl(homepage?.welcomeBgImage, '/api/media/file/wel-img.jpg')}
-              alt="Sri Sankara Arts and Science College Welcome"
-            />
+            {welcomeImageSrc && <img src={welcomeImageSrc} alt="Sri Sankara Arts and Science College Welcome" />}
             <div className="wel-caption">
               <h1>
                 <span>{homepage?.welcomePrefix || 'Welcome to'}</span>
@@ -85,10 +84,7 @@ export default async function HomePage() {
           {showHighlightBox && (
             <div className="wel-rht">
               <div className="awar-img">
-                <img
-                  src={resolveMediaUrl(homepage?.highlightImage, '/api/media/file/awarness-img.jpg')}
-                  alt={homepage?.highlightText || 'College Highlight'}
-                />
+                {highlightImageSrc && <img src={highlightImageSrc} alt={homepage?.highlightText || 'College Highlight'} />}
               </div>
               <p>{homepage?.highlightText}</p>
               <Link href={homepage?.highlightCtaHref || '/media/events'}>
@@ -125,12 +121,11 @@ export default async function HomePage() {
                     </span>
                   </Link>
                 </div>
-                <div className="camp-img">
-                  <img
-                    src={resolveMediaUrl(card.image)}
-                    alt={`${card.titleLine1} ${card.titleLine2}`}
-                  />
-                </div>
+                {resolveMediaUrl(card.image) && (
+                  <div className="camp-img">
+                    <img src={resolveMediaUrl(card.image)} alt={`${card.titleLine1} ${card.titleLine2}`} />
+                  </div>
+                )}
               </li>
             ))}
           </ul>

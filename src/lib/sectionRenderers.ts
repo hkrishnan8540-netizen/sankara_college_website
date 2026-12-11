@@ -4,6 +4,7 @@ import type {
   ActivitiesPortal,
   AdmissionsPortal,
   Course,
+  Circular,
   Department,
   GalleryAlbum,
   MediaPortal,
@@ -60,7 +61,7 @@ function renderLinksBulletList(items: LinkLikeItem[], excludeFromHtml?: string):
         item.label || 'Document',
       )
       if (excludeFromHtml && isLinkAlreadyInHtml(excludeFromHtml, href)) return ''
-      return `<li><a href="${esc(href)}">${esc(item.label || 'Document')}</a></li>`
+      return `<li><a href="${esc(href)}" download>${esc(item.label || 'Document')}</a></li>`
     })
     .filter(Boolean)
   if (rendered.length === 0) return ''
@@ -172,10 +173,7 @@ export function renderRightSidebar(
     .join('\n')
 
   const radioTitle = siteSettings?.radioWidgetTitle || 'Radio Enabled Learning'
-  const radioImg = resolveMediaUrl(
-    siteSettings?.radioWidgetImage,
-    '/api/media/file/live-stream-img.jpg',
-  )
+  const radioImg = resolveMediaUrl(siteSettings?.radioWidgetImage)
   const radioHref = siteSettings?.radioWidgetHref || '/media/radio-enabled-learning'
   const titleWords = radioTitle.split(/\s+/)
   const radioCaptionHtml =
@@ -183,41 +181,17 @@ export function renderRightSidebar(
       ? `${esc(titleWords[0])}<br>${esc(titleWords[1])}<br> ${esc(titleWords.slice(2).join(' '))}`
       : esc(radioTitle)
 
-  const facilities =
-    siteSettings?.sidebarFacilities && siteSettings.sidebarFacilities.length > 0
-      ? siteSettings.sidebarFacilities.map((f) => ({
-          img: resolveMediaUrl(f.image),
-          caption: f.caption,
-          href: f.href,
-        }))
-      : [
-          {
-            img: '/api/media/file/dept-car-img1.jpg',
-            caption: 'MoU Signed with Redington and inauguration of Elite Smart Learning Centre',
-            href: '/about-us/the-campus',
-          },
-          {
-            img: '/api/media/file/dept-car-img2.jpg',
-            caption: 'Our college cricket team- winners in District level Friends of police championship',
-            href: '/activities/extra-curricular',
-          },
-          {
-            img: '/api/media/file/dept-car-img3.jpg',
-            caption: 'Ph.D Research facilities International conference in English.',
-            href: '/departments/english',
-          },
-          {
-            img: '/api/media/file/dept-car-img4.jpg',
-            caption: 'Prof.Ragavan, VC, SCSVMV and Dr.Lalitha Balakrishnan Principal MOP in Srishti Bazaar',
-            href: '/activities/srushti-enactus',
-          },
-        ]
+  const facilities = (siteSettings?.sidebarFacilities || []).map((f) => ({
+    img: resolveMediaUrl(f.image),
+    caption: f.caption,
+    href: f.href,
+  }))
 
   const facSlides = facilities
     .map(
       (f) => `<div class="item">
   <a href="${esc(f.href || '/about-us/the-campus')}">
-    <div class="fac-img"><img src="${esc(f.img)}"></div>
+    ${f.img ? `<div class="fac-img"><img src="${esc(f.img)}"></div>` : ''}
     <p>${esc(f.caption)}</p>
   </a>
 </div>`,
@@ -234,18 +208,18 @@ export function renderRightSidebar(
     </ul>
   </div>
   <div class="radio-learn">
-    <img src="${esc(radioImg)}" alt="${esc(radioTitle)}">
+    ${radioImg ? `<img src="${esc(radioImg)}" alt="${esc(radioTitle)}">` : ''}
     <div class="radio-cap">
       <h2>${radioCaptionHtml}</h2>
       <a href="${esc(radioHref)}">Live Stream</a>
     </div>
   </div>
-  <div class="facility-car">
+  ${facilities.length > 0 ? `<div class="facility-car">
     <h2>${esc(facHeading)}</h2>
     <div class="owl-carousel" id="dept-car">
       ${facSlides}
     </div>
-  </div>
+  </div>` : ''}
 </div>`
 }
 
@@ -286,9 +260,7 @@ export function renderAboutHistoryHtml(aboutUs: AboutUs): string {
       const imgSrc = resolveMediaUrl(card.image)
       const paras = (card.patronParagraphs || []).map((p) => `<p>${esc(p.text)}</p>`).join('\n')
       return `<div class="${boxCls}">
-  <div class="${imgCls}">
-    <img src="${esc(imgSrc)}">
-  </div>
+  ${imgSrc ? `<div class="${imgCls}"><img src="${esc(imgSrc)}"></div>` : ''}
   <div class="pat-r">
     ${paras}
   </div>
@@ -303,7 +275,7 @@ export function renderAboutHistoryHtml(aboutUs: AboutUs): string {
       ${genParas}
     </div>
     <div class="genesis-r">
-      <img src="${esc(resolveMediaUrl(aboutUs.genesisImage, '/api/media/file/about-history-img.jpg'))}">
+      ${resolveMediaUrl(aboutUs.genesisImage) ? `<img src="${esc(resolveMediaUrl(aboutUs.genesisImage))}">` : ''}
     </div>
   </div>
 </div>
@@ -324,7 +296,7 @@ export function renderAboutVisionHtml(aboutUs: AboutUs): string {
       return `<li>
   <div class="wid-30">
     <h2>${esc(pillar.title)}</h2>
-    <img src="${esc(imgSrc)}" alt="">
+    ${imgSrc ? `<img src="${esc(imgSrc)}" alt="">` : ''}
     <ul>${bullets}</ul>
   </div>
 </li>`
@@ -334,14 +306,11 @@ export function renderAboutVisionHtml(aboutUs: AboutUs): string {
   const inaug = (aboutUs.inaugurationImages || [])
     .map((img) => {
       const photoUrl = resolveMediaUrl(img.thumbImage)
-      return `<li><a class="fancybox" href="${esc(photoUrl)}" data-fancybox-group="gallery"><img src="${esc(photoUrl)}" alt="${esc(img.caption || '')}"></a></li>`
+      return photoUrl ? `<li><a class="fancybox" href="${esc(photoUrl)}" data-fancybox-group="gallery"><img src="${esc(photoUrl)}" alt="${esc(img.caption || '')}"></a></li>` : ''
     })
     .join('\n')
 
-  const collectorUrl = resolveMediaUrl(
-    aboutUs.collectorThumb,
-    '/api/media/file/abt-inaug-img3.jpg',
-  )
+  const collectorUrl = resolveMediaUrl(aboutUs.collectorThumb)
 
   return `<div class="vision-pad p-50 bdr-btm">
   <div class="row">
@@ -358,9 +327,9 @@ export function renderAboutVisionHtml(aboutUs: AboutUs): string {
       </div>
       <div class="wid-32">
         <h2>${esc(aboutUs.collectorTitle || 'District Collector Inaugurates Placement Drive and Exhibition')}</h2>
-        <div class="single-img">
+        ${collectorUrl ? `<div class="single-img">
           <a class="fancybox" href="${esc(collectorUrl)}" data-fancybox-group="gallery"><img src="${esc(collectorUrl)}" alt="${esc(aboutUs.collectorTitle || '')}"></a>
-        </div>
+        </div>` : ''}
       </div>
     </div>
   </div>
@@ -371,9 +340,7 @@ export function renderAboutCommitteeHtml(aboutUs: AboutUs): string {
   const items = (aboutUs.committeeMembers || [])
     .map(
       (m) => `<li>
-  <div class="commit-img">
-    <img src="${esc(resolveMediaUrl(m.photo, '/api/media/file/placeholder.jpg'))}" alt="">
-  </div>
+  ${resolveMediaUrl(m.photo) ? `<div class="commit-img"><img src="${esc(resolveMediaUrl(m.photo))}" alt=""></div>` : ''}
   <h2>${esc(m.name)} ${m.qualification ? `<small>${esc(m.qualification)}</small>` : ''}</h2>
   <span>${esc(m.role)}</span>
 </li>`,
@@ -392,7 +359,7 @@ export function renderAboutCampusHtml(aboutUs: AboutUs): string {
     .map(
       (b) => `<li class="tableItem">
   <a href="javascript:void(0);">
-    <div class="campus-img"><img src="${esc(resolveMediaUrl(b.image))}" alt=""></div>
+    ${resolveMediaUrl(b.image) ? `<div class="campus-img"><img src="${esc(resolveMediaUrl(b.image))}" alt=""></div>` : ''}
     <div class="block-txt">
       <span${b.labelColor === 'blue' ? ' class="blue"' : ''}>${esc(b.label || 'The Campus')}</span>
       <p>${esc(b.description)}</p>
@@ -599,11 +566,11 @@ export function renderDepartmentStaffHtml(
         `${m.name || 'Faculty'} Profile`,
       )
       const plus = profileHref
-        ? `<a href="${esc(profileHref)}" class="plus">+</a>`
+        ? `<a href="${esc(profileHref)}" class="plus" download>+</a>`
         : `<a href="javascript:void(0);" class="plus">+</a>`
-      const photoSrc = resolveMediaUrl(m.photo, '/api/media/file/placeholder.jpg')
+      const photoSrc = resolveMediaUrl(m.photo)
       return `<li>
-  <div class="faculty-list-img"><img src="${esc(photoSrc)}" alt="faculty"></div>
+  ${photoSrc ? `<div class="faculty-list-img"><img src="${esc(photoSrc)}" alt="faculty"></div>` : ''}
   <div class="faculty-list-cnt">
     ${m.uniqueId ? `<p><strong>Unique ID </strong> ${esc(m.uniqueId)}</p>` : ''}
     <p><strong>Name </strong> ${esc(m.name)}</p>
@@ -681,7 +648,7 @@ export function renderDepartmentSyllabusHtml(
         }
         const pdfHref = resolveDocumentUrl(f.pdfFile, f.pdfUrl, '#', f.label)
         chunks.push(
-          `<li><a href="${esc(pdfHref)}"><p>${esc(f.label)}</p> <span></span></a></li>`,
+          `<li><a download="" href="${esc(pdfHref)}"><p>${esc(f.label)}</p> <span></span></a></li>`,
         )
       }
       flushList()
@@ -771,7 +738,7 @@ export function renderAdmissionPageHtml(
 <p style="width:100%">${esc(ap.onlineAddress || '').replace(/\n/g, '<br>')}</p>
 <a href="${esc(ap.applyNowUrl || 'https://sankaracollege.in')}" class="apply-now" target="_blank" rel="noopener">${esc(ap.applyNowLabel || 'Apply Now')}</a>
 <div class="acc-details">
-  <div class="fee-lbl">${esc(ap.feeDetailsPrompt || 'For fee details UG/PG programmes click the link')} <a href="${esc(resolveDocumentUrl(ap.feeDetailsPdfFile, ap.feeDetailsPdfUrl, '/wp-uploads/2024/05/courses-offered-30-04-2024-1.pdf'))}"> ${esc(ap.feeDetailsPdfLabel || 'Fee Details')}</a></div>
+  <div class="fee-lbl">${esc(ap.feeDetailsPrompt || 'For fee details UG/PG programmes click the link')} <a href="${esc(resolveDocumentUrl(ap.feeDetailsPdfFile, ap.feeDetailsPdfUrl, '/wp-uploads/2024/05/courses-offered-30-04-2024-1.pdf'))}" download> ${esc(ap.feeDetailsPdfLabel || 'Fee Details')}</a></div>
   <div class="acc-details">
     <h5>${esc(ap.bankBoxHeading || 'Account Details:')}</h5>
     ${esc(ap.bankBoxIntro || '')}
@@ -945,7 +912,7 @@ ${esc(addr).replace(/\n/g, '<br>')}
   if (pathKey === 'admission/minutes-of-the-admission-committee-meetings') {
     const items = (ap.minutesFiles || [])
       .map(
-        (f) => `<ul><a href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}">${esc(f.label)}</a></ul>`,
+        (f) => `<ul><a href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}" download>${esc(f.label)}</a></ul>`,
       )
       .join('\n')
     const leftHtml = `<h1>${esc(ap.minutesHeading || 'Minutes of the Admission Committee Meetings')}</h1>\n${items}`
@@ -1151,7 +1118,7 @@ export function renderMediaListingHtml(
     })
     .join('\n')
 
-  const sidebarLinks =
+  const configuredSidebarLinks =
     page?.sidebarLinks && page.sidebarLinks.length > 0
       ? page.sidebarLinks
       : [
@@ -1161,6 +1128,9 @@ export function renderMediaListingHtml(
           { label: 'Archives', href: '/media/archives' },
           { label: 'Radio Enabled Learning', href: '/media/radio-enabled-learning' },
         ]
+  const sidebarLinks = configuredSidebarLinks.some((link) => link.href === '/media/announcements')
+    ? configuredSidebarLinks
+    : [...configuredSidebarLinks, { label: 'Announcements', href: '/media/announcements' }]
 
   const leftHtml = `<h1>${esc(heading)}</h1>
 <ul class="news-list paginationTable">${lis}</ul>
@@ -1179,6 +1149,50 @@ export function renderMediaListingHtml(
   })
 }
 
+export function renderAnnouncementListingHtml(
+  items: Circular[],
+  page: Page | null,
+  siteSettings: Partial<SiteSetting> | null,
+): string {
+  const lis = items
+    .map((item) => `<li class="tableItem">
+  <div class="news-txt">
+    <h3>${esc(item.title)}</h3>
+    ${item.dateLabel ? `<p class="announcement-date">${esc(item.dateLabel)}</p>` : ''}
+    <p>${esc(item.excerpt || item.title)}</p>
+    <a href="/circular/${encodeURIComponent(item.slug)}" class="read-more">Read More</a>
+  </div>
+</li>`)
+    .join('\n')
+
+  const sidebarLinks = page?.sidebarLinks?.length
+    ? page.sidebarLinks
+    : [
+        { label: 'News', href: '/media/news' },
+        { label: 'Events', href: '/media/events' },
+        { label: 'Conference Seminars', href: '/media/conference-seminars' },
+        { label: 'Announcements', href: '/media/announcements' },
+        { label: 'Archives', href: '/media/archives' },
+        { label: 'Radio Enabled Learning', href: '/media/radio-enabled-learning' },
+      ]
+
+  const leftHtml = `<h1>Announcements</h1>
+<ul class="news-list paginationTable">${lis || '<li class="tableItem"><div class="news-txt"><p>No announcements are available.</p></div></li>'}</ul>
+<div id="pagination-container">
+  <p class="paginacaoCursor" id="beforePagination"><img src="/api/media/file/pagination-prev.png"></p>
+  <p class="paginacaoCursor" id="afterPagination"><img src="/api/media/file/pagination-next.png"></p>
+</div>`
+
+  return wrapTwoColumn({
+    leftHtml,
+    leftClass: 'depart-l',
+    sidebarTitle: 'Media',
+    sidebarLinks,
+    activePath: 'media/announcements',
+    siteSettings,
+  })
+}
+
 export function renderGalleryHtml(
   albums: GalleryAlbum[],
   page: Page | null,
@@ -1188,6 +1202,7 @@ export function renderGalleryHtml(
   const lis = allPhotos
     .map((p) => {
       const imgSrc = resolveMediaUrl(p.image)
+      if (!imgSrc) return ''
       return `<li>
   <a href="${esc(imgSrc)}" class="fancybox" data-fancybox-group="gallery" title="${esc(p.caption || '')}">
     <div class="gal-img" style="background: url(${esc(imgSrc)}) no-repeat center center;">
@@ -1652,7 +1667,7 @@ export function renderNirfIqacPageHtml(
     `<h1>${esc(title)}</h1>\n<div class="grey-box bullet-pts inner-pg-bullet"><ul>${files
       .map(
         (f) =>
-          `<li><a href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl, '#', f.label))}">${esc(f.label)}</a></li>`,
+          `<li><a href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl, '#', f.label))}" download>${esc(f.label)}</a></li>`,
       )
       .join('\n')}</ul></div>`
 

@@ -22,7 +22,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     siteSettings?.siteBaseUrl || process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:3005'
   const baseUrl = rawBase.replace(/\/+$/, '')
 
-  const urlSet = new Set<string>(['', '/about-us/history', '/departments', '/gallery', '/contact-us'])
+  const urlSet = new Set<string>([
+    '',
+    '/about-us/history',
+    '/departments',
+    '/gallery',
+    '/contact-us',
+    '/media/announcements',
+  ])
 
   for (const p of pagesRes.docs) {
     if (p.path) urlSet.add(`/${p.path.replace(/^\/+|\/+$/g, '')}`)

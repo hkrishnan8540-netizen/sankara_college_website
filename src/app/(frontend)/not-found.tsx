@@ -5,10 +5,10 @@ import { resolveMediaUrl } from '@/lib/mediaUrl'
 import { InnerBanner } from '@/components/InnerBanner'
 
 export default async function FrontendNotFound() {
-  let bannerImg = '/api/media/file/inner-banner.jpg'
+  let bannerImg = ''
   try {
     const { siteSettings } = await getSiteShellData()
-    bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage, '/api/media/file/inner-banner.jpg')
+    bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage)
   } catch {
     // Fallback banner if DB isn't initialized yet
   }

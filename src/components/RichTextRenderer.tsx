@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
+import { isDocumentPath, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
 
 interface LexicalNode {
   type?: string
@@ -67,6 +67,9 @@ function renderNode(node: LexicalNode, key: number): React.ReactNode {
       )
     case 'link': {
       const url = toLocalDocumentViewerUrl(node.fields?.url || node.url || '#')
+      if (url.startsWith('/') && isDocumentPath(url)) {
+        return <a key={key} href={url} download>{children}</a>
+      }
       if (url.startsWith('/')) {
         return (
           <Link key={key} href={url}>

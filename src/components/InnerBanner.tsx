@@ -17,12 +17,11 @@ export function InnerBanner({
   bannerImageUrl?: string | null
   showBreadcrumbs?: boolean
 }) {
-  const bgUrl = bannerImageUrl || '/api/media/file/inner-banner.jpg'
   return (
     <div
       className="inn-banner"
       style={{
-        background: `url(${bgUrl}) no-repeat 0 0`,
+        ...(bannerImageUrl ? { background: `url(${bannerImageUrl}) no-repeat 0 0` } : {}),
         backgroundSize: 'cover',
       }}
     >

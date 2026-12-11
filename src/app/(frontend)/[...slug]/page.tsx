@@ -8,6 +8,7 @@ import {
   getCourseByPath,
   getDepartmentBySlug,
   getDepartmentsList,
+  getAnnouncements,
   getGalleryAlbums,
   getMediaPortalGlobal,
   getNewsByCategory,
@@ -23,6 +24,7 @@ import {
   renderAboutHistoryHtml,
   renderAboutSpecialFeaturesHtml,
   renderAboutVisionHtml,
+  renderAnnouncementListingHtml,
   renderAcademicsPageHtml,
   renderActivityPageHtml,
   renderAdmissionPageHtml,
@@ -154,16 +156,22 @@ export default async function DynamicCmsPage({
     rawPath === 'media' ||
     rawPath === 'media/news' ||
     rawPath === 'media/events' ||
+    rawPath === 'media/announcements' ||
     rawPath === 'media/conference-seminars'
   ) {
-    const cat =
-      rawPath === 'media/events'
-        ? 'event'
-        : rawPath === 'media/conference-seminars'
-          ? 'conference'
-          : 'news'
-    const items = await getNewsByCategory(cat)
-    dynamicHtml = renderMediaListingHtml(rawPath, items, page, siteSettings)
+    if (rawPath === 'media/announcements') {
+      const announcements = await getAnnouncements()
+      dynamicHtml = renderAnnouncementListingHtml(announcements, page, siteSettings)
+    } else {
+      const cat =
+        rawPath === 'media/events'
+          ? 'event'
+          : rawPath === 'media/conference-seminars'
+            ? 'conference'
+            : 'news'
+      const items = await getNewsByCategory(cat)
+      dynamicHtml = renderMediaListingHtml(rawPath, items, page, siteSettings)
+    }
   } else if (
     rawPath === 'media/archives' ||
     rawPath === 'media/radio-enabled-learning' ||
@@ -210,7 +218,7 @@ export default async function DynamicCmsPage({
     { label: 'Home', href: '/' },
     { label: page?.bannerTitle || page?.title || rawPath.split('/').pop() || 'Page', href: '' },
   ]
-  const bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage, '/api/media/file/inner-banner.jpg')
+  const bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage)
 
   return (
     <div id="primary" className="content-area">

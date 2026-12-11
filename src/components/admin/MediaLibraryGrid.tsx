@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Eye, FolderSearch, Grid3X3, MonitorUp, X } from 'lucide-react'
+import { FileText, FolderSearch, Grid3X3, MonitorUp } from 'lucide-react'
 
 interface MediaDocSummary {
   id: number | string
@@ -48,7 +48,6 @@ export function MediaLibraryGrid() {
   const [loading, setLoading] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [statusMsg, setStatusMsg] = useState('')
-  const [zoomItem, setZoomItem] = useState<{ url: string; title: string; dark: boolean } | null>(null)
 
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [reloadTick, setReloadTick] = useState(0)
@@ -65,7 +64,6 @@ export function MediaLibraryGrid() {
           page: String(page),
           sort: '-updatedAt',
         })
-        params.set('where[mimeType][contains]', 'image')
         fetch(`/api/media?${params.toString()}`, { credentials: 'include' })
           .then((r) => r.json())
           .then((data) => {
@@ -160,10 +158,8 @@ export function MediaLibraryGrid() {
         <div className="sankara-media-gallery-title">
           <Grid3X3 size={17} strokeWidth={2} />
           <div>
-            <strong>Visual Image Previews &amp; System Browser</strong>
-            <span>
-              Preview photos large, zoom full size, upload directly from your computer, or browse /assets/images.
-            </span>
+            <strong>Media &amp; PDFs Grid</strong>
+            <span>Browse and manage media files in one grid, upload from your computer, or explore /assets/images.</span>
           </div>
         </div>
 
@@ -201,7 +197,7 @@ export function MediaLibraryGrid() {
                   setPage(1)
                 }}
               >
-                Media Library Images ({totalDocs})
+                Media Library ({totalDocs})
               </button>
               <button
                 type="button"
@@ -222,44 +218,25 @@ export function MediaLibraryGrid() {
                 {docs.map((doc) => {
                   const src =
                     doc.url || (doc.filename ? `/api/media/file/${encodeURIComponent(doc.filename)}` : '')
+                  const isImage = doc.mimeType?.startsWith('image/') ?? Boolean(src)
                   const dark = isTransparentIcon(doc.filename)
                   return (
                     <div key={doc.id} className="sankara-media-visual-card">
-                      <div
-                        className={`sankara-picker-thumb${dark ? ' is-dark-backdrop' : ''}`}
-                        onClick={() =>
-                          src &&
-                          setZoomItem({
-                            url: src,
-                            title: doc.filename || `Media #${doc.id}`,
-                            dark,
-                          })
-                        }
-                        title="Click to zoom full image"
-                      >
-                        {src && <img src={src} alt={doc.alt || doc.filename || ''} loading="lazy" />}
+                      <div className={`sankara-picker-thumb${dark ? ' is-dark-backdrop' : ''}`}>
+                        {isImage && src ? (
+                          <img src={src} alt={doc.alt || doc.filename || ''} loading="lazy" />
+                        ) : (
+                          <div className="sankara-media-file-preview">
+                            <FileText size={34} strokeWidth={1.6} />
+                            <span>{doc.mimeType === 'application/pdf' ? 'PDF' : 'FILE'}</span>
+                          </div>
+                        )}
                       </div>
                       <div className="sankara-picker-caption">
                         <strong title={doc.filename}>{doc.filename}</strong>
-                        <span>{doc.width && doc.height ? `${doc.width}×${doc.height} px` : 'Image'}</span>
+                        <span>{doc.width && doc.height ? `${doc.width}×${doc.height} px` : doc.mimeType || 'File'}</span>
                       </div>
                       <div className="sankara-media-card-actions">
-                        {src && (
-                          <button
-                            type="button"
-                            className="sankara-upload-btn is-compact"
-                            onClick={() =>
-                              setZoomItem({
-                                url: src,
-                                title: doc.filename || `Media #${doc.id}`,
-                                dark,
-                              })
-                            }
-                          >
-                            <Eye size={12} />
-                            <span>Zoom</span>
-                          </button>
-                        )}
                         <a href={`/admin/collections/media/${doc.id}`} className="sankara-upload-btn is-compact">
                           Edit
                         </a>
@@ -295,16 +272,11 @@ export function MediaLibraryGrid() {
             </>
           ) : (
             <div className="sankara-media-visual-grid">
-              {systemImages.slice(0, 72).map((item) => {
+              {systemImages.map((item) => {
                 const dark = isTransparentIcon(item.filename)
                 return (
                   <div key={item.relativeUrl} className="sankara-media-visual-card">
-                    <div
-                      className={`sankara-picker-thumb${dark ? ' is-dark-backdrop' : ''}`}
-                      onClick={() =>
-                        setZoomItem({ url: item.relativeUrl, title: item.filename, dark })
-                      }
-                    >
+                    <div className={`sankara-picker-thumb${dark ? ' is-dark-backdrop' : ''}`}>
                       <img src={item.relativeUrl} alt={item.filename} loading="lazy" />
                     </div>
                     <div className="sankara-picker-caption">
@@ -312,16 +284,6 @@ export function MediaLibraryGrid() {
                       <span>{Math.max(1, Math.round(item.size / 1024))} KB</span>
                     </div>
                     <div className="sankara-media-card-actions">
-                      <button
-                        type="button"
-                        className="sankara-upload-btn is-compact"
-                        onClick={() =>
-                          setZoomItem({ url: item.relativeUrl, title: item.filename, dark })
-                        }
-                      >
-                        <Eye size={12} />
-                        <span>Zoom</span>
-                      </button>
                       <button
                         type="button"
                         className="sankara-upload-btn is-compact is-primary"
@@ -339,33 +301,6 @@ export function MediaLibraryGrid() {
         </div>
       )}
 
-      {zoomItem && (
-        <div
-          className="sankara-modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setZoomItem(null)}
-        >
-          <div className="sankara-zoom-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="sankara-modal-head">
-              <div>
-                <strong>{zoomItem.title}</strong>
-              </div>
-              <button
-                type="button"
-                className="sankara-modal-close"
-                aria-label="Close zoom preview"
-                onClick={() => setZoomItem(null)}
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className={`sankara-zoom-body${zoomItem.dark ? ' is-dark-backdrop' : ''}`}>
-              <img src={zoomItem.url} alt={zoomItem.title} />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
