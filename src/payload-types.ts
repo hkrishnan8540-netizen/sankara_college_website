@@ -1253,6 +1253,26 @@ export interface SiteSetting {
   generalEmail?: string | null;
   principalEmail?: string | null;
   antiraggingEmail?: string | null;
+  showFooterAddress?: boolean | null;
+  showFooterPhone?: boolean | null;
+  showFooterFax?: boolean | null;
+  showFooterWebsite?: boolean | null;
+  showFooterGeneralEmail?: boolean | null;
+  showFooterPrincipalEmail?: boolean | null;
+  showFooterAntiraggingEmail?: boolean | null;
+  /**
+   * Add extra phone numbers, emails, or details to show on Contact Us and/or directly in the Website Footer.
+   */
+  extraContacts?:
+    | {
+        kind?: ('phone' | 'email' | 'fax' | 'other') | null;
+        label: string;
+        value: string;
+        showOnContactPage?: boolean | null;
+        showInFooter?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   googleMapEmbedUrl?: string | null;
   addressCardHeading?: string | null;
   contactCardHeading?: string | null;
@@ -1337,6 +1357,7 @@ export interface Homepage {
   welcomeCtaLabel?: string | null;
   welcomeCtaHref?: string | null;
   welcomeDescription?: string | null;
+  highlightLinkedNews?: (number | null) | News;
   welcomeBgImage?: (number | null) | Media;
   highlightImage?: (number | null) | Media;
   highlightText?: string | null;
@@ -1345,9 +1366,11 @@ export interface Homepage {
   latestNewsHeading?: string | null;
   homeNewsItems?:
     | {
+        linkedNews?: (number | null) | News;
         title: string;
         badgeNumber?: string | null;
         dateLabel?: string | null;
+        showOnHome?: boolean | null;
         linkHref?: string | null;
         /**
          * Upload or pick a file from Media Library (takes priority over external URL).
@@ -1370,8 +1393,10 @@ export interface Homepage {
   circularHeading?: string | null;
   homeCirculars?:
     | {
+        linkedCircular?: (number | null) | Circular;
         title: string;
         linkHref?: string | null;
+        showOnHome?: boolean | null;
         excerpt?: string | null;
         image?: (number | null) | Media;
         /**
@@ -1384,8 +1409,10 @@ export interface Homepage {
   announcementHeading?: string | null;
   homeAnnouncements?:
     | {
+        linkedCircular?: (number | null) | Circular;
         title: string;
         linkHref?: string | null;
+        showOnHome?: boolean | null;
         /**
          * Upload or pick a file from Media Library (takes priority over external URL).
          */
@@ -2249,6 +2276,23 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   generalEmail?: T;
   principalEmail?: T;
   antiraggingEmail?: T;
+  showFooterAddress?: T;
+  showFooterPhone?: T;
+  showFooterFax?: T;
+  showFooterWebsite?: T;
+  showFooterGeneralEmail?: T;
+  showFooterPrincipalEmail?: T;
+  showFooterAntiraggingEmail?: T;
+  extraContacts?:
+    | T
+    | {
+        kind?: T;
+        label?: T;
+        value?: T;
+        showOnContactPage?: T;
+        showInFooter?: T;
+        id?: T;
+      };
   googleMapEmbedUrl?: T;
   addressCardHeading?: T;
   contactCardHeading?: T;
@@ -2331,6 +2375,7 @@ export interface HomepageSelect<T extends boolean = true> {
   welcomeCtaLabel?: T;
   welcomeCtaHref?: T;
   welcomeDescription?: T;
+  highlightLinkedNews?: T;
   welcomeBgImage?: T;
   highlightImage?: T;
   highlightText?: T;
@@ -2340,9 +2385,11 @@ export interface HomepageSelect<T extends boolean = true> {
   homeNewsItems?:
     | T
     | {
+        linkedNews?: T;
         title?: T;
         badgeNumber?: T;
         dateLabel?: T;
+        showOnHome?: T;
         linkHref?: T;
         pdfFile?: T;
         summary?: T;
@@ -2362,8 +2409,10 @@ export interface HomepageSelect<T extends boolean = true> {
   homeCirculars?:
     | T
     | {
+        linkedCircular?: T;
         title?: T;
         linkHref?: T;
+        showOnHome?: T;
         excerpt?: T;
         image?: T;
         pdfFile?: T;
@@ -2373,8 +2422,10 @@ export interface HomepageSelect<T extends boolean = true> {
   homeAnnouncements?:
     | T
     | {
+        linkedCircular?: T;
         title?: T;
         linkHref?: T;
+        showOnHome?: T;
         pdfFile?: T;
         id?: T;
       };

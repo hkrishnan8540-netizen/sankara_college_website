@@ -4,9 +4,10 @@ import React from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@payloadcms/ui'
 import { LogIn, LogOut, User } from 'lucide-react'
+import { AdminThemeSwitcher } from './AdminThemeSwitcher'
 
 /**
- * Top header bar authentication status with explicit Account, Log In, and Log Out controls.
+ * Top header bar authentication status and theme controls (Light, Dark, System Default).
  */
 export function AdminAuthActions() {
   const { user, logOut } = useAuth()
@@ -24,6 +25,7 @@ export function AdminAuthActions() {
   if (!user) {
     return (
       <div className="sankara-header-auth">
+        <AdminThemeSwitcher />
         <a href="/admin/login" className="sankara-auth-btn is-login">
           <LogIn size={14} strokeWidth={2} aria-hidden="true" />
           <span>Log In</span>
@@ -39,6 +41,7 @@ export function AdminAuthActions() {
 
   return (
     <div className="sankara-header-auth">
+      <AdminThemeSwitcher />
       <a href="/admin/account" className="sankara-auth-user" title="Account settings">
         <User size={14} strokeWidth={2} aria-hidden="true" />
         <span>{displayLabel}</span>

@@ -1,13 +1,28 @@
-import type { GlobalConfig } from 'payload'
+import type { GlobalConfig, TextFieldSingleValidation } from 'payload'
 import { imageUploadField, livePageBarField, smartRowAdmin } from '@/lib/adminFieldHelpers'
 import {
   validateDocumentUrl,
+  validateEmail,
   validateEmailField,
   validateLinkHref,
   validateOptionalText,
   validatePhone,
   validateRequiredText,
 } from '@/lib/adminValidators'
+
+/** Validates `extraContacts[].value` according to the sibling `kind` selector. */
+const validateExtraContactValue: TextFieldSingleValidation = (val, opts) => {
+  const base = validateRequiredText('Contact Value', 2, 200)(val, opts)
+  if (base !== true) return base
+  const sibling = (opts?.siblingData || {}) as { kind?: string }
+  if (sibling.kind === 'email') {
+    return validateEmail('Email')(val, opts)
+  }
+  if (sibling.kind === 'phone' || sibling.kind === 'fax') {
+    return validatePhone(sibling.kind === 'fax' ? 'Fax' : 'Phone')(val, opts)
+  }
+  return true
+}
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -231,6 +246,87 @@ export const SiteSettings: GlobalConfig = {
                   defaultValue: 'antiragging@sankaracollege.edu.in',
                   validate: validateEmailField('Antiragging Email'),
                   admin: { width: '33%' },
+                },
+              ],
+            },
+            {
+              type: 'collapsible',
+              label: 'Footer Display Options (Tick Which Contact Us Items Show in Footer)',
+              admin: {
+                initCollapsed: false,
+                description:
+                  'Any Contact Us value edited above automatically updates both Contact Us and Website Footer when ticked below.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showFooterAddress', type: 'checkbox', label: 'Show Address in Footer', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'showFooterPhone', type: 'checkbox', label: 'Show Phone in Footer', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'showFooterFax', type: 'checkbox', label: 'Show Fax in Footer', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'showFooterWebsite', type: 'checkbox', label: 'Show Website in Footer', defaultValue: true, admin: { width: '25%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showFooterGeneralEmail', type: 'checkbox', label: 'Show General Email in Footer', defaultValue: true, admin: { width: '33%' } },
+                    { name: 'showFooterPrincipalEmail', type: 'checkbox', label: 'Show Principal Email in Footer', defaultValue: false, admin: { width: '34%' } },
+                    { name: 'showFooterAntiraggingEmail', type: 'checkbox', label: 'Show Antiragging Email in Footer', defaultValue: false, admin: { width: '33%' } },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'extraContacts',
+              type: 'array',
+              label: 'Additional Contact Us Entries (Phone, Email, Office)',
+              admin: {
+                ...smartRowAdmin,
+                description:
+                  'Add extra phone numbers, emails, or details to show on Contact Us and/or directly in the Website Footer.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'kind',
+                      type: 'select',
+                      label: 'Type',
+                      defaultValue: 'phone',
+                      admin: { width: '20%' },
+                      options: [
+                        { label: 'Phone', value: 'phone' },
+                        { label: 'Email', value: 'email' },
+                        { label: 'Fax', value: 'fax' },
+                        { label: 'Other', value: 'other' },
+                      ],
+                    },
+                    {
+                      name: 'label',
+                      type: 'text',
+                      label: 'Label (e.g. Admission Phone)',
+                      required: true,
+                      validate: validateRequiredText('Label', 1, 100),
+                      admin: { width: '35%' },
+                    },
+                    {
+                      name: 'value',
+                      type: 'text',
+                      label: 'Phone / Email / Detail',
+                      required: true,
+                      validate: validateExtraContactValue,
+                      admin: { width: '45%' },
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showOnContactPage', type: 'checkbox', label: 'Show on Contact Us Page', defaultValue: true, admin: { width: '50%' } },
+                    { name: 'showInFooter', type: 'checkbox', label: 'Show in Website Footer', defaultValue: true, admin: { width: '50%' } },
+                  ],
                 },
               ],
             },

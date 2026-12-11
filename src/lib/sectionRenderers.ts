@@ -1240,6 +1240,21 @@ export function renderContactUsHtml(siteSettings: Partial<SiteSetting> | null): 
     siteSettings?.googleMapEmbedUrl ||
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.7564738062533!2d79.72963501533143!3d12.858999490929762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52c20c8ad79c01%3A0x83186bcefc0a18c4!2sSri%20Sankara%20Arts%20%26%20Science%20College!5e0!3m2!1sen!2sin!4v1588333767179!5m2!1sen!2sin'
 
+  const extraContacts = (siteSettings?.extraContacts || []).filter(
+    (item) => item?.showOnContactPage !== false && Boolean(item?.label && item?.value),
+  )
+  const extraInfoHtml = extraContacts
+    .filter((item) => item.kind !== 'email')
+    .map((item) => `<p><span>${esc(item.label)} :</span> ${esc(item.value)}</p>`)
+    .join('\n        ')
+  const extraEmailHtml = extraContacts
+    .filter((item) => item.kind === 'email')
+    .map(
+      (item) =>
+        `<p><span>${esc(item.label)} :</span> <a href="mailto:${esc(item.value)}">${esc(item.value)}</a></p>`,
+    )
+    .join('\n        ')
+
   return `<div class="contact">
   <div class="row">
     <ul>
@@ -1254,6 +1269,7 @@ export function renderContactUsHtml(siteSettings: Partial<SiteSetting> | null): 
         <p><span>Phone :</span> ${esc(phone)}</p>
         <p><span>Fax :</span> ${esc(fax)}</p>
         <p><span>Website :</span> <a href="${esc(webUrl)}" target="_blank">${esc(webDisp)}</a></p>
+        ${extraInfoHtml}
       </li>
       <li class="addr">
         <span class="mail-ico"></span>
@@ -1261,6 +1277,7 @@ export function renderContactUsHtml(siteSettings: Partial<SiteSetting> | null): 
         <p><span>General :</span> <a href="mailto:${esc(genEmail)}">${esc(genEmail)}</a></p>
         <p><span>Principal :</span> <a href="mailto:${esc(priEmail)}">${esc(priEmail)}</a></p>
         <p><span>Antiragging :</span> <a href="mailto:${esc(antiEmail)}">${esc(antiEmail)}</a></p>
+        ${extraEmailHtml}
       </li>
     </ul>
   </div>

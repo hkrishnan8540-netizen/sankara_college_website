@@ -167,6 +167,17 @@ export function SiteFooter({
 }) {
   const quickLinks = siteSettings?.quickLinks || []
   const socialLinks = siteSettings?.socialLinks || []
+  const extraFooterContacts = (siteSettings?.extraContacts || []).filter(
+    (item) => item?.showInFooter !== false && Boolean(item?.label && item?.value),
+  )
+
+  const showAddress = siteSettings?.showFooterAddress !== false
+  const showPhone = siteSettings?.showFooterPhone !== false
+  const showFax = siteSettings?.showFooterFax !== false
+  const showGeneralEmail = siteSettings?.showFooterGeneralEmail !== false
+  const showPrincipalEmail = Boolean(siteSettings?.showFooterPrincipalEmail)
+  const showAntiraggingEmail = Boolean(siteSettings?.showFooterAntiraggingEmail)
+  const showWebsite = siteSettings?.showFooterWebsite !== false
 
   return (
     <footer>
@@ -185,29 +196,68 @@ export function SiteFooter({
 
           <div className="first-col sec-col">
             <h3>{siteSettings?.contactHeading || 'Contact Us'}</h3>
-            <p>
-              <span>{siteSettings?.addressTitle || 'Sri Sankara Arts & Science College'}</span>
-              <br /> {siteSettings?.addressLine2 || '(Autonomous)'}
-              <br /> {siteSettings?.addressLine3 || 'Enathur, Kancheepuram - 631561'}
-            </p>
-            <p>
-              <span>Phone :</span> {siteSettings?.phone || '044 - 27264066'}
-            </p>
-            <p>
-              <span>Fax :</span> {siteSettings?.fax || '044 - 27264066'}
-            </p>
-            <p>
-              <span>Email :</span>{' '}
-              <a href={`mailto:${siteSettings?.generalEmail || 'admin@sankaracollege.edu.in'}`}>
-                {siteSettings?.generalEmail || 'admin@sankaracollege.edu.in'}
-              </a>
-            </p>
-            <p>
-              <span>Website :</span>{' '}
-              <Link href={siteSettings?.websiteUrl || '/'}>
-                {siteSettings?.websiteDisplay || 'sankaracollege.edu.in'}
-              </Link>
-            </p>
+            {showAddress && (
+              <p>
+                <span>{siteSettings?.addressTitle || 'Sri Sankara Arts & Science College'}</span>
+                <br /> {siteSettings?.addressLine2 || '(Autonomous)'}
+                <br /> {siteSettings?.addressLine3 || 'Enathur, Kancheepuram - 631561'}
+              </p>
+            )}
+            {showPhone && (
+              <p>
+                <span>Phone :</span> {siteSettings?.phone || '044 - 27264066'}
+              </p>
+            )}
+            {showFax && (
+              <p>
+                <span>Fax :</span> {siteSettings?.fax || '044 - 27264066'}
+              </p>
+            )}
+            {showGeneralEmail && (
+              <p>
+                <span>Email :</span>{' '}
+                <a href={`mailto:${siteSettings?.generalEmail || 'admin@sankaracollege.edu.in'}`}>
+                  {siteSettings?.generalEmail || 'admin@sankaracollege.edu.in'}
+                </a>
+              </p>
+            )}
+            {showPrincipalEmail && siteSettings?.principalEmail && (
+              <p>
+                <span>Principal Email :</span>{' '}
+                <a href={`mailto:${siteSettings.principalEmail}`}>{siteSettings.principalEmail}</a>
+              </p>
+            )}
+            {showAntiraggingEmail && siteSettings?.antiraggingEmail && (
+              <p>
+                <span>Antiragging Email :</span>{' '}
+                <a href={`mailto:${siteSettings.antiraggingEmail}`}>{siteSettings.antiraggingEmail}</a>
+              </p>
+            )}
+            {showWebsite && (
+              <p>
+                <span>Website :</span>{' '}
+                <Link href={siteSettings?.websiteUrl || '/'}>
+                  {siteSettings?.websiteDisplay || 'sankaracollege.edu.in'}
+                </Link>
+              </p>
+            )}
+            {extraFooterContacts.map((item, idx) => {
+              const val = String(item.value || '').trim()
+              const isEmail = item.kind === 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
+              const isPhone = item.kind === 'phone' || item.kind === 'fax'
+              return (
+                <p key={item.id || idx}>
+                  <span>{item.label} :</span>{' '}
+                  {isEmail ? (
+                    <a href={`mailto:${val}`}>{val}</a>
+                  ) : isPhone ? (
+                    <a href={`tel:${val.replace(/[^+\d]/g, '')}`}>{val}</a>
+                  ) : (
+                    val
+                  )}
+                </p>
+              )
+            })}
           </div>
 
           {showFooterCalendar !== false && (

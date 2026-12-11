@@ -124,38 +124,11 @@ export function DocumentLiveBar() {
   }
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '12px',
-        padding: '10px 14px',
-        marginBottom: '16px',
-        borderRadius: '6px',
-        background: 'var(--theme-elevation-50, #f8fafc)',
-        border: '1px solid var(--theme-elevation-150, #dbe4f0)',
-        borderLeft: '4px solid #142c4d',
-        color: 'var(--theme-text, #0f172a)',
-      }}
-    >
-      <div style={{ fontSize: '13.5px', fontWeight: 700 }}>{sectionTitle}</div>
+    <div className="sankara-live-bar">
+      <div className="sankara-live-bar-title">{sectionTitle}</div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
-        <a
-          href="/admin"
-          style={{
-            padding: '5px 11px',
-            borderRadius: '5px',
-            border: '1px solid var(--theme-elevation-200, #cbd5e1)',
-            background: 'var(--theme-elevation-0, #ffffff)',
-            color: 'var(--theme-text, #142c4d)',
-            fontSize: '12px',
-            fontWeight: 600,
-            textDecoration: 'none',
-          }}
-        >
+      <div className="sankara-live-bar-actions">
+        <a href="/admin" className="sankara-live-bar-back">
           ← Dashboard
         </a>
       </div>

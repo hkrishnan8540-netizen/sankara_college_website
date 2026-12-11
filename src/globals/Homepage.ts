@@ -104,6 +104,17 @@ export const Homepage: GlobalConfig = {
                 'Kancheepuram, one of the Seven Mokshapuris has been blessed by the great Ascetic Preceptor Lord Sankara, in the guise of Sri Sankara Baghavdapada who had established the Sarvgna Peeta to foster Sanadhana Dharma.',
             },
             {
+              name: 'highlightLinkedNews',
+              type: 'relationship',
+              relationTo: 'news',
+              label: 'Pick Existing Event / News Highlight (Optional)',
+              admin: {
+                components: {
+                  Field: '@/components/admin/HomepagePickers#HighlightNewsPickerField',
+                },
+              },
+            },
+            {
               type: 'row',
               fields: [
                 imageUploadField({
@@ -146,17 +157,38 @@ export const Homepage: GlobalConfig = {
               validate: validateRequiredText('Latest News Heading', 2, 160),
             },
             {
+              name: 'quickAddNews',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field: '@/components/admin/HomepagePickers#QuickAddHomeNewsBar',
+                },
+              },
+            },
+            {
               name: 'homeNewsItems',
               type: 'array',
               label: 'Homepage Latest News Cards',
               admin: smartRowAdmin,
               fields: [
                 {
+                  name: 'linkedNews',
+                  type: 'relationship',
+                  relationTo: 'news',
+                  label: 'Linked Existing News / Event',
+                  admin: {
+                    components: {
+                      Field: '@/components/admin/HomepagePickers#RowNewsPickerField',
+                    },
+                  },
+                },
+                {
                   type: 'row',
                   fields: [
-                    { name: 'title', type: 'text', required: true, label: 'Headline', validate: validateRequiredText('Headline', 2, 300), admin: { width: '55%' } },
-                    { name: 'badgeNumber', type: 'text', label: 'Badge No. (e.g. 01)', validate: validateBadgeCode('Badge Number'), admin: { width: '20%' } },
-                    { name: 'dateLabel', type: 'text', label: 'Date Label', validate: validateOptionalText('Date Label', 60), admin: { width: '25%' } },
+                    { name: 'title', type: 'text', required: true, label: 'Headline', validate: validateRequiredText('Headline', 2, 600), admin: { width: '45%' } },
+                    { name: 'badgeNumber', type: 'text', label: 'Badge No. (e.g. 01)', validate: validateBadgeCode('Badge Number'), admin: { width: '15%' } },
+                    { name: 'dateLabel', type: 'text', label: 'Date Label', validate: validateOptionalText('Date Label', 60), admin: { width: '20%' } },
+                    { name: 'showOnHome', type: 'checkbox', label: 'Show on Home', defaultValue: true, admin: { width: '20%' } },
                   ],
                 },
                 {
@@ -216,16 +248,37 @@ export const Homepage: GlobalConfig = {
               validate: validateRequiredText('Circular Heading', 2, 160),
             },
             {
+              name: 'quickAddCircular',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field: '@/components/admin/HomepagePickers#QuickAddCircularBar',
+                },
+              },
+            },
+            {
               name: 'homeCirculars',
               type: 'array',
               label: 'Homepage Circular Cards (Left Box)',
               admin: smartRowAdmin,
               fields: [
                 {
+                  name: 'linkedCircular',
+                  type: 'relationship',
+                  relationTo: 'circulars',
+                  label: 'Linked Existing Circular',
+                  admin: {
+                    components: {
+                      Field: '@/components/admin/HomepagePickers#RowCircularPickerField',
+                    },
+                  },
+                },
+                {
                   type: 'row',
                   fields: [
-                    { name: 'title', type: 'text', required: true, label: 'Circular Title', validate: validateRequiredText('Circular Title', 2, 300), admin: { width: '55%' } },
-                    { name: 'linkHref', type: 'text', label: 'Read More Link / Slug URL', validate: validateLinkHref('Circular Link'), admin: { width: '45%' } },
+                    { name: 'title', type: 'text', required: true, label: 'Circular Title', validate: validateRequiredText('Circular Title', 2, 600), admin: { width: '45%' } },
+                    { name: 'linkHref', type: 'text', label: 'Read More Link / Slug URL', validate: validateLinkHref('Circular Link'), admin: { width: '35%' } },
+                    { name: 'showOnHome', type: 'checkbox', label: 'Show on Home', defaultValue: true, admin: { width: '20%' } },
                   ],
                 },
                 { name: 'excerpt', type: 'textarea', label: 'Short Excerpt', validate: validateTextareaField('Circular Excerpt', { maxLen: 1500 }) },
@@ -244,16 +297,37 @@ export const Homepage: GlobalConfig = {
               validate: validateRequiredText('Announcement Heading', 2, 160),
             },
             {
+              name: 'quickAddAnnouncement',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field: '@/components/admin/HomepagePickers#QuickAddAnnouncementBar',
+                },
+              },
+            },
+            {
               name: 'homeAnnouncements',
               type: 'array',
               label: 'Homepage Announcements Ticker (Right Box)',
               admin: smartRowAdmin,
               fields: [
                 {
+                  name: 'linkedCircular',
+                  type: 'relationship',
+                  relationTo: 'circulars',
+                  label: 'Linked Existing Announcement / Notice',
+                  admin: {
+                    components: {
+                      Field: '@/components/admin/HomepagePickers#RowAnnouncementPickerField',
+                    },
+                  },
+                },
+                {
                   type: 'row',
                   fields: [
-                    { name: 'title', type: 'text', required: true, label: 'Announcement Text / Title', validate: validateRequiredText('Announcement Title', 2, 300), admin: { width: '55%' } },
-                    { name: 'linkHref', type: 'text', label: 'Target Link URL', validate: validateLinkHref('Announcement Link'), admin: { width: '45%' } },
+                    { name: 'title', type: 'text', required: true, label: 'Announcement Text / Title', validate: validateRequiredText('Announcement Title', 2, 600), admin: { width: '45%' } },
+                    { name: 'linkHref', type: 'text', label: 'Target Link URL', validate: validateLinkHref('Announcement Link'), admin: { width: '35%' } },
+                    { name: 'showOnHome', type: 'checkbox', label: 'Show on Home', defaultValue: true, admin: { width: '20%' } },
                   ],
                 },
                 pdfUploadField('pdfFile', 'Or Upload Announcement PDF'),

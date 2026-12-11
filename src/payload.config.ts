@@ -42,6 +42,7 @@ export default buildConfig({
     },
     components: {
       actions: ['@/components/admin/AdminAuthActions#AdminAuthActions'],
+      afterLogin: ['@/components/admin/AdminThemeSwitcher#AdminLoginThemeBar'],
       graphics: {
         Logo: '@/components/admin/AdminGraphics#AdminLogo',
         Icon: '@/components/admin/AdminGraphics#AdminIcon',
