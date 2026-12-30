@@ -20,14 +20,14 @@ const MONTHS = [
   'December',
 ]
 
-function FooterCalendar() {
-  const today = new Date()
-  const [viewYear, setViewYear] = useState(today.getFullYear())
-  const [viewMonth, setViewMonth] = useState(today.getMonth())
-  const [selectedDay, setSelectedDay] = useState(today.getDate())
+function FooterCalendar({ calendarDate }: { calendarDate: string }) {
+  const today = new Date(`${calendarDate}T00:00:00Z`)
+  const [viewYear, setViewYear] = useState(today.getUTCFullYear())
+  const [viewMonth, setViewMonth] = useState(today.getUTCMonth())
+  const [selectedDay, setSelectedDay] = useState(today.getUTCDate())
 
-  const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay()
-  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate()
+  const firstDayOfWeek = new Date(Date.UTC(viewYear, viewMonth, 1)).getUTCDay()
+  const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate()
 
   const cells: (number | null)[] = []
   for (let i = 0; i < firstDayOfWeek; i++) cells.push(null)
@@ -120,9 +120,9 @@ function FooterCalendar() {
                     return <td key={dIdx} className="ui-datepicker-other-month ui-state-disabled">&nbsp;</td>
                   }
                   const isToday =
-                    day === today.getDate() &&
-                    viewMonth === today.getMonth() &&
-                    viewYear === today.getFullYear()
+                    day === today.getUTCDate() &&
+                    viewMonth === today.getUTCMonth() &&
+                    viewYear === today.getUTCFullYear()
                   const isSelected = day === selectedDay
                   return (
                     <td
@@ -159,11 +159,13 @@ function FooterCalendar() {
 export function SiteFooter({
   siteSettings,
   navigation,
+  calendarDate,
   showFooterCalendar = true,
   showSocialLinks = true,
 }: {
   siteSettings: SiteSetting
   navigation?: Navigation | null
+  calendarDate: string
   showFooterCalendar?: boolean | null
   showSocialLinks?: boolean | null
 }) {
@@ -289,7 +291,7 @@ export function SiteFooter({
 
           {showFooterCalendar !== false && (
             <div className="first-col third-col">
-              <FooterCalendar />
+              <FooterCalendar calendarDate={calendarDate} />
             </div>
           )}
         </div>

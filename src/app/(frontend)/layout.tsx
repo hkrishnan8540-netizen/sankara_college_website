@@ -51,6 +51,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           <SiteFooter
             siteSettings={siteSettings}
             navigation={navigation}
+            calendarDate={new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10)}
             showFooterCalendar={websiteDesign?.showFooterCalendar}
             showSocialLinks={websiteDesign?.showSocialLinks}
           />

@@ -10,6 +10,8 @@ export default function nextConfig(phase) {
   return withPayload(
     {
       distDir: isDev ? '.next-dev' : '.next',
+      // Resolve metadata before sending HTML to avoid hydration differences in the metadata outlet.
+      htmlLimitedBots: /.*/,
       images: {
         unoptimized: true,
       },
