@@ -1,4 +1,10 @@
 $ErrorActionPreference = 'Stop'
+$listener = Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($listener) {
+    Write-Host 'Port 3000 is already in use. Open http://localhost:3000 if the website is running.'
+    Write-Host 'Stop the existing server with Ctrl+C before running setup again.'
+    exit 1
+}
 $projectDir = $PSScriptRoot
 $toolsDir = Join-Path $projectDir '.tools'
 $nodeVersion = (Get-Content (Join-Path $projectDir '.nvmrc') -Raw).Trim()
