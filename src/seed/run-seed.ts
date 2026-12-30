@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { randomBytes } from 'node:crypto'
 
 // Ensure .env is loaded when executed via tsx CLI
 const envPath = path.resolve(process.cwd(), '.env')
@@ -271,6 +272,29 @@ function getMimeType(filePath: string): string {
 }
 
 async function main() {
+  const seedMarker = path.resolve(process.cwd(), 'data/.initial-seed-in-progress')
+  // Startup may run on an installation that already contains CMS edits.
+  // Only initialize a database with no content or uploads.
+  if (process.argv.includes('--if-empty')) {
+    const payload = await getPayload({ config })
+    const [users, media, pages, homepage] = await Promise.all([
+      payload.count({ collection: 'users' }),
+      payload.count({ collection: 'media' }),
+      payload.count({ collection: 'pages' }),
+      payload.findGlobal({ slug: 'homepage', depth: 0 }),
+    ])
+    if (!fs.existsSync(seedMarker) &&
+      (users.totalDocs || media.totalDocs || pages.totalDocs || homepage.heroSlides?.length)) {
+      console.log('Existing CMS content found. Skipping initial seed.')
+      process.exit(0)
+    }
+    const resuming = fs.existsSync(seedMarker)
+    fs.mkdirSync(path.dirname(seedMarker), { recursive: true })
+    fs.writeFileSync(seedMarker, 'Initial seed in progress\n')
+    console.log(resuming
+      ? 'Resuming initial content and image import...'
+      : 'Empty CMS database found. Importing bundled content and images...')
+  }
   const dataPath = path.resolve(process.cwd(), 'src/seed/seed_data.json')
   const bundle: SeedBundle = JSON.parse(fs.readFileSync(dataPath, 'utf-8'))
   const publicDir = path.resolve(process.cwd(), 'public')
@@ -373,16 +397,18 @@ async function main() {
   // 1. Ensure default admin user exists
   const existingUsers = await payload.find({ collection: 'users', limit: 1 })
   if (existingUsers.totalDocs === 0) {
+    const password = process.env.INITIAL_ADMIN_PASSWORD ||
+      (process.argv.includes('--if-empty') ? randomBytes(24).toString('base64url') : 'Admin@2026')
     await payload.create({
       collection: 'users',
       data: {
         name: 'Sri Sankara Admin',
         email: 'admin@sankaracollege.edu.in',
-        password: 'Admin@2026',
+        password,
         role: 'admin',
       },
     })
-    console.log('Created admin user: admin@sankaracollege.edu.in / Admin@2026')
+    console.log(`Created admin user: admin@sankaracollege.edu.in / ${password}`)
   }
 
   // 2. Import Core Branding & UI Photos into Media first, then seed SiteSettings
@@ -1200,6 +1226,7 @@ async function main() {
 
   console.log(`Total imported Media assets: ${mediaByFilename.size}`)
   console.log('All seed operations completed successfully!')
+  if (fs.existsSync(seedMarker)) fs.unlinkSync(seedMarker)
   process.exit(0)
 }
 

@@ -18,7 +18,9 @@
 # Data and uploads
 /data/*.db
 /data/*.db-*
+/data/.initial-seed-in-progress
 /media/
+/.tools/
 
 # Environment files
 .env

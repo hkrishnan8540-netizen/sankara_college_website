@@ -3,14 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  },
   "scripts": {
+    "predev": "npm run seed -- --if-empty",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "prestart": "npm run seed -- --if-empty",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "lint": "next lint",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "admin:reset-password": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/reset-admin-password.ts",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/run-seed.ts"
   },
   "dependencies": {
@@ -26,13 +32,14 @@
     "react": "~19.2.9",
     "react-dom": "~19.2.9",
     "sharp": "^0.34.2",
+    "tsx": "^4.19.4",
     "word-extractor": "^1.0.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
-    "tsx": "^4.19.4",
     "typescript": "^5.8.3"
   }
 }
