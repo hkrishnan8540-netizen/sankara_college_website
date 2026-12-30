@@ -9,9 +9,10 @@ On Windows, install Git, clone the repository and run the launcher:
 ```powershell
 git clone https://github.com/hkrishnan8540-netizen/sankara_college_website.git
 cd sankara_college_website
-powershell -ExecutionPolicy Bypass -File .\run-windows.ps1
+.\run-website.cmd
 ```
 
+You can also double-click `run-website.cmd` in the project folder.
 The launcher downloads the project Node version, installs dependencies and starts
 the website. Run the same command after pulling updates. It reinstalls dependencies
 when the lockfile or Node version changes. Stop the website with Ctrl+C before
