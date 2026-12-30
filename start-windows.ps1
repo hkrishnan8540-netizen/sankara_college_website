@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $toolsDir = Join-Path $PSScriptRoot '.tools'
-$nodeDir = Get-ChildItem -Path $toolsDir -Directory -Filter 'node-v22.24.0-win-*' -ErrorAction SilentlyContinue | Select-Object -First 1
+$nodeVersion = (Get-Content (Join-Path $PSScriptRoot '.nvmrc') -Raw).Trim()
+$nodeDir = Get-ChildItem -Path $toolsDir -Directory -Filter "node-v$nodeVersion-win-*" -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $nodeDir -or -not (Test-Path (Join-Path $nodeDir.FullName 'node.exe'))) {
     throw 'Run setup-windows.ps1 first.'
 }

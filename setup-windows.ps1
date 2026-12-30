@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $projectDir = $PSScriptRoot
-$nodeVersion = '22.24.0'
+$nodeVersion = (Get-Content (Join-Path $projectDir '.nvmrc') -Raw).Trim()
 $architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 $nodeArch = switch ($architecture) {
     'X64' { 'x64' }
@@ -34,6 +34,8 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw 'npm ci failed. Stop other servers using this project and check the npm error above.'
     }
+    $lockHash = (Get-FileHash (Join-Path $projectDir 'package-lock.json') -Algorithm SHA256).Hash
+    Set-Content -LiteralPath (Join-Path $toolsDir 'dependencies.sha256') -Value "${nodeVersion}:$lockHash"
     Write-Host 'Setup complete. Run start-windows.ps1 to start the website.'
 } finally {
     Pop-Location
