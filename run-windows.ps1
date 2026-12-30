@@ -1,9 +1,12 @@
 $ErrorActionPreference = 'Stop'
 $listener = Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($listener) {
-    Write-Host 'Port 3000 is already in use. Open http://localhost:3000 if the website is running.'
-    Write-Host 'Stop the existing server with Ctrl+C before running setup again.'
-    exit 1
+    Write-Host 'Port 3000 is already in use. Checking the existing website...'
+    if (Test-Path (Join-Path $PSScriptRoot 'node_modules/.bin/next.cmd')) {
+        & (Join-Path $PSScriptRoot 'start-windows.ps1')
+        exit $LASTEXITCODE
+    }
+    throw 'Stop the existing server before installing dependencies.'
 }
 $projectDir = $PSScriptRoot
 $toolsDir = Join-Path $projectDir '.tools'
