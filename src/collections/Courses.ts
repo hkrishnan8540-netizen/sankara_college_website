@@ -3,6 +3,7 @@ import {
   autoSlugBeforeValidate,
   livePageBarField,
   richAndLegacyCollapsible,
+  richParagraphAdminComponents,
   smartRowAdmin,
 } from '@/lib/adminFieldHelpers'
 import {
@@ -116,6 +117,7 @@ export const Courses: CollectionConfig = {
               name: 'eligibility',
               type: 'textarea',
               validate: validateTextareaField('Eligibility', { maxLen: 2000 }),
+              admin: { components: richParagraphAdminComponents },
             },
           ],
         },

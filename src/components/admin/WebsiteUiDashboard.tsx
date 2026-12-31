@@ -7,6 +7,10 @@ import {
   type SitePageGroup,
   type SiteSubPage,
 } from './WebsiteUiExplorer'
+import {
+  HOME_SECTION_VISIBILITY_FIELD_MAP,
+  normalizePageLayoutConfig,
+} from '@/lib/pageLayoutConfig'
 
 export async function WebsiteUiDashboard() {
   const payload = await getPayload({ config })
@@ -21,6 +25,7 @@ export async function WebsiteUiDashboard() {
     academicsPortal,
     mediaPortal,
     nirfIqacPortal,
+    websiteDesign,
     departmentsRes,
     coursesRes,
     allNewsRes,
@@ -40,6 +45,7 @@ export async function WebsiteUiDashboard() {
     payload.findGlobal({ slug: 'academics-portal' }),
     payload.findGlobal({ slug: 'media-portal' }),
     payload.findGlobal({ slug: 'nirf-iqac-portal' }),
+    payload.findGlobal({ slug: 'website-design' }).catch(() => null),
     payload.find({ collection: 'departments', sort: 'sortOrder', limit: 50 }),
     payload.find({ collection: 'courses', sort: 'sortOrder', limit: 100 }),
     payload.find({ collection: 'news', limit: 500 }),
@@ -1013,6 +1019,14 @@ export async function WebsiteUiDashboard() {
     },
   ]
 
+  const initialLayout = normalizePageLayoutConfig(websiteDesign?.pageLayoutConfig)
+  for (const [sectionId, fieldName] of Object.entries(HOME_SECTION_VISIBILITY_FIELD_MAP)) {
+    const flagVal = (websiteDesign as unknown as Record<string, unknown> | null)?.[fieldName]
+    if (typeof flagVal === 'boolean' && initialLayout.sectionVisibility[sectionId] === undefined) {
+      initialLayout.sectionVisibility[sectionId] = flagVal
+    }
+  }
+
   const snapshot: AdminDirectorySnapshot = {
     stats: {
       pagesCount: pageGroups.length,
@@ -1040,6 +1054,7 @@ export async function WebsiteUiDashboard() {
       section: p.section,
       status: p.status || 'published',
     })),
+    initialLayout,
   }
 
   return <WebsiteUiExplorer data={snapshot} />

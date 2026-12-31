@@ -33,15 +33,26 @@ export function CircularAnnouncementSplit({
 }: Props) {
   const [cirIdx, setCirIdx] = useState(0)
   const [annIdx, setAnnIdx] = useState(0)
-  const [annPaused, setAnnPaused] = useState(false)
+  const [annUserPaused, setAnnUserPaused] = useState(false)
+  const [annHovered, setAnnHovered] = useState(false)
+  const [annFocused, setAnnFocused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
   useEffect(() => {
-    if (annPaused || announcements.length <= 1) return
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(preference.matches)
+    update()
+    preference.addEventListener('change', update)
+    return () => preference.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (annUserPaused || annHovered || annFocused || reducedMotion || announcements.length <= 1) return
     const timer = setInterval(() => {
       setAnnIdx((i) => (i + 1) % announcements.length)
     }, 3500)
     return () => clearInterval(timer)
-  }, [annPaused, announcements.length])
+  }, [annUserPaused, annHovered, annFocused, reducedMotion, announcements.length])
 
   const rotatedAnnouncements: HomeCircularCard[] = []
   if (announcements.length) {
@@ -109,9 +120,9 @@ export function CircularAnnouncementSplit({
               </div>
             </div>
 
-            <div className="owl-controls">
+            {circulars.length > 1 && <div className="owl-controls">
               <div className="owl-nav">
-                <div
+                <button type="button" aria-label="Previous circular"
                   className="owl-prev"
                   onClick={() =>
                     circulars.length > 1 &&
@@ -119,24 +130,28 @@ export function CircularAnnouncementSplit({
                   }
                 >
                   prev
-                </div>
-                <div
+                </button>
+                <button type="button" aria-label="Next circular"
                   className="owl-next"
                   onClick={() =>
                     circulars.length > 1 && setCirIdx((i) => (i + 1) % circulars.length)
                   }
                 >
                   next
-                </div>
+                </button>
               </div>
-            </div>
+            </div>}
           </div>
         </div>
 
         <div
           className="cir-rht"
-          onMouseEnter={() => setAnnPaused(true)}
-          onMouseLeave={() => setAnnPaused(false)}
+          onMouseEnter={() => setAnnHovered(true)}
+          onMouseLeave={() => setAnnHovered(false)}
+          onFocus={() => setAnnFocused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setAnnFocused(false)
+          }}
         >
           <div className="home-announcement-heading">
             <h2>{announcementHeading}</h2>
@@ -174,27 +189,34 @@ export function CircularAnnouncementSplit({
             </ul>
           </div>
           <div className="list-group">
-            <a
-              href="#"
+            {announcements.length > 1 && !reducedMotion && (
+              <button
+                type="button"
+                className="ann-pause-btn"
+                aria-label={annUserPaused ? 'Resume announcements' : 'Pause announcements'}
+                aria-pressed={annUserPaused}
+                onClick={() => setAnnUserPaused((value) => !value)}
+              >
+                {annUserPaused ? 'Resume' : 'Pause'}
+              </button>
+            )}
+            <button type="button" aria-label="Move announcement up"
               className="list-group-item btnUp"
-              onClick={(e) => {
-                e.preventDefault()
+              onClick={() => {
                 if (announcements.length > 1) setAnnIdx((i) => (i + 1) % announcements.length)
               }}
             >
               Move Up
-            </a>
-            <a
-              href="#"
+            </button>
+            <button type="button" aria-label="Move announcement down"
               className="list-group-item btnDown"
-              onClick={(e) => {
-                e.preventDefault()
+              onClick={() => {
                 if (announcements.length > 1)
                   setAnnIdx((i) => (i - 1 + announcements.length) % announcements.length)
               }}
             >
               Move Down
-            </a>
+            </button>
           </div>
         </div>
       </div>

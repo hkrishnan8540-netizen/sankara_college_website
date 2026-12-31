@@ -1,5 +1,11 @@
 import type { CollectionConfig } from 'payload'
-import { autoSlugBeforeValidate, imageUploadField, legacyHtmlCollapsible, livePageBarField } from '@/lib/adminFieldHelpers'
+import {
+  autoSlugBeforeValidate,
+  imageUploadField,
+  legacyHtmlCollapsible,
+  livePageBarField,
+  richParagraphAdminComponents,
+} from '@/lib/adminFieldHelpers'
 import {
   validateIntegerRange,
   validateNewsDay,
@@ -78,7 +84,7 @@ export const News: CollectionConfig = {
       fields: [
         imageUploadField({ name: 'featuredImage', label: 'Featured Photo', width: '45%' }),
         { name: 'sortOrder', type: 'number', defaultValue: 0, validate: validateIntegerRange('Sort Order', 0, 10000), admin: { width: '15%' } },
-        { name: 'summary', type: 'textarea', validate: validateTextareaField('Summary', { maxLen: 2000 }), admin: { width: '40%', rows: 3 } },
+        { name: 'summary', type: 'textarea', validate: validateTextareaField('Summary', { maxLen: 2000 }), admin: { width: '40%', rows: 3, components: richParagraphAdminComponents } },
       ],
     },
     {

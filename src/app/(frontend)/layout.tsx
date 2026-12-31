@@ -39,6 +39,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         {designCss && <style id="website-design-vars" dangerouslySetInnerHTML={{ __html: designCss }} />}
       </head>
       <body>
+        <a href="#main" className="skip-to-main">Skip to main content</a>
         <LivePreviewListener />
         <div id="page">
           <SiteHeader
@@ -46,6 +47,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
             navigation={navigation}
             showHeaderAcharyas={websiteDesign?.showHeaderAcharyas}
             showNewsTicker={websiteDesign?.showNewsTicker}
+            pageLayoutConfig={websiteDesign?.pageLayoutConfig}
           />
           {children}
           <SiteFooter

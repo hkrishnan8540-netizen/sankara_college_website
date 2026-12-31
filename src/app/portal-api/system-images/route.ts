@@ -20,7 +20,66 @@ interface SystemAssetInfo {
   filename: string
   relativeUrl: string
   folder: string
+  group: string
+  groupLabel: string
   size: number
+}
+
+const SYSTEM_GROUP_ORDER: { id: string; label: string }[] = [
+  { id: 'banners', label: 'Banners & Campus Photos' },
+  { id: 'logos', label: 'Logos, Badges & Acharyas' },
+  { id: 'icons', label: 'Icons & Arrows' },
+  { id: 'ui', label: 'UI & Gallery Overlays' },
+  { id: 'other', label: 'Other Assets' },
+]
+
+function classifySystemAsset(filename: string): { id: string; label: string } {
+  const f = filename.toLowerCase()
+  if (
+    f.includes('fancybox') ||
+    f.includes('blank.') ||
+    f.includes('sprite') ||
+    f.includes('overlay') ||
+    f.includes('loading')
+  ) {
+    return { id: 'ui', label: 'UI & Gallery Overlays' }
+  }
+  if (
+    f.includes('logo') ||
+    f.includes('naac') ||
+    f.includes('iso') ||
+    f.includes('favicon') ||
+    f.includes('swamiji') ||
+    f.includes('patron') ||
+    f.includes('ftr-')
+  ) {
+    return { id: 'logos', label: 'Logos, Badges & Acharyas' }
+  }
+  if (
+    f.includes('banner') ||
+    f.includes('campus') ||
+    f.includes('inaug') ||
+    f.includes('dept-car') ||
+    f.includes('facility') ||
+    f.includes('awarness') ||
+    f.includes('live-stream') ||
+    f.includes('wel-')
+  ) {
+    return { id: 'banners', label: 'Banners & Campus Photos' }
+  }
+  if (
+    f.includes('-ico') ||
+    f.includes('arr') ||
+    f.includes('arrow') ||
+    f.includes('brdcrm') ||
+    f.includes('bullet') ||
+    f.includes('feedback') ||
+    f.includes('search') ||
+    f.includes('cal-')
+  ) {
+    return { id: 'icons', label: 'Icons & Arrows' }
+  }
+  return { id: 'other', label: 'Other Assets' }
 }
 
 function collectAssets(dir: string, assetsRoot: string, out: SystemAssetInfo[]) {
@@ -35,10 +94,13 @@ function collectAssets(dir: string, assetsRoot: string, out: SystemAssetInfo[]) 
       if (!ALLOWED_EXTS.has(ext)) continue
       const rel = path.relative(assetsRoot, full).split(path.sep).join('/')
       const stat = fs.statSync(full)
+      const cls = classifySystemAsset(entry.name)
       out.push({
         filename: entry.name,
         relativeUrl: `/assets/${rel}`,
         folder: path.dirname(rel) === '.' ? 'assets' : path.dirname(rel),
+        group: cls.id,
+        groupLabel: cls.label,
         size: stat.size,
       })
     }
@@ -69,9 +131,22 @@ export async function GET(req: Request) {
         )
       : all
 
+    const counts: Record<string, number> = {}
+    for (const item of filtered) {
+      counts[item.group] = (counts[item.group] || 0) + 1
+    }
+    const groups = SYSTEM_GROUP_ORDER
+      .filter((g) => (counts[g.id] || 0) > 0)
+      .map((g) => ({
+        id: g.id,
+        label: g.label,
+        count: counts[g.id] || 0,
+      }))
+
     return NextResponse.json({
       ok: true,
       total: filtered.length,
+      groups,
       images: filtered,
     })
   } catch (err) {

@@ -1,5 +1,11 @@
 import type { GlobalConfig } from 'payload'
-import { imageUploadField, livePageBarField, pdfUploadField, smartRowAdmin } from '@/lib/adminFieldHelpers'
+import {
+  imageUploadField,
+  livePageBarField,
+  pdfUploadField,
+  richParagraphAdminComponents,
+  smartRowAdmin,
+} from '@/lib/adminFieldHelpers'
 import {
   validateBankAccount,
   validateDocumentUrl,
@@ -123,6 +129,7 @@ export const AdmissionsPortal: GlobalConfig = {
             {
               name: 'downloadingNoteText',
               type: 'textarea',
+              admin: { components: richParagraphAdminComponents },
               defaultValue:
                 'can be downloaded from our website www.sankaracollege.edu.in and can be sent to the college along a DD towards the cost of the form.',
             },
@@ -133,17 +140,17 @@ export const AdmissionsPortal: GlobalConfig = {
               admin: smartRowAdmin,
               fields: [{ name: 'text', type: 'text', required: true }],
             },
-            { name: 'verificationNote', type: 'textarea' },
-            { name: 'feesPolicyText', type: 'textarea' },
+            { name: 'verificationNote', type: 'textarea', admin: { components: richParagraphAdminComponents } },
+            { name: 'feesPolicyText', type: 'textarea', admin: { components: richParagraphAdminComponents } },
             { name: 'freeEducationHeading', type: 'text', defaultValue: 'Madras University Students Free Education Programme' },
-            { name: 'freeEducationText', type: 'textarea' },
+            { name: 'freeEducationText', type: 'textarea', admin: { components: richParagraphAdminComponents } },
             { name: 'scholarshipsHeading', type: 'text', defaultValue: 'Scholarships' },
-            { name: 'scholarshipsText', type: 'textarea' },
+            { name: 'scholarshipsText', type: 'textarea', admin: { components: richParagraphAdminComponents } },
             { name: 'hostelHeading', type: 'text', defaultValue: 'Hostel Facilities' },
-            { name: 'hostelText', type: 'textarea' },
+            { name: 'hostelText', type: 'textarea', admin: { components: richParagraphAdminComponents } },
             { name: 'canteenHeading', type: 'text', defaultValue: 'Canteen' },
-            { name: 'canteenText', type: 'textarea' },
-            { name: 'busPolicyIntro', type: 'textarea' },
+            { name: 'canteenText', type: 'textarea', admin: { components: richParagraphAdminComponents } },
+            { name: 'busPolicyIntro', type: 'textarea', admin: { components: richParagraphAdminComponents } },
             {
               name: 'busRoutes',
               type: 'array',
@@ -151,8 +158,8 @@ export const AdmissionsPortal: GlobalConfig = {
               admin: smartRowAdmin,
               fields: [{ name: 'route', type: 'text', required: true }],
             },
-            { name: 'disciplineText', type: 'textarea' },
-            { name: 'lastDateText', type: 'textarea' },
+            { name: 'disciplineText', type: 'textarea', admin: { components: richParagraphAdminComponents } },
+            { name: 'lastDateText', type: 'textarea', admin: { components: richParagraphAdminComponents } },
             {
               type: 'row',
               fields: [
@@ -173,7 +180,7 @@ export const AdmissionsPortal: GlobalConfig = {
                 { name: 'feeStructureLinkUrl', type: 'text', defaultValue: '/wp-uploads/2026/05/college-fees-2026-2027.jpeg', validate: validateLinkHref('Fee Structure Link'), admin: { width: '50%' } },
               ],
             },
-            { name: 'feeStructureNotes', type: 'textarea', validate: validateTextareaField('Fee Structure Notes', { maxLen: 4000 }) },
+            { name: 'feeStructureNotes', type: 'textarea', validate: validateTextareaField('Fee Structure Notes', { maxLen: 4000 }), admin: { components: richParagraphAdminComponents } },
             {
               name: 'feeStructureAttachments',
               type: 'array',

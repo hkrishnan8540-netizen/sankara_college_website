@@ -5,6 +5,7 @@ import {
   legacyHtmlCollapsible,
   livePageBarField,
   pdfUploadField,
+  richParagraphAdminComponents,
 } from '@/lib/adminFieldHelpers'
 import {
   validateDocumentUrl,
@@ -92,7 +93,7 @@ export const Circulars: CollectionConfig = {
       type: 'row',
       fields: [
         imageUploadField({ name: 'image', label: 'Notice Photo (Optional)', width: '45%' }),
-        { name: 'excerpt', type: 'textarea', validate: validateTextareaField('Excerpt', { maxLen: 2000 }), admin: { width: '55%', rows: 3 } },
+        { name: 'excerpt', type: 'textarea', validate: validateTextareaField('Excerpt', { maxLen: 2000 }), admin: { width: '55%', rows: 3, components: richParagraphAdminComponents } },
       ],
     },
     {

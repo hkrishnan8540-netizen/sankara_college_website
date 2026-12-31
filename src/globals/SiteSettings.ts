@@ -421,7 +421,7 @@ export const SiteSettings: GlobalConfig = {
                   fields: [
                     { name: 'platform', type: 'text', required: true, validate: validateRequiredText('Platform', 2, 60), admin: { width: '30%' } },
                     imageUploadField({ name: 'icon', label: 'Social Icon', required: true, width: '35%' }),
-                    { name: 'href', type: 'text', defaultValue: '#', validate: validateLinkHref('Social Profile URL'), admin: { width: '35%' } },
+                    { name: 'href', type: 'text', validate: validateLinkHref('Social Profile URL', { allowHash: false }), admin: { width: '35%', description: 'Enter the full social profile URL to display this icon.' } },
                   ],
                 },
               ],

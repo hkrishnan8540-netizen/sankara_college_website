@@ -33,8 +33,7 @@ export function LatestNewsCarousel({
   const count = Math.min(visibleCount, items.length)
   for (let i = 0; i < count; i++) {
     const idx = (startIndex + i) % items.length
-    const badgeNum =
-      items[idx].homeOrder && items[idx].homeOrder < 99 ? items[idx].homeOrder : idx + 1
+    const badgeNum = idx + 1
     visibleItems.push({
       item: items[idx],
       badge: String(badgeNum).padStart(2, '0'),
@@ -45,7 +44,7 @@ export function LatestNewsCarousel({
     <div className="latest-news">
       <div className="row">
         <div className="latest-news-heading-row">
-          <h1>{heading}</h1>
+          <h2 className="latest-news-heading">{heading}</h2>
           <Link className="latest-news-explore" href="/media/news">
             Explore News <span aria-hidden="true">→</span>
           </Link>
@@ -62,7 +61,7 @@ export function LatestNewsCarousel({
                 const download = !ext && isDocumentPath(href)
                 const inner = (
                   <>
-                    <h2>{badge}</h2>
+                    <div className="news-card-num" aria-hidden="true">{badge}</div>
                     <p>{item.title}</p>
                     {item.dateLabel && <span>{item.dateLabel}</span>}
                     <div className="plus-ico">+</div>
@@ -90,18 +89,18 @@ export function LatestNewsCarousel({
           {items.length > visibleCount && (
             <div className="owl-controls">
               <div className="owl-nav">
-                <div
+                <button type="button" aria-label="Previous news"
                   className="owl-prev"
                   onClick={() => setStartIndex((s) => (s - 1 + items.length) % items.length)}
                 >
                   prev
-                </div>
-                <div
+                </button>
+                <button type="button" aria-label="Next news"
                   className="owl-next"
                   onClick={() => setStartIndex((s) => (s + 1) % items.length)}
                 >
                   next
-                </div>
+                </button>
               </div>
             </div>
           )}

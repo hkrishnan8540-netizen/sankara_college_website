@@ -1,5 +1,10 @@
 import type { GlobalConfig } from 'payload'
-import { livePageBarField, pdfUploadField, smartRowAdmin } from '@/lib/adminFieldHelpers'
+import {
+  livePageBarField,
+  pdfUploadField,
+  richParagraphAdminComponents,
+  smartRowAdmin,
+} from '@/lib/adminFieldHelpers'
 import {
   validateDocumentUrl,
   validateLinkHref,
@@ -73,7 +78,7 @@ export const AcademicsPortal: GlobalConfig = {
               label: 'Publication Citations',
               admin: smartRowAdmin,
               fields: [
-                { name: 'citation', type: 'textarea', required: true, validate: validateTextareaField('Citation', { required: true, maxLen: 2000 }) },
+                { name: 'citation', type: 'textarea', required: true, validate: validateTextareaField('Citation', { required: true, maxLen: 2000 }), admin: { components: richParagraphAdminComponents } },
                 { name: 'doiUrl', type: 'text', label: 'DOI / Reference URL (Optional)', validate: validateLinkHref('DOI URL', { allowHash: false }) },
               ],
             },
@@ -83,7 +88,7 @@ export const AcademicsPortal: GlobalConfig = {
           label: '3. Regulations',
           fields: [
             { name: 'regulationsHeading', type: 'text', defaultValue: 'Regulations', validate: validateRequiredText('Regulations Heading', 2, 160) },
-            { name: 'regulationsContent', type: 'textarea', defaultValue: 'Page Under Construction', validate: validateTextareaField('Regulations Content', { maxLen: 10000 }) },
+            { name: 'regulationsContent', type: 'textarea', defaultValue: 'Page Under Construction', validate: validateTextareaField('Regulations Content', { maxLen: 10000 }), admin: { components: richParagraphAdminComponents } },
             { name: 'regulationsRichContent', type: 'richText', label: 'Visual Rich Text (Optional)' },
             {
               name: 'regulationsFiles',
@@ -107,7 +112,7 @@ export const AcademicsPortal: GlobalConfig = {
           label: '4. Collaborative Programme',
           fields: [
             { name: 'collaborativeHeading', type: 'text', defaultValue: 'Colloborative Programme', validate: validateRequiredText('Collaborative Heading', 2, 160) },
-            { name: 'collaborativeContent', type: 'textarea', defaultValue: 'Page Under Construction', validate: validateTextareaField('Collaborative Content', { maxLen: 10000 }) },
+            { name: 'collaborativeContent', type: 'textarea', defaultValue: 'Page Under Construction', validate: validateTextareaField('Collaborative Content', { maxLen: 10000 }), admin: { components: richParagraphAdminComponents } },
             { name: 'collaborativeRichContent', type: 'richText', label: 'Visual Rich Text (Optional)' },
             {
               name: 'collaborativeFiles',

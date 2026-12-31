@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { formatAdminURL } from 'payload/shared'
 import { Hamburger, Link, NavGroup, useConfig, useNav } from '@payloadcms/ui'
+import { Spinner } from './loading'
 import {
   Bell,
   BookOpen,
@@ -101,6 +102,11 @@ export function AdminNavClient({ navGroups }: { navGroups: AdminNavGroupData[] }
   } = useConfig()
 
   const { hydrated, navOpen, navRef, setNavOpen, shouldAnimate } = useNav()
+  const [pendingHref, setPendingHref] = useState<string | null>(null)
+
+  useEffect(() => {
+    setPendingHref(null)
+  }, [pathname])
 
   // Track user clicks on Payload's header hamburger so manual collapse is respected across navigation
   useEffect(() => {
@@ -203,9 +209,16 @@ export function AdminNavClient({ navGroups }: { navGroups: AdminNavGroupData[] }
                     className={`${baseClass}__link sankara-nav-item${
                       isActive ? ' sankara-nav-item--active' : ''
                     }`}
+                    onClick={() => {
+                      if (!isActive) setPendingHref(href)
+                    }}
                   >
                     {isActive && <div className={`${baseClass}__link-indicator`} />}
-                    {renderEntityIcon(entity.slug)}
+                    {pendingHref === href && !isActive ? (
+                      <Spinner size="xs" label="Loading page" className="sankara-nav-icon" />
+                    ) : (
+                      renderEntityIcon(entity.slug)
+                    )}
                     <span className={`${baseClass}__link-label sankara-nav-label`}>
                       <span>{entity.label}</span>
                       {typeof entity.count === 'number' && (

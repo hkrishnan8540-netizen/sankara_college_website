@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { FieldError, FieldLabel, useField } from '@payloadcms/ui'
+import { FieldError, FieldLabel, useField, useForm } from '@payloadcms/ui'
 import type { TextFieldClientComponent } from 'payload'
 import { Palette } from 'lucide-react'
 import {
@@ -10,14 +10,43 @@ import {
   formatColorValues,
 } from '@/lib/designTheme'
 
+function broadcastLiveColorChange(fieldName: string, hexValue: string) {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(
+    new CustomEvent('sankara-color-live-change', {
+      detail: { name: fieldName, value: hexValue },
+    }),
+  )
+}
+
 export const ColorPickerField: TextFieldClientComponent = ({ field, path, readOnly }) => {
-  const { value, setValue, showError, errorMessage } = useField<string>({ path: path || field.name })
+  const fieldPath = path || field.name
+  const { value, setValue, showError, errorMessage } = useField<string>({ path: fieldPath })
+  const { dispatchFields, getDataByPath } = useForm()
   const [chartOpen, setChartOpen] = useState(false)
 
   const defaultHex = COLOR_FIELD_DEFAULTS[field.name] || '#142c4d'
   const stringValue = typeof value === 'string' ? value.trim() : defaultHex
   const pickerHex = /^#[0-9a-fA-F]{6}$/.test(stringValue) ? stringValue : defaultHex
   const values = formatColorValues(pickerHex)
+
+  const applyColor = (nextHex: string) => {
+    setValue(nextHex)
+    // Mark preset as 'custom' so preview and Save never overwrite the user's chosen color
+    try {
+      const currentPreset = getDataByPath<string>('colorPreset')
+      if (currentPreset && currentPreset !== 'custom') {
+        dispatchFields({
+          type: 'UPDATE',
+          path: 'colorPreset',
+          value: 'custom',
+        })
+      }
+    } catch {
+      // Safe fallback if outside a form context
+    }
+    broadcastLiveColorChange(field.name, nextHex)
+  }
 
   return (
     <div className={`sankara-color-field${showError ? ' error' : ''}`}>
@@ -29,7 +58,8 @@ export const ColorPickerField: TextFieldClientComponent = ({ field, path, readOn
           type="color"
           value={pickerHex}
           disabled={Boolean(readOnly)}
-          onChange={(e) => setValue(e.target.value)}
+          onInput={(e) => applyColor((e.target as HTMLInputElement).value)}
+          onChange={(e) => applyColor(e.target.value)}
           aria-label={`Select color for ${String(field.label || field.name)}`}
           className="sankara-color-native"
         />
@@ -37,7 +67,7 @@ export const ColorPickerField: TextFieldClientComponent = ({ field, path, readOn
           type="text"
           value={stringValue}
           disabled={Boolean(readOnly)}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => applyColor(e.target.value)}
           placeholder={defaultHex}
           className="sankara-color-hex-input"
         />
@@ -53,7 +83,7 @@ export const ColorPickerField: TextFieldClientComponent = ({ field, path, readOn
         <button
           type="button"
           disabled={Boolean(readOnly)}
-          onClick={() => setValue(defaultHex)}
+          onClick={() => applyColor(defaultHex)}
           className="sankara-upload-btn is-compact"
         >
           Reset ({defaultHex})
@@ -93,7 +123,7 @@ export const ColorPickerField: TextFieldClientComponent = ({ field, path, readOn
                       aria-label={`${sw.name} ${sw.hex}`}
                       className={`sankara-chart-tile${selected ? ' is-selected' : ''}`}
                       style={{ backgroundColor: sw.hex }}
-                      onClick={() => setValue(sw.hex)}
+                      onClick={() => applyColor(sw.hex)}
                     />
                   )
                 })}

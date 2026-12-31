@@ -1,10 +1,12 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@payloadcms/ui'
 import { LogIn, LogOut, User } from 'lucide-react'
 import { AdminThemeSwitcher } from './AdminThemeSwitcher'
+import { dispatchAdminToast } from '@/lib/adminLoading'
+import { ButtonLoader } from './loading'
 
 /**
  * Top header bar authentication status and theme controls (Light, Dark, System Default).
@@ -12,13 +14,19 @@ import { AdminThemeSwitcher } from './AdminThemeSwitcher'
 export function AdminAuthActions() {
   const { user, logOut } = useAuth()
   const router = useRouter()
+  const [signingOut, setSigningOut] = useState(false)
 
   const handleLogout = async () => {
+    if (signingOut) return
+    setSigningOut(true)
     try {
       await logOut()
-    } finally {
+      dispatchAdminToast({ type: 'success', title: 'Signed out' })
       router.push('/admin/login')
       router.refresh()
+    } catch {
+      dispatchAdminToast({ type: 'error', title: 'Could not sign out. Please retry.' })
+      setSigningOut(false)
     }
   }
 
@@ -46,10 +54,15 @@ export function AdminAuthActions() {
         <User size={14} strokeWidth={2} aria-hidden="true" />
         <span>{displayLabel}</span>
       </a>
-      <button type="button" onClick={handleLogout} className="sankara-auth-btn is-logout">
-        <LogOut size={14} strokeWidth={2} aria-hidden="true" />
+      <ButtonLoader
+        loading={signingOut}
+        loadingText="Signing out..."
+        icon={<LogOut size={14} strokeWidth={2} aria-hidden="true" />}
+        onClick={() => void handleLogout()}
+        className="sankara-auth-btn is-logout"
+      >
         <span>Log Out</span>
-      </button>
+      </ButtonLoader>
     </div>
   )
 }

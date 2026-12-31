@@ -1,8 +1,10 @@
 import type { CollectionConfig } from 'payload'
 import {
+  imageUploadField,
   legacyHtmlCollapsible,
   livePageBarField,
   pdfUploadField,
+  richParagraphAdminComponents,
   slugifyText,
   smartRowAdmin,
 } from '@/lib/adminFieldHelpers'
@@ -141,6 +143,26 @@ export const Pages: CollectionConfig = {
               },
             },
             {
+              type: 'collapsible',
+              label: 'Section Show / Hide Tick Boxes',
+              admin: {
+                initCollapsed: false,
+                description: 'Tick or untick to show or hide each built-in section on this page.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showPageHeading', type: 'checkbox', label: 'Show Heading', defaultValue: true, admin: { width: '20%' } },
+                    { name: 'showRichContent', type: 'checkbox', label: 'Show Rich Text', defaultValue: true, admin: { width: '20%' } },
+                    { name: 'showIntroParagraphs', type: 'checkbox', label: 'Show Paragraphs', defaultValue: true, admin: { width: '20%' } },
+                    { name: 'showBulletGroups', type: 'checkbox', label: 'Show Bullet Boxes', defaultValue: true, admin: { width: '20%' } },
+                    { name: 'showDownloadAccordions', type: 'checkbox', label: 'Show Downloads', defaultValue: true, admin: { width: '20%' } },
+                  ],
+                },
+              ],
+            },
+            {
               name: 'richContent',
               type: 'richText',
               label: 'Visual Rich Text Editor',
@@ -159,7 +181,7 @@ export const Pages: CollectionConfig = {
               type: 'array',
               label: 'Opening Paragraphs',
               admin: smartRowAdmin,
-              fields: [{ name: 'text', type: 'textarea', required: true }],
+              fields: [{ name: 'text', type: 'textarea', required: true, admin: { components: richParagraphAdminComponents } }],
             },
             {
               name: 'bulletGroups',
@@ -194,6 +216,7 @@ export const Pages: CollectionConfig = {
                       type: 'textarea',
                       required: true,
                       validate: validateTextareaField('List Item Text', { required: true, maxLen: 2000 }),
+                      admin: { components: richParagraphAdminComponents },
                     },
                     {
                       type: 'row',
@@ -260,6 +283,85 @@ export const Pages: CollectionConfig = {
                           admin: { width: '50%' },
                         },
                       ],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'customSections',
+              type: 'array',
+              label: 'Additional Custom Sections (Tick to Show / Drag to Reorder)',
+              labels: {
+                singular: 'Section',
+                plural: 'Sections',
+              },
+              admin: {
+                ...smartRowAdmin,
+                description:
+                  'Click "+ Add Section" to create extra sections on this page. Use the drag handle to reorder and the checkbox to show/hide each section.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'title',
+                      type: 'text',
+                      required: true,
+                      label: 'Section Heading',
+                      validate: validateRequiredText('Section Heading', 1, 240),
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'style',
+                      type: 'select',
+                      label: 'Section Style',
+                      defaultValue: 'standard',
+                      admin: { width: '30%' },
+                      options: [
+                        { label: 'Standard Block', value: 'standard' },
+                        { label: 'Grey Highlight Box', value: 'grey-box' },
+                        { label: 'Maroon Accent Card', value: 'highlight-card' },
+                        { label: 'Navy CTA Banner', value: 'cta-banner' },
+                      ],
+                    },
+                    {
+                      name: 'enabled',
+                      type: 'checkbox',
+                      label: 'Show Section',
+                      defaultValue: true,
+                      admin: { width: '20%' },
+                    },
+                  ],
+                },
+                {
+                  name: 'body',
+                  type: 'textarea',
+                  label: 'Section Content / Description',
+                  validate: validateTextareaField('Section Content', { maxLen: 20000 }),
+                  admin: { rows: 5, components: richParagraphAdminComponents },
+                },
+                imageUploadField({
+                  name: 'image',
+                  label: 'Section Image (Optional)',
+                }),
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'ctaLabel',
+                      type: 'text',
+                      label: 'Button Label (Optional)',
+                      validate: validateOptionalText('Button Label', 80),
+                      admin: { width: '40%' },
+                    },
+                    {
+                      name: 'ctaHref',
+                      type: 'text',
+                      label: 'Button Link URL (Optional)',
+                      validate: validateLinkHref('Button Link URL'),
+                      admin: { width: '60%' },
                     },
                   ],
                 },

@@ -1,16 +1,18 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Navigation, SiteSetting } from '@/payload-types'
 import { isDocumentPath, isExternalHttpUrl, normalizeLocalSiteUrl, resolveMediaUrl, toLocalDocumentViewerUrl } from '@/lib/mediaUrl'
+import { getModuleIdForPath, normalizePageLayoutConfig } from '@/lib/pageLayoutConfig'
 
 interface Props {
   siteSettings: SiteSetting
   navigation: Navigation
   showHeaderAcharyas?: boolean | null
   showNewsTicker?: boolean | null
+  pageLayoutConfig?: unknown
 }
 
 function isExternalHref(href: string) {
@@ -22,15 +24,58 @@ export function SiteHeader({
   navigation,
   showHeaderAcharyas = true,
   showNewsTicker = true,
+  pageLayoutConfig,
 }: Props) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [expandedMobile, setExpandedMobile] = useState<Record<string, boolean>>({})
   const [expandedDesktopMenu, setExpandedDesktopMenu] = useState<number | null>(null)
   const [dismissedDesktopMenu, setDismissedDesktopMenu] = useState<number | null>(null)
+  const mobileToggleRef = useRef<HTMLButtonElement>(null)
+  const mobileDialogRef = useRef<HTMLDivElement>(null)
 
-  const navItems = (navigation?.items || [])
-    .filter((item) => item.show !== false)
+  useEffect(() => {
+    if (!mobileOpen) return
+    const dialog = mobileDialogRef.current
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    dialog?.querySelector<HTMLButtonElement>('button')?.focus()
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMobileOpen(false)
+      }
+      if (event.key !== 'Tab' || !dialog) return
+      const focusable = [...dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last?.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.removeEventListener('keydown', handleKey)
+      document.body.style.overflow = previousOverflow
+      mobileToggleRef.current?.focus({ preventScroll: true })
+    }
+  }, [mobileOpen])
+
+  const layoutConfig = normalizePageLayoutConfig(pageLayoutConfig)
+  const navOrderRank = new Map<string, number>()
+  layoutConfig.pageOrder.forEach((id, idx) => navOrderRank.set(id, idx))
+
+  const baseNavItems = (navigation?.items || [])
+    .filter((item) => {
+      if (item.show === false) return false
+      const modId = getModuleIdForPath(item.href || '')
+      if (modId && layoutConfig.pageVisibility[modId] === false) return false
+      return true
+    })
     .map((item) => {
       const isMediaMenu = item.href.replace(/\/+$/, '') === '/media' || item.label.toLowerCase() === 'media'
       const subItems = item.subItems || []
@@ -43,6 +88,17 @@ export function SiteHeader({
         ],
       }
     })
+
+  const navItems =
+    navOrderRank.size > 0
+      ? [...baseNavItems].sort((a, b) => {
+          const ma = getModuleIdForPath(a.href || '')
+          const mb = getModuleIdForPath(b.href || '')
+          const ra = ma && navOrderRank.has(ma) ? (navOrderRank.get(ma) as number) : Number.MAX_SAFE_INTEGER
+          const rb = mb && navOrderRank.has(mb) ? (navOrderRank.get(mb) as number) : Number.MAX_SAFE_INTEGER
+          return ra - rb
+        })
+      : baseNavItems
   const marqueeItems = (siteSettings?.marqueeItems || []).filter((m) => m.active !== false)
   const acharyas = siteSettings?.acharyaPortraits || []
   const logoSrc = resolveMediaUrl(siteSettings?.logo)
@@ -76,7 +132,20 @@ export function SiteHeader({
 
     if (!href || href === '#') {
       return (
-        <a onClick={onClick}>
+        <a
+          href="#"
+          role="button"
+          onClick={(event) => {
+            event.preventDefault()
+            onClick?.(event)
+          }}
+          onKeyDown={(event) => {
+            if (event.key === ' ') {
+              event.preventDefault()
+              event.currentTarget.click()
+            }
+          }}
+        >
           {content}
         </a>
       )
@@ -177,18 +246,15 @@ export function SiteHeader({
         </div>
 
         <div className="m-menu">
-          <a
-            href="#mobNav"
-            onClick={(e) => {
-              e.preventDefault()
-              setMobileOpen((v) => !v)
-            }}
+          <button type="button" ref={mobileToggleRef} aria-label="Open navigation menu"
+            aria-expanded={mobileOpen} aria-controls="mobNav"
+            onClick={() => setMobileOpen(true)}
           >
-            <div>
+            <span className="mobile-menu-bars" aria-hidden="true">
               <span /> <span />
               <span />
-            </div>
-          </a>
+            </span>
+          </button>
         </div>
       </header>
 
@@ -208,28 +274,30 @@ export function SiteHeader({
           <div className="logo-rht">
             <ul>
               {naacBadgeSrc && <li>
-                <a
-                  href={siteSettings?.naacBadgeUrl || 'javascript:void(0);'}
+                {siteSettings?.naacBadgeUrl ? <a
+                  href={siteSettings.naacBadgeUrl}
+                  aria-label="NAAC accreditation"
                   target={siteSettings?.naacBadgeUrl?.startsWith('http') ? '_blank' : undefined}
                   rel={siteSettings?.naacBadgeUrl?.startsWith('http') ? 'noopener noreferrer' : undefined}
                 >
                   <img
                     src={naacBadgeSrc}
-                    alt=""
+                    alt="NAAC accreditation"
                   />
-                </a>
+                </a> : <img src={naacBadgeSrc} alt="NAAC accreditation" />}
               </li>}
               {isoBadgeSrc && <li>
-                <a
-                  href={siteSettings?.isoBadgeUrl || 'javascript:void(0);'}
+                {siteSettings?.isoBadgeUrl ? <a
+                  href={siteSettings.isoBadgeUrl}
+                  aria-label="ISO certification"
                   target={siteSettings?.isoBadgeUrl?.startsWith('http') ? '_blank' : undefined}
                   rel={siteSettings?.isoBadgeUrl?.startsWith('http') ? 'noopener noreferrer' : undefined}
                 >
                   <img
                     src={isoBadgeSrc}
-                    alt=""
+                    alt="ISO certification"
                   />
-                </a>
+                </a> : <img src={isoBadgeSrc} alt="ISO certification" />}
               </li>}
               {showHeaderAcharyas !== false &&
                 acharyas.map((a, idx) => {
@@ -237,9 +305,7 @@ export function SiteHeader({
                   if (!portraitSrc) return null
                   return (
                     <li key={idx}>
-                      <a href="javascript:void(0);">
-                        <img src={portraitSrc} alt={a.altText || ''} />
-                      </a>
+                      <img src={portraitSrc} alt={a.altText || ''} />
                     </li>
                   )
                 })}
@@ -249,7 +315,7 @@ export function SiteHeader({
       </div>
 
       {/* quick news */}
-      {showNewsTicker !== false && (
+      {showNewsTicker !== false && layoutConfig.sectionVisibility['setup-ticker'] !== false && (
         <section className="scroll-quick-news">
         <div className="row1">
           <div className="quick-news">
@@ -289,11 +355,15 @@ export function SiteHeader({
             <div className="sankara-marquee-viewport">
               <div className="sankara-marquee-track">
                 {[...marqueeItems, ...marqueeItems].map((item, i) => {
+                  const isClone = i >= marqueeItems.length
                   const itemHref = toLocalDocumentViewerUrl(item.href, item.text)
                   const itemDownload = !isExternalHref(itemHref) && isDocumentPath(itemHref)
                   const isExt = !itemDownload && (Boolean(item.openInNewTab) || isExternalHref(itemHref))
+                  const cloneProps = isClone
+                    ? ({ 'aria-hidden': true, tabIndex: -1 } as const)
+                    : ({} as const)
                   if (itemDownload) {
-                    return <a key={`${item.text}-${i}`} href={itemHref} download>{item.text}</a>
+                    return <a key={`${item.text}-${i}`} href={itemHref} download {...cloneProps}>{item.text}</a>
                   }
                   return isExt ? (
                     <a
@@ -301,11 +371,12 @@ export function SiteHeader({
                       href={itemHref}
                       target="_blank"
                       rel="noopener noreferrer"
+                      {...cloneProps}
                     >
                       {item.text}
                     </a>
                   ) : (
-                    <Link key={`${item.text}-${i}`} href={itemHref}>
+                    <Link key={`${item.text}-${i}`} href={itemHref} {...cloneProps}>
                       {item.text}
                     </Link>
                   )
@@ -321,6 +392,10 @@ export function SiteHeader({
       {mobileOpen && (
         <div
           id="mobNav"
+          ref={mobileDialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
           className="mobNav"
           style={{
             display: 'block',
@@ -342,6 +417,7 @@ export function SiteHeader({
             }}
             onClick={(e) => e.stopPropagation()}
           >
+            <button type="button" className="mobile-menu-close" onClick={() => setMobileOpen(false)} aria-label="Close navigation menu">Close</button>
             <figure className="mobi-logo" style={{ padding: '10px', borderBottom: '1px solid #eee' }}>
               {logoSrc && (
                 <Link href="/" onClick={() => setMobileOpen(false)}>
@@ -366,6 +442,8 @@ export function SiteHeader({
                       {subItems.length > 0 && (
                         <button
                           type="button"
+                          aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${item.label}`}
+                          aria-expanded={isOpen}
                           onClick={() => toggleMobileItem(key)}
                           style={{
                             background: '#5f0030',

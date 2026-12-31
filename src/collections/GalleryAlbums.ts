@@ -1,5 +1,11 @@
 import type { CollectionConfig } from 'payload'
-import { autoSlugBeforeValidate, imageUploadField, livePageBarField, smartRowAdmin } from '@/lib/adminFieldHelpers'
+import {
+  autoSlugBeforeValidate,
+  imageUploadField,
+  livePageBarField,
+  richParagraphAdminComponents,
+  smartRowAdmin,
+} from '@/lib/adminFieldHelpers'
 import {
   validateIntegerRange,
   validateOptionalText,
@@ -69,6 +75,7 @@ export const GalleryAlbums: CollectionConfig = {
       name: 'description',
       type: 'textarea',
       validate: validateTextareaField('Album Description', { maxLen: 2000 }),
+      admin: { components: richParagraphAdminComponents },
     },
     {
       name: 'photos',

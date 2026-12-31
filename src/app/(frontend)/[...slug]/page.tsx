@@ -45,6 +45,13 @@ import { InnerBanner } from '@/components/InnerBanner'
 import { HtmlContentViewer } from '@/components/HtmlContentViewer'
 import { resolveMediaUrl, rewriteLegacyHtmlLocalLinks } from '@/lib/mediaUrl'
 import { lexicalToHtmlString } from '@/lib/richTextHtml'
+import {
+  getCustomSectionsForRoute,
+  getModuleIdForPath,
+  normalizePageLayoutConfig,
+  renderCustomSectionHtml,
+  resolveSubPageIdForRoute,
+} from '@/lib/pageLayoutConfig'
 
 export const dynamic = 'force-dynamic'
 
@@ -70,46 +77,63 @@ export default async function DynamicCmsPage({
     getSiteShellData(),
   ])
 
+  const layoutConfig = normalizePageLayoutConfig(websiteDesign?.pageLayoutConfig)
+  const moduleId = getModuleIdForPath(rawPath)
+  if (moduleId && layoutConfig.pageVisibility[moduleId] === false) {
+    notFound()
+  }
+  const subPageId = resolveSubPageIdForRoute(rawPath)
+  if (layoutConfig.subPageVisibility[subPageId] === false) {
+    notFound()
+  }
+  const extraSubPageIds: string[] = []
+  const secVis = layoutConfig.sectionVisibility
+  const subVis = layoutConfig.subPageVisibility
+
   let dynamicHtml: string | null = null
 
   // 1. About Us sections (all 12 pages from AboutUs global)
   if (rawPath === 'about-us' || rawPath.startsWith('about-us/')) {
     const aboutUs = await getAboutUsGlobal()
     if (rawPath === 'about-us' || rawPath === 'about-us/history') {
-      dynamicHtml = renderAboutHistoryHtml(aboutUs)
+      dynamicHtml = renderAboutHistoryHtml(aboutUs, secVis)
     } else if (rawPath === 'about-us/vision-and-mission') {
-      dynamicHtml = renderAboutVisionHtml(aboutUs)
+      dynamicHtml = renderAboutVisionHtml(aboutUs, secVis)
     } else if (rawPath === 'about-us/management-commitee') {
-      dynamicHtml = renderAboutCommitteeHtml(aboutUs)
+      dynamicHtml = renderAboutCommitteeHtml(aboutUs, secVis)
     } else if (rawPath === 'about-us/the-campus') {
-      dynamicHtml = renderAboutCampusHtml(aboutUs)
+      dynamicHtml = renderAboutCampusHtml(aboutUs, secVis)
     } else if (rawPath === 'about-us/approvals-and-recognitions') {
-      dynamicHtml = renderAboutApprovalsHtml(aboutUs, page, siteSettings)
+      dynamicHtml = renderAboutApprovalsHtml(aboutUs, page, siteSettings, secVis)
     } else if (rawPath === 'about-us/special-features') {
-      dynamicHtml = renderAboutSpecialFeaturesHtml(aboutUs, page, siteSettings)
+      dynamicHtml = renderAboutSpecialFeaturesHtml(aboutUs, page, siteSettings, secVis)
     } else {
       const govSlug = rawPath.slice('about-us/'.length)
-      dynamicHtml = renderAboutGovernanceHtml(govSlug, aboutUs, page, siteSettings)
+      dynamicHtml = renderAboutGovernanceHtml(govSlug, aboutUs, page, siteSettings, secVis)
     }
   }
   // 2. Departments index & per-department structured sections
   else if (rawPath === 'departments') {
     const depts = await getDepartmentsList()
-    dynamicHtml = renderDepartmentsIndexHtml(depts)
+    dynamicHtml = renderDepartmentsIndexHtml(depts, secVis, subVis)
   } else if (rawPath.startsWith('departments/')) {
     const segs = rawPath.split('/')
     const deptSlug = segs[1]
     const subSlug = segs.slice(2).join('/')
     const dept = await getDepartmentBySlug(deptSlug)
     if (dept) {
+      extraSubPageIds.push(`dept-${dept.id}`)
+      if (subVis[`dept-${dept.id}`] === false) {
+        notFound()
+      }
       if (!subSlug || subSlug === 'about-the-department' || subSlug === 'about-the-library') {
-        dynamicHtml = renderDepartmentAboutHtml(dept, page, rawPath, siteSettings)
+        dynamicHtml = renderDepartmentAboutHtml(dept, page, rawPath, siteSettings, secVis)
       } else if (subSlug === 'staff-details') {
-        dynamicHtml = renderDepartmentStaffHtml(dept, page, rawPath, siteSettings)
+        dynamicHtml = renderDepartmentStaffHtml(dept, page, rawPath, siteSettings, secVis)
       } else if (subSlug === 'syllabus' || subSlug === 'programme-syllabus') {
-        dynamicHtml = renderDepartmentSyllabusHtml(dept, page, rawPath, siteSettings)
+        dynamicHtml = renderDepartmentSyllabusHtml(dept, page, rawPath, siteSettings, secVis)
       } else {
-        dynamicHtml = renderDepartmentSubSectionHtml(dept, subSlug, page, rawPath, siteSettings)
+        dynamicHtml = renderDepartmentSubSectionHtml(dept, subSlug, page, rawPath, siteSettings, secVis)
       }
     }
   }
@@ -117,7 +141,11 @@ export default async function DynamicCmsPage({
   else if (rawPath.startsWith('courses/under-graduate/') || rawPath.startsWith('courses/post-graduate/')) {
     const course = await getCourseByPath(rawPath)
     if (course) {
-      dynamicHtml = renderCourseHtml(course, page, rawPath, siteSettings)
+      extraSubPageIds.push(`course-${course.id}`)
+      if (subVis[`course-${course.id}`] === false) {
+        notFound()
+      }
+      dynamicHtml = renderCourseHtml(course, page, rawPath, siteSettings, secVis)
     }
   }
   // 4. Admissions & Online Fees Payment
@@ -133,12 +161,12 @@ export default async function DynamicCmsPage({
     rawPath === 'online-fees-payment'
   ) {
     const ap = await getAdmissionsPortalGlobal()
-    dynamicHtml = renderAdmissionPageHtml(rawPath, ap, page, siteSettings)
+    dynamicHtml = renderAdmissionPageHtml(rawPath, ap, page, siteSettings, secVis)
   }
   // 5. Activities Portal
   else if (rawPath === 'activities' || rawPath.startsWith('activities/')) {
     const ap = await getActivitiesPortalGlobal()
-    dynamicHtml = renderActivityPageHtml(rawPath, ap, page, siteSettings)
+    dynamicHtml = renderActivityPageHtml(rawPath, ap, page, siteSettings, secVis, subVis)
   }
   // 6. Academics Portal
   else if (
@@ -149,7 +177,7 @@ export default async function DynamicCmsPage({
     rawPath === 'academics/colloborative-programme'
   ) {
     const ac = await getAcademicsPortalGlobal()
-    dynamicHtml = renderAcademicsPageHtml(rawPath, ac, page, siteSettings)
+    dynamicHtml = renderAcademicsPageHtml(rawPath, ac, page, siteSettings, secVis)
   }
   // 7. Media listings + Radio Enabled Learning + Archives
   else if (
@@ -161,7 +189,7 @@ export default async function DynamicCmsPage({
   ) {
     if (rawPath === 'media/announcements') {
       const announcements = await getAnnouncements()
-      dynamicHtml = renderAnnouncementListingHtml(announcements, page, siteSettings)
+      dynamicHtml = renderAnnouncementListingHtml(announcements, page, siteSettings, secVis)
     } else {
       const cat =
         rawPath === 'media/events'
@@ -170,7 +198,7 @@ export default async function DynamicCmsPage({
             ? 'conference'
             : 'news'
       const items = await getNewsByCategory(cat)
-      dynamicHtml = renderMediaListingHtml(rawPath, items, page, siteSettings)
+      dynamicHtml = renderMediaListingHtml(rawPath, items, page, siteSettings, secVis)
     }
   } else if (
     rawPath === 'media/archives' ||
@@ -178,21 +206,21 @@ export default async function DynamicCmsPage({
     rawPath.startsWith('media/radio-enabled-learning/')
   ) {
     const mp = await getMediaPortalGlobal()
-    dynamicHtml = renderMediaPortalHtml(rawPath, mp, page, siteSettings)
+    dynamicHtml = renderMediaPortalHtml(rawPath, mp, page, siteSettings, secVis, subVis)
   }
   // 8. NIRF, IQAC & Mandatory Disclosure
   else if (rawPath === 'nirf' || rawPath.startsWith('nirf/')) {
     const np = await getNirfIqacPortalGlobal()
-    dynamicHtml = renderNirfIqacPageHtml(rawPath, np, page, siteSettings)
+    dynamicHtml = renderNirfIqacPageHtml(rawPath, np, page, siteSettings, secVis)
   }
   // 9. Photo Gallery (from GalleryAlbums collection)
   else if (rawPath === 'gallery') {
     const albums = await getGalleryAlbums()
-    dynamicHtml = renderGalleryHtml(albums, page, siteSettings)
+    dynamicHtml = renderGalleryHtml(albums, page, siteSettings, secVis)
   }
   // 10. Contact Us (from SiteSettings global)
   else if (rawPath === 'contact-us') {
-    dynamicHtml = renderContactUsHtml(siteSettings)
+    dynamicHtml = renderContactUsHtml(siteSettings, secVis)
   }
 
   if (!dynamicHtml && (!page || page.status === 'draft')) {
@@ -220,6 +248,26 @@ export default async function DynamicCmsPage({
   ]
   const bannerImg = resolveMediaUrl(siteSettings?.innerBannerImage)
 
+  const dashboardCustomSections = getCustomSectionsForRoute(layoutConfig, rawPath, extraSubPageIds)
+  const pageCustomSections = (page?.customSections || [])
+    .filter((s) => s && s.enabled !== false && typeof s.title === 'string' && s.title.trim())
+    .map((s, idx) => ({
+      id: typeof s.id === 'string' ? s.id : `page-cs-${idx}`,
+      title: s.title,
+      body: s.body || '',
+      style: (s.style === 'grey-box' || s.style === 'highlight-card' || s.style === 'cta-banner'
+        ? s.style
+        : 'standard') as 'standard' | 'grey-box' | 'highlight-card' | 'cta-banner',
+      enabled: s.enabled !== false,
+      imageUrl: s.image ? resolveMediaUrl(s.image) : undefined,
+      ctaLabel: s.ctaLabel || undefined,
+      ctaHref: s.ctaHref || undefined,
+    }))
+
+  const allCustomSectionsHtml = [...dashboardCustomSections, ...pageCustomSections]
+    .map((cs) => renderCustomSectionHtml(cs))
+    .join('\n')
+
   return (
     <div id="primary" className="content-area">
       <main id="main" className="site-main" role="main">
@@ -234,6 +282,16 @@ export default async function DynamicCmsPage({
           />
         )}
         {finalHtml && <HtmlContentViewer html={rewriteLegacyHtmlLocalLinks(finalHtml)} />}
+        {allCustomSectionsHtml && (
+          <div className="sankara-inner-custom-wrap">
+            <div
+              className="row"
+              dangerouslySetInnerHTML={{
+                __html: rewriteLegacyHtmlLocalLinks(allCustomSectionsHtml),
+              }}
+            />
+          </div>
+        )}
       </main>
     </div>
   )

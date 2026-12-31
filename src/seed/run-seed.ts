@@ -438,10 +438,10 @@ async function main() {
   }
 
   const socialSources = [
-    { platform: 'Facebook', src: '/assets/images/ftr-fb-ico.png', href: '#facebook' },
-    { platform: 'Twitter', src: '/assets/images/ftr-twt-ico.png', href: '#twitter' },
-    { platform: 'LinkedIn', src: '/assets/images/ftr-in-ico.png', href: '#linkedin' },
-    { platform: 'Google Plus', src: '/assets/images/ftr-gplus-ico.png', href: '#social' },
+    { platform: 'Facebook', src: '/assets/images/ftr-fb-ico.png', href: '' },
+    { platform: 'Twitter', src: '/assets/images/ftr-twt-ico.png', href: '' },
+    { platform: 'LinkedIn', src: '/assets/images/ftr-in-ico.png', href: '' },
+    { platform: 'Google Plus', src: '/assets/images/ftr-gplus-ico.png', href: '' },
   ]
   const socialLinks: { platform: string; icon: number; href: string }[] = []
   for (const s of socialSources) {

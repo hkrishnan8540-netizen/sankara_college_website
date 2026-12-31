@@ -22,9 +22,16 @@ const MONTHS = [
 
 function FooterCalendar({ calendarDate }: { calendarDate: string }) {
   const today = new Date(`${calendarDate}T00:00:00Z`)
-  const [viewYear, setViewYear] = useState(today.getUTCFullYear())
-  const [viewMonth, setViewMonth] = useState(today.getUTCMonth())
-  const [selectedDay, setSelectedDay] = useState(today.getUTCDate())
+  const todayYear = today.getUTCFullYear()
+  const todayMonth = today.getUTCMonth()
+  const todayDay = today.getUTCDate()
+  const [viewYear, setViewYear] = useState(todayYear)
+  const [viewMonth, setViewMonth] = useState(todayMonth)
+  const [selectedDate, setSelectedDate] = useState({
+    year: todayYear,
+    month: todayMonth,
+    day: todayDay,
+  })
 
   const firstDayOfWeek = new Date(Date.UTC(viewYear, viewMonth, 1)).getUTCDay()
   const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate()
@@ -61,30 +68,24 @@ function FooterCalendar({ calendarDate }: { calendarDate: string }) {
     <div className="calendar">
       <div className="ui-datepicker-inline ui-datepicker ui-widget ui-widget-content ui-helper-clearfix">
         <div className="ui-datepicker-header">
-          <a
+          <button type="button" aria-label="Previous month"
             className="ui-datepicker-prev ui-corner-all"
             title="Prev"
-            onClick={(e) => {
-              e.preventDefault()
-              prevMonth()
-            }}
+            onClick={prevMonth}
           >
             <span className="ui-icon ui-icon-circle-triangle-w">Prev</span>
-          </a>
+          </button>
           <div className="ui-datepicker-title">
             <span className="ui-datepicker-month">{MONTHS[viewMonth]}</span>&nbsp;
             <span className="ui-datepicker-year">{viewYear}</span>
           </div>
-          <a
+          <button type="button" aria-label="Next month"
             className="ui-datepicker-next ui-corner-all"
             title="Next"
-            onClick={(e) => {
-              e.preventDefault()
-              nextMonth()
-            }}
+            onClick={nextMonth}
           >
             <span className="ui-icon ui-icon-circle-triangle-e">Next</span>
-          </a>
+          </button>
         </div>
         <table className="ui-datepicker-calendar">
           <thead>
@@ -120,10 +121,13 @@ function FooterCalendar({ calendarDate }: { calendarDate: string }) {
                     return <td key={dIdx} className="ui-datepicker-other-month ui-state-disabled">&nbsp;</td>
                   }
                   const isToday =
-                    day === today.getUTCDate() &&
-                    viewMonth === today.getUTCMonth() &&
-                    viewYear === today.getUTCFullYear()
-                  const isSelected = day === selectedDay
+                    day === todayDay &&
+                    viewMonth === todayMonth &&
+                    viewYear === todayYear
+                  const isSelected =
+                    day === selectedDate.day &&
+                    viewMonth === selectedDate.month &&
+                    viewYear === selectedDate.year
                   return (
                     <td
                       key={dIdx}
@@ -134,16 +138,16 @@ function FooterCalendar({ calendarDate }: { calendarDate: string }) {
                         .filter(Boolean)
                         .join(' ')}
                     >
-                      <a
+                      <button
+                        type="button"
                         className={isSelected ? 'ui-state-default ui-state-active' : 'ui-state-default'}
-                        href="#"
-                        onClick={(e) => {
-                          e.preventDefault()
-                          setSelectedDay(day)
-                        }}
+                        aria-label={`${MONTHS[viewMonth]} ${day}, ${viewYear}`}
+                        aria-current={isToday ? 'date' : undefined}
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedDate({ year: viewYear, month: viewMonth, day })}
                       >
                         {day}
-                      </a>
+                      </button>
                     </td>
                   )
                 })}
@@ -179,7 +183,7 @@ export function SiteFooter({
         ...(sub.nestedItems || []).map((nested) => ({ label: nested.label, href: nested.href })),
       ]),
     ])
-  const socialLinks = siteSettings?.socialLinks || []
+  const socialLinks = (siteSettings?.socialLinks || []).filter((link) => isExternalHttpUrl(link.href))
   const extraFooterContacts = (siteSettings?.extraContacts || []).filter(
     (item) => item?.showInFooter !== false && Boolean(item?.label && item?.value),
   )
@@ -305,16 +309,16 @@ export function SiteFooter({
                 {socialLinks.map((s, idx) => {
                   const iconSrc = resolveMediaUrl(s.icon)
                   const rawHref = (s.href || '').trim()
-                  const hasUrl = Boolean(rawHref && rawHref !== '#')
                   const isExt = rawHref.startsWith('http://') || rawHref.startsWith('https://')
                   return (
                     <li key={idx}>
                       <a
-                        href={hasUrl ? rawHref : 'javascript:void(0);'}
+                        href={rawHref}
+                        aria-label={s.platform}
                         target={isExt ? '_blank' : undefined}
                         rel={isExt ? 'noopener noreferrer' : undefined}
                       >
-                        {iconSrc ? <img src={iconSrc} alt={s.platform} /> : null}
+                        {iconSrc ? <img src={iconSrc} alt="" /> : null}
                       </a>
                     </li>
                   )

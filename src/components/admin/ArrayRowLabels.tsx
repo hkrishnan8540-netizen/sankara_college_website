@@ -64,11 +64,15 @@ export function SmartRowLabel() {
     !primary.includes(secondary)
 
   const hasVisibilityFlag =
-    typeof record.showOnHome === 'boolean' || typeof record.showInFooter === 'boolean'
+    typeof record.showOnHome === 'boolean' ||
+    typeof record.showInFooter === 'boolean' ||
+    typeof record.enabled === 'boolean'
   const isShown =
-    typeof record.showOnHome === 'boolean'
-      ? record.showOnHome !== false
-      : record.showInFooter !== false
+    typeof record.enabled === 'boolean'
+      ? record.enabled !== false
+      : typeof record.showOnHome === 'boolean'
+        ? record.showOnHome !== false
+        : record.showInFooter !== false
   const visLabel =
     typeof record.showInFooter === 'boolean'
       ? isShown

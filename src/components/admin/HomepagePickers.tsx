@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { useField, useForm } from '@payloadcms/ui'
 import type { RelationshipFieldClientComponent, UIFieldClientComponent } from 'payload'
 import { Calendar, Check, FileText, Newspaper, Plus, Search, Sparkles, X } from 'lucide-react'
+import { EmptyState, ErrorState, ImageSkeleton, InlineLoader, TableSkeleton } from './loading'
 
 interface MediaThumb {
   id: number | string
@@ -174,6 +175,7 @@ function CollectionPickerModal({
   const [docs, setDocs] = useState<PickerDoc[]>([])
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
+  const [retryTick, setRetryTick] = useState(0)
   const [addedDocs, setAddedDocs] = useState<Record<string, PickerDoc>>({})
   const [removedIndices, setRemovedIndices] = useState<number[]>([])
 
@@ -237,7 +239,7 @@ function CollectionPickerModal({
     return () => {
       active = false
     }
-  }, [open, mode, filter, debouncedSearch, page])
+  }, [open, mode, filter, debouncedSearch, page, retryTick])
 
   if (!open) return null
 
@@ -358,11 +360,23 @@ function CollectionPickerModal({
         </div>
 
         <div className="sankara-picker-body">
-          {errorMsg && <div className="sankara-upload-error">{errorMsg}</div>}
           {loading ? (
-            <div className="sankara-picker-empty">Loading entries...</div>
+            <TableSkeleton
+              columns={multiSelect ? 4 : 3}
+              rows={5}
+              headers={multiSelect ? ['Select', 'Title', 'Type / Date', 'Path'] : ['Title', 'Type / Date', 'Action']}
+            />
+          ) : errorMsg ? (
+            <ErrorState
+              title="Could not load entries"
+              description={errorMsg}
+              onAction={() => setRetryTick((t) => t + 1)}
+            />
           ) : docs.length === 0 ? (
-            <div className="sankara-picker-empty">No matching entries found.</div>
+            <EmptyState
+              title="No matching entries found"
+              description="Try changing the filter tab or search query."
+            />
           ) : (
             <div className="sankara-content-list">
               {docs.map((doc) => {
@@ -409,7 +423,7 @@ function CollectionPickerModal({
 
                     {thumbUrl && (
                       <div className="sankara-content-thumb">
-                        <img src={thumbUrl} alt="" loading="lazy" />
+                        <ImageSkeleton src={thumbUrl} alt="" loading="lazy" />
                       </div>
                     )}
 
@@ -663,6 +677,7 @@ function LinkedEntityPickerBase({
   const [modalOpen, setModalOpen] = useState(false)
   const [linkedTitle, setLinkedTitle] = useState('')
   const [linkedBadge, setLinkedBadge] = useState('')
+  const [loadingLinked, setLoadingLinked] = useState(false)
 
   const linkedId = extractId(value)
   const endpoint = mode === 'news' ? '/api/news' : '/api/circulars'
@@ -673,9 +688,11 @@ function LinkedEntityPickerBase({
     if (!linkedId) {
       setLinkedTitle('')
       setLinkedBadge('')
+      setLoadingLinked(false)
       return
     }
     let active = true
+    setLoadingLinked(true)
     fetch(`${endpoint}/${linkedId}?depth=0`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((doc: PickerDoc | null) => {
@@ -685,6 +702,9 @@ function LinkedEntityPickerBase({
         }
       })
       .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingLinked(false)
+      })
     return () => {
       active = false
     }
@@ -712,7 +732,9 @@ function LinkedEntityPickerBase({
     <div className="sankara-rel-picker">
       <div className="sankara-rel-picker-bar">
         <span className="sankara-rel-picker-label">{labelText}</span>
-        {linkedId && linkedTitle ? (
+        {loadingLinked ? (
+          <InlineLoader size="xs" label="Loading linked item..." />
+        ) : linkedId && linkedTitle ? (
           <span className="sankara-rel-selected">
             {linkedBadge && <em>{linkedBadge}</em>}
             <span>{linkedTitle}</span>

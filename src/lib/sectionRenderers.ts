@@ -19,7 +19,8 @@ import {
   rewriteLegacyHtmlLocalLinks,
   toLocalDocumentViewerUrl,
 } from '@/lib/mediaUrl'
-import { lexicalToHtmlString } from '@/lib/richTextHtml'
+import { lexicalToHtmlString, renderFormattedBlockHtml, renderFormattedTextHtml } from '@/lib/richTextHtml'
+import { isSectionShown } from '@/lib/pageLayoutConfig'
 
 interface LinkLikeItem {
   label?: string | null
@@ -162,6 +163,7 @@ export function renderRightSidebar(
   sidebarLinks: { label: string; href: string; active?: boolean | null }[],
   activePath: string,
   siteSettings?: Partial<SiteSetting> | null,
+  showMenuBox = true,
 ): string {
   const cleanActive = '/' + activePath.replace(/^\/+|\/+$/g, '')
   const linksHtml = (sidebarLinks || [])
@@ -201,12 +203,12 @@ export function renderRightSidebar(
   const facHeading = siteSettings?.facilitiesHeading || 'Facilities'
 
   return `<div class="depart-r">
-  <div class="fac-list">
+  ${showMenuBox ? `<div class="fac-list">
     <h2>${esc(sidebarTitle)}</h2>
     <ul>
       ${linksHtml}
     </ul>
-  </div>
+  </div>` : ''}
   <div class="radio-learn">
     ${radioImg ? `<img src="${esc(radioImg)}" alt="${esc(radioTitle)}">` : ''}
     <div class="radio-cap">
@@ -230,6 +232,7 @@ export function wrapTwoColumn({
   sidebarLinks,
   activePath,
   siteSettings,
+  showSidebarMenu = true,
 }: {
   leftHtml: string
   leftClass?: string
@@ -237,20 +240,27 @@ export function wrapTwoColumn({
   sidebarLinks: { label: string; href: string; active?: boolean | null }[]
   activePath: string
   siteSettings?: Partial<SiteSetting> | null
+  showSidebarMenu?: boolean
 }): string {
   return `<div class="depart-pad">
   <div class="row">
     <div class="${leftClass}">
       ${leftHtml}
     </div>
-    ${renderRightSidebar(sidebarTitle, sidebarLinks, activePath, siteSettings)}
+    ${renderRightSidebar(sidebarTitle, sidebarLinks, activePath, siteSettings, showSidebarMenu)}
   </div>
 </div>`
 }
 
-export function renderAboutHistoryHtml(aboutUs: AboutUs): string {
+export function renderAboutHistoryHtml(
+  aboutUs: AboutUs,
+  sectionVisibility?: Record<string, boolean>,
+): string {
+  const showGenesis = isSectionShown(sectionVisibility, 'about-genesis')
+  const showPatrons = isSectionShown(sectionVisibility, 'about-patrons')
+
   const genParas = (aboutUs.genesisParagraphs || [])
-    .map((p) => `<p>${esc(p.text)}</p>`)
+    .map((p) => `<p>${renderFormattedTextHtml(p.text)}</p>`)
     .join('\n')
 
   const patronCards = (aboutUs.patronCards || [])
@@ -258,7 +268,7 @@ export function renderAboutHistoryHtml(aboutUs: AboutUs): string {
       const boxCls = card.cardStyle === 'grey' ? 'white-box grey-box' : 'white-box'
       const imgCls = card.imageOnRight ? 'pat-l img-r' : 'pat-l'
       const imgSrc = resolveMediaUrl(card.image)
-      const paras = (card.patronParagraphs || []).map((p) => `<p>${esc(p.text)}</p>`).join('\n')
+      const paras = (card.patronParagraphs || []).map((p) => `<p>${renderFormattedTextHtml(p.text)}</p>`).join('\n')
       return `<div class="${boxCls}">
   ${imgSrc ? `<div class="${imgCls}"><img src="${esc(imgSrc)}"></div>` : ''}
   <div class="pat-r">
@@ -268,7 +278,9 @@ export function renderAboutHistoryHtml(aboutUs: AboutUs): string {
     })
     .join('\n')
 
-  return `<div class="genesis">
+  const parts: string[] = []
+  if (showGenesis) {
+    parts.push(`<div class="genesis">
   <div class="row">
     <div class="genesis-l">
       <h1>${esc(aboutUs.genesisHeading || 'Genesis')}</h1>
@@ -278,20 +290,30 @@ export function renderAboutHistoryHtml(aboutUs: AboutUs): string {
       ${resolveMediaUrl(aboutUs.genesisImage) ? `<img src="${esc(resolveMediaUrl(aboutUs.genesisImage))}">` : ''}
     </div>
   </div>
-</div>
-<div class="patron">
+</div>`)
+  }
+  if (showPatrons) {
+    parts.push(`<div class="patron">
   <div class="row">
     <h1>${esc(aboutUs.patronHeading || 'Our Patron')}</h1>
-    <p class="center">${esc(aboutUs.patronIntro || '')}</p>
+    <p class="center">${renderFormattedTextHtml(aboutUs.patronIntro || '')}</p>
     ${patronCards}
   </div>
-</div>`
+</div>`)
+  }
+  return parts.join('\n')
 }
 
-export function renderAboutVisionHtml(aboutUs: AboutUs): string {
+export function renderAboutVisionHtml(
+  aboutUs: AboutUs,
+  sectionVisibility?: Record<string, boolean>,
+): string {
+  const showQuote = isSectionShown(sectionVisibility, 'vision-quote')
+  const showGallery = isSectionShown(sectionVisibility, 'vision-gallery')
+
   const pillars = (aboutUs.visionPillars || [])
     .map((pillar) => {
-      const bullets = (pillar.visionBullets || []).map((b) => `<li>${esc(b.text)}</li>`).join('\n')
+      const bullets = (pillar.visionBullets || []).map((b) => `<li>${renderFormattedTextHtml(b.text)}</li>`).join('\n')
       const imgSrc = resolveMediaUrl(pillar.image)
       return `<li>
   <div class="wid-30">
@@ -312,15 +334,17 @@ export function renderAboutVisionHtml(aboutUs: AboutUs): string {
 
   const collectorUrl = resolveMediaUrl(aboutUs.collectorThumb)
 
-  return `<div class="vision-pad p-50 bdr-btm">
-  <div class="row">
-    <div class="quotes">${esc(aboutUs.visionQuote || '')}</div>
+  const quoteBlock = showQuote
+    ? `<div class="quotes">${esc(aboutUs.visionQuote || '')}</div>
     <div class="clear"></div>
     <div class="mission">
       <ul>${pillars}</ul>
     </div>
-    <div class="clear"></div>
-    <div class="image-pad">
+    <div class="clear"></div>`
+    : ''
+
+  const galleryBlock = showGallery
+    ? `<div class="image-pad">
       <div class="wid-60">
         <h2>${esc(aboutUs.inaugurationTitle || 'Inauguration of Humanities Block')}</h2>
         <ul>${inaug}</ul>
@@ -331,12 +355,24 @@ export function renderAboutVisionHtml(aboutUs: AboutUs): string {
           <a class="fancybox" href="${esc(collectorUrl)}" data-fancybox-group="gallery"><img src="${esc(collectorUrl)}" alt="${esc(aboutUs.collectorTitle || '')}"></a>
         </div>` : ''}
       </div>
-    </div>
+    </div>`
+    : ''
+
+  if (!quoteBlock && !galleryBlock) return ''
+
+  return `<div class="vision-pad p-50 bdr-btm">
+  <div class="row">
+    ${quoteBlock}
+    ${galleryBlock}
   </div>
 </div>`
 }
 
-export function renderAboutCommitteeHtml(aboutUs: AboutUs): string {
+export function renderAboutCommitteeHtml(
+  aboutUs: AboutUs,
+  sectionVisibility?: Record<string, boolean>,
+): string {
+  if (!isSectionShown(sectionVisibility, 'committee-members')) return ''
   const items = (aboutUs.committeeMembers || [])
     .map(
       (m) => `<li>
@@ -354,7 +390,13 @@ export function renderAboutCommitteeHtml(aboutUs: AboutUs): string {
 </div>`
 }
 
-export function renderAboutCampusHtml(aboutUs: AboutUs): string {
+export function renderAboutCampusHtml(
+  aboutUs: AboutUs,
+  sectionVisibility?: Record<string, boolean>,
+): string {
+  const showBlocks = isSectionShown(sectionVisibility, 'campus-blocks')
+  const showFacilities = isSectionShown(sectionVisibility, 'campus-facilities')
+
   const blocks = (aboutUs.campusBlocks || [])
     .map(
       (b) => `<li class="tableItem">
@@ -369,10 +411,12 @@ export function renderAboutCampusHtml(aboutUs: AboutUs): string {
     )
     .join('\n')
 
-  const leftList = (aboutUs.facilitiesLeft || []).map((f) => `<li>${esc(f.text)}</li>`).join('\n')
-  const rightList = (aboutUs.facilitiesRight || []).map((f) => `<li>${esc(f.text)}</li>`).join('\n')
+  const leftList = (aboutUs.facilitiesLeft || []).map((f) => `<li>${renderFormattedTextHtml(f.text)}</li>`).join('\n')
+  const rightList = (aboutUs.facilitiesRight || []).map((f) => `<li>${renderFormattedTextHtml(f.text)}</li>`).join('\n')
 
-  return `<div class="campus-list">
+  const parts: string[] = []
+  if (showBlocks) {
+    parts.push(`<div class="campus-list">
   <div class="row">
     <ul class="paginationTable">${blocks}</ul>
     <div id="pagination-container">
@@ -380,42 +424,52 @@ export function renderAboutCampusHtml(aboutUs: AboutUs): string {
       <p class="paginacaoCursor" id="afterPagination"><img src="/api/media/file/pagination-next.png"></p>
     </div>
   </div>
-</div>
-<div class="facility-pad">
+</div>`)
+  }
+  if (showFacilities) {
+    parts.push(`<div class="facility-pad">
   <div class="row">
     &nbsp;
     <h1>${esc(aboutUs.facilitiesHeading || 'Our Facility')}</h1>
     <div class="list-l"><ul>${leftList}</ul></div>
     <div class="list-l list-r"><ul>${rightList}</ul></div>
   </div>
-</div>`
+</div>`)
+  }
+  return parts.join('\n')
 }
 
 export function renderAboutApprovalsHtml(
   aboutUs: AboutUs,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
-  const sectionsHtml = (aboutUs.approvalSections || [])
-    .map((sec) => {
-      const lis = (sec.approvalBullets || [])
-        .map((b) =>
-          b.labelPrefix
-            ? `<li><strong>${esc(b.labelPrefix)}</strong> ${esc(b.text)}</li>`
-            : `<li>${esc(b.text)}</li>`,
-        )
-        .join('\n')
-      return `<h5>${esc(sec.sectionHeading)}</h5>
+  const showLists = isSectionShown(sectionVisibility, 'approvals-lists')
+  const sectionsHtml = showLists
+    ? (aboutUs.approvalSections || [])
+        .map((sec) => {
+          const lis = (sec.approvalBullets || [])
+            .map((b) =>
+              b.labelPrefix
+                ? `<li><strong>${esc(b.labelPrefix)}</strong> ${renderFormattedTextHtml(b.text)}</li>`
+                : `<li>${renderFormattedTextHtml(b.text)}</li>`,
+            )
+            .join('\n')
+          return `<h5>${esc(sec.sectionHeading)}</h5>
 <div class="grey-box bullet-pts inner-pg-bullet">
   <ul>${lis}</ul>
 </div>`
-    })
-    .join('\n')
+        })
+        .join('\n')
+    : ''
 
-  const leftHtml = `<h1>${esc(aboutUs.approvalsHeading || 'Approvals and Recognitions')}</h1>
+  const leftHtml = showLists
+    ? `<h1>${esc(aboutUs.approvalsHeading || 'Approvals and Recognitions')}</h1>
 <div class="inner-pg-h5-align">
   ${sectionsHtml}
 </div>`
+    : ''
 
   const sidebarLinks =
     (page?.sidebarLinks && page.sidebarLinks.length > 0
@@ -441,8 +495,18 @@ export function renderAboutApprovalsHtml(
   })
 }
 
-export function renderDepartmentsIndexHtml(departments: Department[]): string {
-  const items = departments
+export function renderDepartmentsIndexHtml(
+  departments: Department[],
+  sectionVisibility?: Record<string, boolean>,
+  subPageVisibility?: Record<string, boolean>,
+): string {
+  if (!isSectionShown(sectionVisibility, 'dept-grid')) return ''
+  const visibleDepartments = departments.filter(
+    (d) =>
+      subPageVisibility?.[`dept-${d.id}`] !== false &&
+      isSectionShown(sectionVisibility, `d-${d.id}-card`),
+  )
+  const items = visibleDepartments
     .map((d, idx) => {
       const spanCls = d.iconBgColor === 'maroon' || (idx % 2 === 1 && d.iconBgColor !== 'navy') ? ' class="pink-bg"' : ''
       const href = '/' + (d.pagePath || `departments/${d.slug}`).replace(/^\/+|\/+$/g, '')
@@ -468,7 +532,28 @@ export function renderDepartmentAboutHtml(
   page: Page | null,
   activePath: string,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
+  const showAbout = isSectionShown(sectionVisibility, `d-${dept.id}-about`)
+  const showSidebarMenu = isSectionShown(sectionVisibility, `d-${dept.id}-sidebar`)
+
+  const sidebarLinks =
+    dept.subPages && dept.subPages.length > 0
+      ? dept.subPages
+      : page?.sidebarLinks || []
+
+  if (!showAbout) {
+    return wrapTwoColumn({
+      leftHtml: '',
+      leftClass: 'depart-l',
+      sidebarTitle: page?.sidebarTitle || dept.name,
+      sidebarLinks,
+      activePath,
+      siteSettings,
+      showSidebarMenu,
+    })
+  }
+
   const aboutImgSrc = resolveMediaUrl(dept.aboutImage)
   const aboutRichHtml = lexicalToHtmlString(dept.aboutRichContent)
   const hasRichStructure =
@@ -477,11 +562,6 @@ export function renderDepartmentAboutHtml(
     Boolean(dept.aboutIntroParagraph?.trim()) ||
     (dept.aboutSideParagraphs && dept.aboutSideParagraphs.length > 0) ||
     (dept.aboutHighlights && dept.aboutHighlights.length > 0)
-
-  const sidebarLinks =
-    dept.subPages && dept.subPages.length > 0
-      ? dept.subPages
-      : page?.sidebarLinks || []
 
   if (!hasRichStructure && dept.aboutHtml) {
     const innerMatch = dept.aboutHtml.match(
@@ -497,6 +577,7 @@ export function renderDepartmentAboutHtml(
         sidebarLinks,
         activePath,
         siteSettings,
+        showSidebarMenu,
       })
     }
     return dept.aboutHtml
@@ -506,14 +587,11 @@ export function renderDepartmentAboutHtml(
   parts.push(`<h1>${esc(dept.aboutHeading || dept.name)}</h1>`)
 
   if (dept.aboutIntroParagraph) {
-    dept.aboutIntroParagraph
-      .split(/\n{2,}/)
-      .filter((p) => p.trim())
-      .forEach((p) => parts.push(`<p>${esc(p.trim())}</p>`))
+    parts.push(renderFormattedBlockHtml(dept.aboutIntroParagraph))
   }
 
   if (aboutImgSrc || (dept.aboutSideParagraphs && dept.aboutSideParagraphs.length > 0)) {
-    const sidePs = (dept.aboutSideParagraphs || []).map((p) => `<p>${esc(p.text)}</p>`).join('\n')
+    const sidePs = (dept.aboutSideParagraphs || []).map((p) => `<p>${renderFormattedTextHtml(p.text)}</p>`).join('\n')
     parts.push(`<div class="dept-inn-cnt">
   ${aboutImgSrc ? `<div class="d-img-l"><img src="${esc(aboutImgSrc)}" alt="${esc(dept.name)}"></div>` : ''}
   <div class="d-img-r">${sidePs}</div>
@@ -521,7 +599,7 @@ export function renderDepartmentAboutHtml(
   }
 
   if (dept.aboutHighlights && dept.aboutHighlights.length > 0) {
-    const hLis = dept.aboutHighlights.map((h) => `<li>${esc(h.text)}</li>`).join('\n')
+    const hLis = dept.aboutHighlights.map((h) => `<li>${renderFormattedTextHtml(h.text)}</li>`).join('\n')
     parts.push(`<div class="grey-box objective">
   ${dept.aboutHighlightsTitle ? `<h3>${esc(dept.aboutHighlightsTitle)}</h3>` : ''}
   <ul>${hLis}</ul>
@@ -543,6 +621,7 @@ export function renderDepartmentAboutHtml(
     sidebarLinks,
     activePath,
     siteSettings,
+    showSidebarMenu,
   })
 }
 
@@ -551,7 +630,25 @@ export function renderDepartmentStaffHtml(
   page: Page | null,
   activePath: string,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
+  const showStaff = isSectionShown(sectionVisibility, `d-${dept.id}-staff`)
+  const showSidebarMenu = isSectionShown(sectionVisibility, `d-${dept.id}-sidebar`)
+  const sidebarLinks =
+    dept.subPages && dept.subPages.length > 0 ? dept.subPages : page?.sidebarLinks || []
+
+  if (!showStaff) {
+    return wrapTwoColumn({
+      leftHtml: '',
+      leftClass: 'depart-l',
+      sidebarTitle: page?.sidebarTitle || dept.name,
+      sidebarLinks,
+      activePath,
+      siteSettings,
+      showSidebarMenu,
+    })
+  }
+
   const members = dept.staffMembers || []
   if (members.length === 0 && page?.contentHtml) {
     return page.contentHtml
@@ -585,9 +682,6 @@ export function renderDepartmentStaffHtml(
     })
     .join('\n')
 
-  const sidebarLinks =
-    dept.subPages && dept.subPages.length > 0 ? dept.subPages : page?.sidebarLinks || []
-
   return wrapTwoColumn({
     leftHtml: `<h1>Staff Details</h1>\n<ul class="faculty-list">\n${lis}\n</ul>`,
     leftClass: 'depart-l',
@@ -595,6 +689,7 @@ export function renderDepartmentStaffHtml(
     sidebarLinks,
     activePath,
     siteSettings,
+    showSidebarMenu,
   })
 }
 
@@ -603,7 +698,25 @@ export function renderDepartmentSyllabusHtml(
   page: Page | null,
   activePath: string,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
+  const showSyllabus = isSectionShown(sectionVisibility, `d-${dept.id}-syllabus`)
+  const showSidebarMenu = isSectionShown(sectionVisibility, `d-${dept.id}-sidebar`)
+  const sidebarLinks =
+    dept.subPages && dept.subPages.length > 0 ? dept.subPages : page?.sidebarLinks || []
+
+  if (!showSyllabus) {
+    return wrapTwoColumn({
+      leftHtml: '',
+      leftClass: 'depart-l',
+      sidebarTitle: page?.sidebarTitle || dept.name,
+      sidebarLinks,
+      activePath,
+      siteSettings,
+      showSidebarMenu,
+    })
+  }
+
   const groups = dept.syllabusGroups || []
   if (groups.length === 0 && page?.contentHtml) {
     return page.contentHtml
@@ -663,9 +776,6 @@ export function renderDepartmentSyllabusHtml(
     })
     .join('\n')
 
-  const sidebarLinks =
-    dept.subPages && dept.subPages.length > 0 ? dept.subPages : page?.sidebarLinks || []
-
   return wrapTwoColumn({
     leftHtml: `<h1>Syllabus</h1>\n<div class="accordion-faculty no-margin">\n${accHtml}\n</div>`,
     leftClass: 'depart-l',
@@ -673,6 +783,7 @@ export function renderDepartmentSyllabusHtml(
     sidebarLinks,
     activePath,
     siteSettings,
+    showSidebarMenu,
   })
 }
 
@@ -681,27 +792,41 @@ export function renderCourseHtml(
   page: Page | null,
   activePath: string,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
+  const showOverview = isSectionShown(sectionVisibility, `c-${course.id}-overview`)
+  const showSemesters = isSectionShown(sectionVisibility, `c-${course.id}-semesters`)
   const sems = course.semesters || []
   const courseRichHtml = lexicalToHtmlString(course.overviewRichContent)
-  if (sems.length === 0 && !courseRichHtml && course.overviewHtml) {
+  if (showOverview && showSemesters && sems.length === 0 && !courseRichHtml && course.overviewHtml) {
     return course.overviewHtml
   }
-  const accHtml = sems
-    .map((sem) => {
-      const subLis = (sem.subjects || []).map((s) => `<li>${esc(s.subjectName)}</li>`).join('\n')
-      return `<div class="accordion_in">
+  const accHtml = showSemesters
+    ? sems
+        .map((sem) => {
+          const subLis = (sem.subjects || []).map((s) => `<li>${esc(s.subjectName)}</li>`).join('\n')
+          return `<div class="accordion_in">
   <div class="acc_head">${esc(sem.semesterTitle)}</div>
   <div class="acc_content grey-box bullet-pts">
     <ul>${subLis}</ul>
   </div>
 </div>`
-    })
-    .join('\n')
+        })
+        .join('\n')
+    : ''
+
+  const parts: string[] = []
+  if (showOverview) {
+    parts.push(`<h1>${esc(course.title)}</h1>`)
+    if (courseRichHtml) parts.push(courseRichHtml)
+  }
+  if (showSemesters && accHtml) {
+    parts.push(`<div class="accordion-faculty no-margin">\n${accHtml}\n</div>`)
+  }
 
   const sidebarLinks = page?.sidebarLinks || []
   return wrapTwoColumn({
-    leftHtml: `<h1>${esc(course.title)}</h1>\n${courseRichHtml}\n<div class="accordion-faculty no-margin">\n${accHtml}\n</div>`,
+    leftHtml: parts.join('\n'),
     leftClass: 'depart-l',
     sidebarTitle: page?.sidebarTitle || (course.level === 'PG' ? 'Post Graduate' : 'Under Graduate'),
     sidebarLinks,
@@ -715,6 +840,7 @@ export function renderAdmissionPageHtml(
   ap: AdmissionsPortal,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string | null {
   const sidebarLinks =
     page?.sidebarLinks && page.sidebarLinks.length > 0
@@ -733,7 +859,8 @@ export function renderAdmissionPageHtml(
         ]
 
   if (pathKey === 'admission' || pathKey === 'admission/online-admission') {
-    const leftHtml = `<h1>${esc(ap.onlineTitle || 'Online Admission Registration')}</h1>
+    const leftHtml = isSectionShown(sectionVisibility, 'adm-online-sec')
+      ? `<h1>${esc(ap.onlineTitle || 'Online Admission Registration')}</h1>
 <h2>${esc(ap.onlineSubtitle || 'Sri Sankara Arts & Science College Online Admission Registration')}</h2>
 <p style="width:100%">${esc(ap.onlineAddress || '').replace(/\n/g, '<br>')}</p>
 <a href="${esc(ap.applyNowUrl || 'https://sankaracollege.in')}" class="apply-now" target="_blank" rel="noopener">${esc(ap.applyNowLabel || 'Apply Now')}</a>
@@ -755,6 +882,7 @@ export function renderAdmissionPageHtml(
     <div class="fee-lbl">Enquiry no: <span style="font-family: 'lorabold'!important;">${esc(ap.admissionEnquiryPhone || '044 27264066')}</span></div>
   </div>
 </div>`
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -766,6 +894,16 @@ export function renderAdmissionPageHtml(
   }
 
   if (pathKey === 'admission/admission-procedure') {
+    if (!isSectionShown(sectionVisibility, 'adm-proc-sec')) {
+      return wrapTwoColumn({
+        leftHtml: '',
+        leftClass: 'depart-l admission',
+        sidebarTitle: 'Admission',
+        sidebarLinks,
+        activePath: pathKey,
+        siteSettings,
+      })
+    }
     const certs = (ap.requiredCertificates || []).map((c) => `<li>${esc(c.text)}</li>`).join('\n')
     const routes = (ap.busRoutes || []).map((r) => `<li>${esc(r.route)}</li>`).join('\n')
     const leftHtml = `<h1>${esc(ap.procedureHeading || 'Admission Procedure')}</h1>
@@ -817,6 +955,16 @@ export function renderAdmissionPageHtml(
   }
 
   if (pathKey === 'admission/fee-structure') {
+    if (!isSectionShown(sectionVisibility, 'adm-fee-sec')) {
+      return wrapTwoColumn({
+        leftHtml: '',
+        leftClass: 'depart-l admission',
+        sidebarTitle: 'Admission',
+        sidebarLinks,
+        activePath: pathKey,
+        siteSettings,
+      })
+    }
     const extraAttachments =
       ap.feeStructureAttachments && ap.feeStructureAttachments.length > 0
         ? `<div class="downloads"><ul class="application-list">${ap.feeStructureAttachments
@@ -844,6 +992,16 @@ ${extraAttachments}`
 
   if (pathKey === 'admission/examination-account' || pathKey === 'admission/semester-account') {
     const isExam = pathKey === 'admission/examination-account'
+    if (!isSectionShown(sectionVisibility, isExam ? 'adm-exam' : 'adm-sem')) {
+      return wrapTwoColumn({
+        leftHtml: '',
+        leftClass: 'depart-l admission',
+        sidebarTitle: 'Admission',
+        sidebarLinks,
+        activePath: pathKey,
+        siteSettings,
+      })
+    }
     const heading = isExam ? ap.examHeading || 'Examination Account' : ap.semHeading || 'Semester Account'
     const college = isExam ? ap.examCollegeTitle : ap.semCollegeTitle
     const addr = (isExam ? ap.examAddress : ap.semAddress) || ''
@@ -883,13 +1041,15 @@ ${esc(addr).replace(/\n/g, '<br>')}
   }
 
   if (pathKey === 'admission/download-applications') {
-    const lis = (ap.applicationFiles || [])
-      .map(
-        (f) =>
-          `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
-      )
-      .join('\n')
-    const leftHtml = `<h1>${esc(ap.downloadsPageHeading || 'Download Applications')}</h1>
+    const leftHtml = isSectionShown(sectionVisibility, 'adm-dl-sec')
+      ? (() => {
+          const lis = (ap.applicationFiles || [])
+            .map(
+              (f) =>
+                `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
+            )
+            .join('\n')
+          return `<h1>${esc(ap.downloadsPageHeading || 'Download Applications')}</h1>
 <div class="accordion-faculty no-margin">
   <div class="accordion_in">
     <div class="acc_head">${esc(ap.downloadsAccordionHeading || 'Download Applications')}</div>
@@ -899,6 +1059,8 @@ ${esc(addr).replace(/\n/g, '<br>')}
     </div>
   </div>
 </div>`
+        })()
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l',
@@ -910,12 +1072,13 @@ ${esc(addr).replace(/\n/g, '<br>')}
   }
 
   if (pathKey === 'admission/minutes-of-the-admission-committee-meetings') {
-    const items = (ap.minutesFiles || [])
-      .map(
-        (f) => `<ul><a href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}" download>${esc(f.label)}</a></ul>`,
-      )
-      .join('\n')
-    const leftHtml = `<h1>${esc(ap.minutesHeading || 'Minutes of the Admission Committee Meetings')}</h1>\n${items}`
+    const leftHtml = isSectionShown(sectionVisibility, 'adm-min-sec')
+      ? `<h1>${esc(ap.minutesHeading || 'Minutes of the Admission Committee Meetings')}</h1>\n${(ap.minutesFiles || [])
+          .map(
+            (f) => `<ul><a href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}" download>${esc(f.label)}</a></ul>`,
+          )
+          .join('\n')}`
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -927,7 +1090,8 @@ ${esc(addr).replace(/\n/g, '<br>')}
   }
 
   if (pathKey === 'online-fees-payment') {
-    const leftHtml = `<h1>${esc(ap.gatewayHeading || 'Fees Payment Gateway')}</h1>
+    const leftHtml = isSectionShown(sectionVisibility, 'adm-gw-sec')
+      ? `<h1>${esc(ap.gatewayHeading || 'Fees Payment Gateway')}</h1>
 <h2>${esc(ap.gatewaySubtitle || 'Sri Sankara Arts & Science College Fees Payment Gateway')}</h2>
 ${esc(ap.gatewayAddress || 'Sri Sankara Arts & Science College (Autonomous)\nEnathur, Kancheepuram – 631561').replace(/\n/g, '<br>')}
 <div class="form online-form">
@@ -948,6 +1112,7 @@ ${esc(ap.gatewayAddress || 'Sri Sankara Arts & Science College (Autonomous)\nEna
     </form>
   </div>
 </div>`
+      : ''
 
     const facSidebar = [
       { label: 'About Us', href: '/about-us' },
@@ -975,6 +1140,7 @@ export function renderAcademicsPageHtml(
   ac: AcademicsPortal,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string | null {
   const sidebarLinks =
     page?.sidebarLinks && page.sidebarLinks.length > 0
@@ -987,13 +1153,15 @@ export function renderAcademicsPageHtml(
         ]
 
   if (pathKey === 'academics/academic-calendar') {
-    const lis = (ac.calendarFiles || [])
-      .map(
-        (f) =>
-          `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
-      )
-      .join('\n')
-    const leftHtml = `<h1>${esc(ac.calendarHeading || 'Academic Calendar')}</h1>
+    const leftHtml = isSectionShown(sectionVisibility, 'ac-cal-sec')
+      ? (() => {
+          const lis = (ac.calendarFiles || [])
+            .map(
+              (f) =>
+                `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
+            )
+            .join('\n')
+          return `<h1>${esc(ac.calendarHeading || 'Academic Calendar')}</h1>
 <div class="accordion-faculty no-margin">
   <div class="accordion_in">
     <div class="acc_head">${esc(ac.calendarAccordionTitle || 'Academic Calendar')}</div>
@@ -1003,6 +1171,8 @@ export function renderAcademicsPageHtml(
     </div>
   </div>
 </div>`
+        })()
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l',
@@ -1014,19 +1184,23 @@ export function renderAcademicsPageHtml(
   }
 
   if (pathKey === 'academics/publications') {
-    const lis = (ac.publicationsList || [])
-      .map((p) => {
-        const doiLink = p.doiUrl
-          ? ` <a href="${esc(p.doiUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.doiUrl)}</a>`
-          : ''
-        return `<li>${esc(p.citation)}${doiLink}</li>`
-      })
-      .join('\n')
-    const leftHtml = `<h1>${esc(ac.publicationsHeading || 'Publications')}</h1>
+    const leftHtml = isSectionShown(sectionVisibility, 'ac-pub-sec')
+      ? (() => {
+          const lis = (ac.publicationsList || [])
+            .map((p) => {
+              const doiLink = p.doiUrl
+                ? ` <a href="${esc(p.doiUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.doiUrl)}</a>`
+                : ''
+              return `<li>${esc(p.citation)}${doiLink}</li>`
+            })
+            .join('\n')
+          return `<h1>${esc(ac.publicationsHeading || 'Publications')}</h1>
 <div class="grey-box bullet-pts inner-pg-bullet">
   ${ac.publicationsBoxTitle ? `<h3>${esc(ac.publicationsBoxTitle)}</h3>` : ''}
   <ul>${lis}</ul>
 </div>`
+        })()
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admssion',
@@ -1038,18 +1212,22 @@ export function renderAcademicsPageHtml(
   }
 
   if (pathKey === 'academics' || pathKey === 'academics/regulations') {
-    const richHtml = lexicalToHtmlString(ac.regulationsRichContent)
-    const filesHtml =
-      ac.regulationsFiles && ac.regulationsFiles.length > 0
-        ? `<div class="downloads"><ul class="application-list">${ac.regulationsFiles
-            .map(
-              (f) =>
-                `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
-            )
-            .join('\n')}</ul></div>`
-        : ''
-    const contentPara = ac.regulationsContent ? `<p>${esc(ac.regulationsContent)}</p>` : ''
-    const leftHtml = `<h1>${esc(ac.regulationsHeading || 'Regulations')}</h1>\n${richHtml || contentPara}\n${filesHtml}`
+    const leftHtml = isSectionShown(sectionVisibility, 'ac-reg-sec')
+      ? (() => {
+          const richHtml = lexicalToHtmlString(ac.regulationsRichContent)
+          const filesHtml =
+            ac.regulationsFiles && ac.regulationsFiles.length > 0
+              ? `<div class="downloads"><ul class="application-list">${ac.regulationsFiles
+                  .map(
+                    (f) =>
+                      `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
+                  )
+                  .join('\n')}</ul></div>`
+              : ''
+          const contentPara = ac.regulationsContent ? `<div class="cms-rich-paragraph">${renderFormattedTextHtml(ac.regulationsContent)}</div>` : ''
+          return `<h1>${esc(ac.regulationsHeading || 'Regulations')}</h1>\n${richHtml || contentPara}\n${filesHtml}`
+        })()
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -1061,18 +1239,22 @@ export function renderAcademicsPageHtml(
   }
 
   if (pathKey === 'academics/colloborative-programme') {
-    const richHtml = lexicalToHtmlString(ac.collaborativeRichContent)
-    const filesHtml =
-      ac.collaborativeFiles && ac.collaborativeFiles.length > 0
-        ? `<div class="downloads"><ul class="application-list">${ac.collaborativeFiles
-            .map(
-              (f) =>
-                `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
-            )
-            .join('\n')}</ul></div>`
-        : ''
-    const contentPara = ac.collaborativeContent ? `<p>${esc(ac.collaborativeContent)}</p>` : ''
-    const leftHtml = `<h1>${esc(ac.collaborativeHeading || 'Colloborative Programme')}</h1>\n${richHtml || contentPara}\n${filesHtml}`
+    const leftHtml = isSectionShown(sectionVisibility, 'ac-col-sec')
+      ? (() => {
+          const richHtml = lexicalToHtmlString(ac.collaborativeRichContent)
+          const filesHtml =
+            ac.collaborativeFiles && ac.collaborativeFiles.length > 0
+              ? `<div class="downloads"><ul class="application-list">${ac.collaborativeFiles
+                  .map(
+                    (f) =>
+                      `<li><a download="" href="${esc(resolveDocumentUrl(f.pdfFile, f.pdfUrl))}"><p>${esc(f.label)}</p> <span></span></a></li>`,
+                  )
+                  .join('\n')}</ul></div>`
+              : ''
+          const contentPara = ac.collaborativeContent ? `<div class="cms-rich-paragraph">${renderFormattedTextHtml(ac.collaborativeContent)}</div>` : ''
+          return `<h1>${esc(ac.collaborativeHeading || 'Colloborative Programme')}</h1>\n${richHtml || contentPara}\n${filesHtml}`
+        })()
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -1091,15 +1273,42 @@ export function renderMediaListingHtml(
   items: News[],
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
   const isEvents = pathKey === 'media/events'
   const isConf = pathKey === 'media/conference-seminars'
   const heading = isEvents ? 'Events' : isConf ? 'Conference Seminars' : 'News'
+  const sectionId = isEvents ? 'med-ev-list' : isConf ? 'med-conf-list' : 'med-news-list'
   const routePrefix = isEvents
     ? '/sankara-events/'
     : isConf
       ? '/conference-seminar/'
       : '/sankara-news/'
+
+  const configuredSidebarLinks =
+    page?.sidebarLinks && page.sidebarLinks.length > 0
+      ? page.sidebarLinks
+      : [
+          { label: 'News', href: '/media/news' },
+          { label: 'Events', href: '/media/events' },
+          { label: 'Conference Seminars', href: '/media/conference-seminars' },
+          { label: 'Archives', href: '/media/archives' },
+          { label: 'Radio Enabled Learning', href: '/media/radio-enabled-learning' },
+        ]
+  const sidebarLinks = configuredSidebarLinks.some((link) => link.href === '/media/announcements')
+    ? configuredSidebarLinks
+    : [...configuredSidebarLinks, { label: 'Announcements', href: '/media/announcements' }]
+
+  if (!isSectionShown(sectionVisibility, sectionId)) {
+    return wrapTwoColumn({
+      leftHtml: '',
+      leftClass: 'depart-l',
+      sidebarTitle: 'Media',
+      sidebarLinks,
+      activePath: pathKey,
+      siteSettings,
+    })
+  }
 
   const lis = items
     .map((item) => {
@@ -1117,20 +1326,6 @@ export function renderMediaListingHtml(
 </li>`
     })
     .join('\n')
-
-  const configuredSidebarLinks =
-    page?.sidebarLinks && page.sidebarLinks.length > 0
-      ? page.sidebarLinks
-      : [
-          { label: 'News', href: '/media/news' },
-          { label: 'Events', href: '/media/events' },
-          { label: 'Conference Seminars', href: '/media/conference-seminars' },
-          { label: 'Archives', href: '/media/archives' },
-          { label: 'Radio Enabled Learning', href: '/media/radio-enabled-learning' },
-        ]
-  const sidebarLinks = configuredSidebarLinks.some((link) => link.href === '/media/announcements')
-    ? configuredSidebarLinks
-    : [...configuredSidebarLinks, { label: 'Announcements', href: '/media/announcements' }]
 
   const leftHtml = `<h1>${esc(heading)}</h1>
 <ul class="news-list paginationTable">${lis}</ul>
@@ -1153,18 +1348,8 @@ export function renderAnnouncementListingHtml(
   items: Circular[],
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
-  const lis = items
-    .map((item) => `<li class="tableItem">
-  <div class="news-txt">
-    <h3>${esc(item.title)}</h3>
-    ${item.dateLabel ? `<p class="announcement-date">${esc(item.dateLabel)}</p>` : ''}
-    <p>${esc(item.excerpt || item.title)}</p>
-    <a href="/circular/${encodeURIComponent(item.slug)}" class="read-more">Read More</a>
-  </div>
-</li>`)
-    .join('\n')
-
   const sidebarLinks = page?.sidebarLinks?.length
     ? page.sidebarLinks
     : [
@@ -1175,6 +1360,28 @@ export function renderAnnouncementListingHtml(
         { label: 'Archives', href: '/media/archives' },
         { label: 'Radio Enabled Learning', href: '/media/radio-enabled-learning' },
       ]
+
+  if (!isSectionShown(sectionVisibility, 'med-cir-list')) {
+    return wrapTwoColumn({
+      leftHtml: '',
+      leftClass: 'depart-l',
+      sidebarTitle: 'Media',
+      sidebarLinks,
+      activePath: 'media/announcements',
+      siteSettings,
+    })
+  }
+
+  const lis = items
+    .map((item) => `<li class="tableItem">
+  <div class="news-txt">
+    <h3>${esc(item.title)}</h3>
+    ${item.dateLabel ? `<p class="announcement-date">${esc(item.dateLabel)}</p>` : ''}
+    <p>${esc(item.excerpt || item.title)}</p>
+    <a href="/circular/${encodeURIComponent(item.slug)}" class="read-more">Read More</a>
+  </div>
+</li>`)
+    .join('\n')
 
   const leftHtml = `<h1>Announcements</h1>
 <ul class="news-list paginationTable">${lis || '<li class="tableItem"><div class="news-txt"><p>No announcements are available.</p></div></li>'}</ul>
@@ -1197,7 +1404,31 @@ export function renderGalleryHtml(
   albums: GalleryAlbum[],
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
+  const sidebarLinks =
+    page?.sidebarLinks && page.sidebarLinks.length > 0
+      ? page.sidebarLinks
+      : [
+          { label: 'About Us', href: '/about-us' },
+          { label: 'Departments', href: '/departments' },
+          { label: 'News', href: '/media/news' },
+          { label: 'Colloborative Programme', href: '/academics/colloborative-programme' },
+          { label: 'Gallery', href: '/gallery' },
+          { label: 'Contact Us', href: '/contact-us' },
+        ]
+
+  if (!isSectionShown(sectionVisibility, 'gal-album-sec')) {
+    return wrapTwoColumn({
+      leftHtml: '',
+      leftClass: 'depart-l admission',
+      sidebarTitle: page?.sidebarTitle || 'Faculties',
+      sidebarLinks,
+      activePath: 'gallery',
+      siteSettings,
+    })
+  }
+
   const allPhotos = albums.flatMap((a) => a.photos || [])
   const lis = allPhotos
     .map((p) => {
@@ -1215,18 +1446,6 @@ export function renderGalleryHtml(
     })
     .join('\n')
 
-  const sidebarLinks =
-    page?.sidebarLinks && page.sidebarLinks.length > 0
-      ? page.sidebarLinks
-      : [
-          { label: 'About Us', href: '/about-us' },
-          { label: 'Departments', href: '/departments' },
-          { label: 'News', href: '/media/news' },
-          { label: 'Colloborative Programme', href: '/academics/colloborative-programme' },
-          { label: 'Gallery', href: '/gallery' },
-          { label: 'Contact Us', href: '/contact-us' },
-        ]
-
   const leftHtml = `<h1>Gallery</h1>
 <div class="gallery-list"><ul>${lis}</ul></div>`
 
@@ -1240,7 +1459,12 @@ export function renderGalleryHtml(
   })
 }
 
-export function renderContactUsHtml(siteSettings: Partial<SiteSetting> | null): string {
+export function renderContactUsHtml(
+  siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
+): string {
+  const showInfo = isSectionShown(sectionVisibility, 'contact-info-sec')
+  const showForm = isSectionShown(sectionVisibility, 'contact-labels-sec')
   const addr1 = siteSettings?.addressTitle || 'Sri Sankara Arts & Science College'
   const addr2 = siteSettings?.addressLine2 || '(Autonomous)'
   const addr3 = siteSettings?.addressLine3 || 'Enathur, Kancheepuram - 631561'
@@ -1270,7 +1494,9 @@ export function renderContactUsHtml(siteSettings: Partial<SiteSetting> | null): 
     )
     .join('\n        ')
 
-  return `<div class="contact">
+  const parts: string[] = []
+  if (showInfo) {
+    parts.push(`<div class="contact">
   <div class="row">
     <ul>
       <li class="addr">
@@ -1296,8 +1522,10 @@ export function renderContactUsHtml(siteSettings: Partial<SiteSetting> | null): 
       </li>
     </ul>
   </div>
-</div>
-<div class="form">
+</div>`)
+  }
+  if (showForm) {
+    parts.push(`<div class="form">
   <div class="row">
     <h1>${esc(siteSettings?.enquiryFormHeading || 'Enquiry Form')}</h1>
     <div class="wpcf7">
@@ -1314,10 +1542,14 @@ export function renderContactUsHtml(siteSettings: Partial<SiteSetting> | null): 
       </form>
     </div>
   </div>
-</div>
-<div class="c-map">
+</div>`)
+  }
+  if (showInfo) {
+    parts.push(`<div class="c-map">
   <iframe src="${esc(mapUrl)}" width="100%" height="" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
-</div>`
+</div>`)
+  }
+  return parts.join('\n')
 }
 
 export function renderStructuredGenericPageHtml(
@@ -1325,33 +1557,46 @@ export function renderStructuredGenericPageHtml(
   siteSettings: Partial<SiteSetting> | null,
 ): string {
   const parts: string[] = []
-  parts.push(`<h1>${esc(page.pageHeading || page.title)}</h1>`)
 
-  const richHtml = lexicalToHtmlString(page.richContent)
-  if (richHtml) parts.push(richHtml)
-
-  for (const p of page.introParagraphs || []) {
-    if (p.text) parts.push(`<p>${esc(p.text)}</p>`)
+  if (page.showPageHeading !== false) {
+    parts.push(`<h1>${esc(page.pageHeading || page.title)}</h1>`)
   }
 
-  for (const grp of page.bulletGroups || []) {
-    const lis = (grp.groupItems || [])
-      .map((item) => {
-        const href = resolveDocumentUrl(item.linkFile, item.linkUrl, '')
-        return href
-          ? `<li><a href="${esc(href)}">${esc(item.text)}</a></li>`
-          : `<li>${esc(item.text)}</li>`
-      })
-      .join('\n')
-    const heading = grp.groupHeading ? `<h5>${esc(grp.groupHeading)}</h5>\n` : ''
-    if (grp.boxStyle === 'plain') {
-      parts.push(`${heading}<ul>${lis}</ul>`)
-    } else {
-      parts.push(`${heading}<div class="grey-box bullet-pts inner-pg-bullet"><ul>${lis}</ul></div>`)
+  if (page.showRichContent !== false) {
+    const richHtml = lexicalToHtmlString(page.richContent)
+    if (richHtml) parts.push(richHtml)
+  }
+
+  if (page.showIntroParagraphs !== false) {
+    for (const p of page.introParagraphs || []) {
+      if (p.text) parts.push(`<div class="cms-rich-paragraph">${renderFormattedTextHtml(p.text)}</div>`)
     }
   }
 
-  if (page.downloadAccordions && page.downloadAccordions.length > 0) {
+  if (page.showBulletGroups !== false) {
+    for (const grp of page.bulletGroups || []) {
+      const lis = (grp.groupItems || [])
+        .map((item) => {
+          const href = resolveDocumentUrl(item.linkFile, item.linkUrl, '')
+          return href
+            ? `<li><a href="${esc(href)}">${renderFormattedTextHtml(item.text)}</a></li>`
+            : `<li>${renderFormattedTextHtml(item.text)}</li>`
+        })
+        .join('\n')
+      const heading = grp.groupHeading ? `<h5>${esc(grp.groupHeading)}</h5>\n` : ''
+      if (grp.boxStyle === 'plain') {
+        parts.push(`${heading}<ul>${lis}</ul>`)
+      } else {
+        parts.push(`${heading}<div class="grey-box bullet-pts inner-pg-bullet"><ul>${lis}</ul></div>`)
+      }
+    }
+  }
+
+  if (
+    page.showDownloadAccordions !== false &&
+    page.downloadAccordions &&
+    page.downloadAccordions.length > 0
+  ) {
     const accs = page.downloadAccordions
       .map((acc) => {
         const lis = (acc.downloadFiles || [])
@@ -1387,13 +1632,17 @@ export function renderAboutSpecialFeaturesHtml(
   aboutUs: AboutUs,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string {
-  const blocks = (aboutUs.specialFeaturesSections || [])
-    .map((sec) => {
-      const lis = (sec.featureItems || []).map((it) => `<li>${esc(it.text)}</li>`).join('\n')
-      return `<h5>${esc(sec.sectionHeading)}</h5>\n<div class="grey-box bullet-pts inner-pg-bullet"><ul>${lis}</ul></div>`
-    })
-    .join('\n')
+  const showSpecial = isSectionShown(sectionVisibility, 'special-features-sec')
+  const blocks = showSpecial
+    ? (aboutUs.specialFeaturesSections || [])
+        .map((sec) => {
+          const lis = (sec.featureItems || []).map((it) => `<li>${esc(it.text)}</li>`).join('\n')
+          return `<h5>${esc(sec.sectionHeading)}</h5>\n<div class="grey-box bullet-pts inner-pg-bullet"><ul>${lis}</ul></div>`
+        })
+        .join('\n')
+    : ''
 
   const sidebarLinks =
     page?.sidebarLinks && page.sidebarLinks.length > 0
@@ -1410,7 +1659,9 @@ export function renderAboutSpecialFeaturesHtml(
         ]
 
   return wrapTwoColumn({
-    leftHtml: `<h1>${esc(aboutUs.specialFeaturesHeading || 'Special Features')}</h1>\n<div class="inner-pg-h5-align">${blocks}</div>`,
+    leftHtml: showSpecial
+      ? `<h1>${esc(aboutUs.specialFeaturesHeading || 'Special Features')}</h1>\n<div class="inner-pg-h5-align">${blocks}</div>`
+      : '',
     leftClass: 'depart-l admission',
     sidebarTitle: page?.sidebarTitle || 'About Us',
     sidebarLinks,
@@ -1424,17 +1675,20 @@ export function renderAboutGovernanceHtml(
   aboutUs: AboutUs,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string | null {
   const bodyObj = (aboutUs.governanceBodies || []).find((b) => b.slug === govSlug)
   if (!bodyObj) return null
 
-  const leftHtml = renderRichAndLegacySection({
-    title: bodyObj.title,
-    richContent: bodyObj.richContent,
-    overrideLegacyHtml: bodyObj.overrideLegacyHtml,
-    bodyHtml: bodyObj.bodyHtml,
-    files: bodyObj.governanceFiles || [],
-  })
+  const leftHtml = isSectionShown(sectionVisibility, `gov-body-${govSlug}`)
+    ? renderRichAndLegacySection({
+        title: bodyObj.title,
+        richContent: bodyObj.richContent,
+        overrideLegacyHtml: bodyObj.overrideLegacyHtml,
+        bodyHtml: bodyObj.bodyHtml,
+        files: bodyObj.governanceFiles || [],
+      })
+    : ''
 
   const sidebarLinks =
     page?.sidebarLinks && page.sidebarLinks.length > 0
@@ -1466,20 +1720,25 @@ export function renderDepartmentSubSectionHtml(
   page: Page | null,
   activePath: string,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string | null {
-  const subSec = (dept.deptSubSections || []).find((s) => s.subSlug === subSlug)
-  if (!subSec) return null
+  const subIdx = (dept.deptSubSections || []).findIndex((s) => s.subSlug === subSlug)
+  if (subIdx === -1) return null
+  const subSec = (dept.deptSubSections || [])[subIdx]
 
   const sidebarLinks =
     dept.subPages && dept.subPages.length > 0 ? dept.subPages : page?.sidebarLinks || []
+  const showSidebarMenu = isSectionShown(sectionVisibility, `d-${dept.id}-sidebar`)
 
-  const leftHtml = renderRichAndLegacySection({
-    title: subSec.title,
-    richContent: subSec.richContent,
-    overrideLegacyHtml: subSec.overrideLegacyHtml,
-    bodyHtml: subSec.bodyHtml,
-    files: subSec.subSectionLinks || [],
-  })
+  const leftHtml = isSectionShown(sectionVisibility, `d-${dept.id}-sub-${subIdx}`)
+    ? renderRichAndLegacySection({
+        title: subSec.title,
+        richContent: subSec.richContent,
+        overrideLegacyHtml: subSec.overrideLegacyHtml,
+        bodyHtml: subSec.bodyHtml,
+        files: subSec.subSectionLinks || [],
+      })
+    : ''
 
   return wrapTwoColumn({
     leftHtml,
@@ -1488,6 +1747,7 @@ export function renderDepartmentSubSectionHtml(
     sidebarLinks,
     activePath,
     siteSettings,
+    showSidebarMenu,
   })
 }
 
@@ -1496,6 +1756,8 @@ export function renderActivityPageHtml(
   ap: ActivitiesPortal,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
+  subPageVisibility?: Record<string, boolean>,
 ): string | null {
   const sidebarLinks =
     page?.sidebarLinks && page.sidebarLinks.length > 0
@@ -1512,12 +1774,20 @@ export function renderActivityPageHtml(
         ]
 
   if (rawPath === 'activities') {
+    const showOv = isSectionShown(sectionVisibility, 'act-ov-sec')
     const items = (ap.activitySections || [])
+      .filter(
+        (s) =>
+          subPageVisibility?.[`act-${s.slug}`] !== false &&
+          isSectionShown(sectionVisibility, `act-sec-${s.slug}`),
+      )
       .map((s) => `<li><a href="/${esc(s.slug)}">${esc(s.title)}</a></li>`)
       .join('\n')
-    const leftHtml = `<h1>${esc(ap.overviewHeading || 'Activities')}</h1>
-<p>${esc(ap.overviewIntro || '')}</p>
+    const leftHtml = showOv
+      ? `<h1>${esc(ap.overviewHeading || 'Activities')}</h1>
+<div class="cms-rich-paragraph">${renderFormattedTextHtml(ap.overviewIntro || '')}</div>
 <div class="grey-box bullet-pts inner-pg-bullet"><ul>${items}</ul></div>`
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -1534,20 +1804,22 @@ export function renderActivityPageHtml(
   const bulletsHtml =
     sec.activityBullets && sec.activityBullets.length > 0
       ? `<div class="grey-box bullet-pts inner-pg-bullet"><ul>${sec.activityBullets
-          .map((b) => `<li>${esc(b.text)}</li>`)
+          .map((b) => `<li>${renderFormattedTextHtml(b.text)}</li>`)
           .join('\n')}</ul></div>`
       : ''
 
-  const leftHtml = renderRichAndLegacySection({
-    title: sec.title,
-    richContent: sec.richContent,
-    overrideLegacyHtml: sec.overrideLegacyHtml,
-    bodyHtml: sec.bodyHtml,
-    summaryText: sec.summary || '',
-    bulletsHtml,
-    files: sec.activityFiles || [],
-    filesAsDownloads: true,
-  })
+  const leftHtml = isSectionShown(sectionVisibility, `act-sec-${sec.slug}`)
+    ? renderRichAndLegacySection({
+        title: sec.title,
+        richContent: sec.richContent,
+        overrideLegacyHtml: sec.overrideLegacyHtml,
+        bodyHtml: sec.bodyHtml,
+        summaryText: sec.summary || '',
+        bulletsHtml,
+        files: sec.activityFiles || [],
+        filesAsDownloads: true,
+      })
+    : ''
 
   return wrapTwoColumn({
     leftHtml,
@@ -1564,6 +1836,8 @@ export function renderMediaPortalHtml(
   mp: MediaPortal,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
+  subPageVisibility?: Record<string, boolean>,
 ): string | null {
   const mediaLinks =
     page?.sidebarLinks && page.sidebarLinks.length > 0
@@ -1580,16 +1854,24 @@ export function renderMediaPortalHtml(
     rawPath === 'media/radio-enabled-learning' ||
     rawPath === 'media/radio-enabled-learning/radio-enabled-learning'
   ) {
-    const chLinks = (mp.radioChapters || []).map((c) => ({
-      label: c.title,
-      pdfUrl: `/media/radio-enabled-learning/${c.slug}`,
-    }))
-    const leftHtml = renderRichAndLegacySection({
-      title: mp.radioHeading || 'Radio Enabled Learning',
-      richContent: mp.radioOverviewRichContent,
-      bodyHtml: mp.radioOverviewHtml,
-      files: chLinks,
-    })
+    const chLinks = (mp.radioChapters || [])
+      .filter(
+        (c) =>
+          subPageVisibility?.[`radio-${c.slug}`] !== false &&
+          isSectionShown(sectionVisibility, `radio-sec-${c.slug}`),
+      )
+      .map((c) => ({
+        label: c.title,
+        pdfUrl: `/media/radio-enabled-learning/${c.slug}`,
+      }))
+    const leftHtml = isSectionShown(sectionVisibility, 'med-radio-ov-sec')
+      ? renderRichAndLegacySection({
+          title: mp.radioHeading || 'Radio Enabled Learning',
+          richContent: mp.radioOverviewRichContent,
+          bodyHtml: mp.radioOverviewHtml,
+          files: chLinks,
+        })
+      : ''
 
     return wrapTwoColumn({
       leftHtml,
@@ -1605,13 +1887,15 @@ export function renderMediaPortalHtml(
     const chSlug = rawPath.split('/').pop() || ''
     const ch = (mp.radioChapters || []).find((c) => c.slug === chSlug)
     if (!ch) return null
-    const leftHtml = renderRichAndLegacySection({
-      title: ch.title,
-      richContent: ch.richContent,
-      overrideLegacyHtml: ch.overrideLegacyHtml,
-      bodyHtml: ch.bodyHtml,
-      files: ch.radioFiles || [],
-    })
+    const leftHtml = isSectionShown(sectionVisibility, `radio-sec-${ch.slug}`)
+      ? renderRichAndLegacySection({
+          title: ch.title,
+          richContent: ch.richContent,
+          overrideLegacyHtml: ch.overrideLegacyHtml,
+          bodyHtml: ch.bodyHtml,
+          files: ch.radioFiles || [],
+        })
+      : ''
 
     return wrapTwoColumn({
       leftHtml,
@@ -1624,12 +1908,14 @@ export function renderMediaPortalHtml(
   }
 
   if (rawPath === 'media/archives') {
-    const leftHtml = renderRichAndLegacySection({
-      title: mp.archivesHeading || 'Archives',
-      richContent: mp.archivesRichContent,
-      bodyHtml: mp.archivesHtml,
-      files: mp.archiveFiles || [],
-    })
+    const leftHtml = isSectionShown(sectionVisibility, 'med-arch-sec')
+      ? renderRichAndLegacySection({
+          title: mp.archivesHeading || 'Archives',
+          richContent: mp.archivesRichContent,
+          bodyHtml: mp.archivesHtml,
+          files: mp.archiveFiles || [],
+        })
+      : ''
 
     return wrapTwoColumn({
       leftHtml,
@@ -1649,6 +1935,7 @@ export function renderNirfIqacPageHtml(
   np: NirfIqacPortal,
   page: Page | null,
   siteSettings: Partial<SiteSetting> | null,
+  sectionVisibility?: Record<string, boolean>,
 ): string | null {
   const defaultNirfSidebar = [
     { label: 'NIRF', href: '/nirf' },
@@ -1672,11 +1959,13 @@ export function renderNirfIqacPageHtml(
       .join('\n')}</ul></div>`
 
   if (rawPath === 'nirf' && (np.nirfLandingHtml || np.nirfLandingRichContent)) {
-    const leftHtml = renderRichAndLegacySection({
-      title: 'NIRF',
-      richContent: np.nirfLandingRichContent,
-      bodyHtml: np.nirfLandingHtml,
-    })
+    const leftHtml = isSectionShown(sectionVisibility, 'nirf-land')
+      ? renderRichAndLegacySection({
+          title: 'NIRF',
+          richContent: np.nirfLandingRichContent,
+          bodyHtml: np.nirfLandingHtml,
+        })
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -1689,7 +1978,9 @@ export function renderNirfIqacPageHtml(
 
   if (rawPath === 'nirf/college') {
     return wrapTwoColumn({
-      leftHtml: renderPdfList('NIRF College Reports', np.nirfCollegeFiles || []),
+      leftHtml: isSectionShown(sectionVisibility, 'nirf-col')
+        ? renderPdfList('NIRF College Reports', np.nirfCollegeFiles || [])
+        : '',
       leftClass: 'depart-l admission',
       sidebarTitle: 'NIRF',
       sidebarLinks,
@@ -1700,7 +1991,9 @@ export function renderNirfIqacPageHtml(
 
   if (rawPath === 'nirf/over-all') {
     return wrapTwoColumn({
-      leftHtml: renderPdfList('NIRF Overall Reports', np.nirfOverallFiles || []),
+      leftHtml: isSectionShown(sectionVisibility, 'nirf-ov')
+        ? renderPdfList('NIRF Overall Reports', np.nirfOverallFiles || [])
+        : '',
       leftClass: 'depart-l admission',
       sidebarTitle: 'NIRF',
       sidebarLinks,
@@ -1711,7 +2004,9 @@ export function renderNirfIqacPageHtml(
 
   if (rawPath === 'nirf/aicte') {
     return wrapTwoColumn({
-      leftHtml: renderPdfList('AICTE MANDATORY DISCLOSURE', np.aicteFiles || []),
+      leftHtml: isSectionShown(sectionVisibility, 'nirf-aicte')
+        ? renderPdfList('AICTE MANDATORY DISCLOSURE', np.aicteFiles || [])
+        : '',
       leftClass: 'depart-l admission',
       sidebarTitle: page?.sidebarTitle || 'NIRF',
       sidebarLinks,
@@ -1722,7 +2017,9 @@ export function renderNirfIqacPageHtml(
 
   if (rawPath === 'nirf/nisp') {
     return wrapTwoColumn({
-      leftHtml: renderPdfList('NISP', np.nispFiles || []),
+      leftHtml: isSectionShown(sectionVisibility, 'nirf-aicte')
+        ? renderPdfList('NISP', np.nispFiles || [])
+        : '',
       leftClass: 'depart-l admission',
       sidebarTitle: page?.sidebarTitle || 'NIRF',
       sidebarLinks,
@@ -1732,11 +2029,13 @@ export function renderNirfIqacPageHtml(
   }
 
   if (rawPath === 'nirf/online-grievance-redressal-mechanism' && (np.grievanceMechanismHtml || np.grievanceRichContent)) {
-    const leftHtml = renderRichAndLegacySection({
-      title: 'Online Grievance Redressal Mechanism',
-      richContent: np.grievanceRichContent,
-      bodyHtml: np.grievanceMechanismHtml,
-    })
+    const leftHtml = isSectionShown(sectionVisibility, 'nirf-griev')
+      ? renderRichAndLegacySection({
+          title: 'Online Grievance Redressal Mechanism',
+          richContent: np.grievanceRichContent,
+          bodyHtml: np.grievanceMechanismHtml,
+        })
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -1750,13 +2049,15 @@ export function renderNirfIqacPageHtml(
   if (rawPath === 'nirf/iqac' || rawPath.startsWith('nirf/iqac/')) {
     const sec = (np.iqacSections || []).find((s) => s.slug === rawPath)
     if (!sec) return null
-    const leftHtml = renderRichAndLegacySection({
-      title: sec.title,
-      richContent: sec.richContent,
-      overrideLegacyHtml: sec.overrideLegacyHtml,
-      bodyHtml: sec.bodyHtml,
-      files: sec.iqacFiles || [],
-    })
+    const leftHtml = isSectionShown(sectionVisibility, `iqac-sec-${sec.slug}`)
+      ? renderRichAndLegacySection({
+          title: sec.title,
+          richContent: sec.richContent,
+          overrideLegacyHtml: sec.overrideLegacyHtml,
+          bodyHtml: sec.bodyHtml,
+          files: sec.iqacFiles || [],
+        })
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',
@@ -1773,13 +2074,15 @@ export function renderNirfIqacPageHtml(
   ) {
     const sec = (np.mandatorySections || []).find((s) => s.slug === rawPath)
     if (!sec) return null
-    const leftHtml = renderRichAndLegacySection({
-      title: sec.title,
-      richContent: sec.richContent,
-      overrideLegacyHtml: sec.overrideLegacyHtml,
-      bodyHtml: sec.bodyHtml,
-      files: sec.mandatoryFiles || [],
-    })
+    const leftHtml = isSectionShown(sectionVisibility, `mand-sec-${sec.slug}`)
+      ? renderRichAndLegacySection({
+          title: sec.title,
+          richContent: sec.richContent,
+          overrideLegacyHtml: sec.overrideLegacyHtml,
+          bodyHtml: sec.bodyHtml,
+          files: sec.mandatoryFiles || [],
+        })
+      : ''
     return wrapTwoColumn({
       leftHtml,
       leftClass: 'depart-l admission',

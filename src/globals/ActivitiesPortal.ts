@@ -3,6 +3,7 @@ import {
   livePageBarField,
   pdfUploadField,
   richAndLegacyCollapsible,
+  richParagraphAdminComponents,
   smartRowAdmin,
 } from '@/lib/adminFieldHelpers'
 import {
@@ -30,6 +31,7 @@ export const ActivitiesPortal: GlobalConfig = {
       name: 'overviewIntro',
       type: 'textarea',
       validate: validateTextareaField('Overview Intro', { maxLen: 2000 }),
+      admin: { components: richParagraphAdminComponents },
       defaultValue:
         'Sri Sankara Arts and Science College (Autonomous) offers a vibrant range of co-curricular, extra-curricular, social outreach, and career readiness cells to support holistic student development.',
     },
@@ -46,13 +48,13 @@ export const ActivitiesPortal: GlobalConfig = {
             { name: 'slug', type: 'text', required: true, validate: validateSitePath('Section Slug'), admin: { width: '45%' } },
           ],
         },
-        { name: 'summary', type: 'textarea', label: 'Opening Summary Paragraph', validate: validateTextareaField('Summary', { maxLen: 2500 }) },
+        { name: 'summary', type: 'textarea', label: 'Opening Summary Paragraph', validate: validateTextareaField('Summary', { maxLen: 2500 }), admin: { components: richParagraphAdminComponents } },
         {
           name: 'activityBullets',
           type: 'array',
           label: 'Key Highlights / Bullet Points',
           admin: smartRowAdmin,
-          fields: [{ name: 'text', type: 'textarea', required: true, validate: validateTextareaField('Bullet Text', { required: true, maxLen: 1000 }) }],
+          fields: [{ name: 'text', type: 'textarea', required: true, validate: validateTextareaField('Bullet Text', { required: true, maxLen: 1000 }), admin: { components: richParagraphAdminComponents } }],
         },
         {
           name: 'activityFiles',

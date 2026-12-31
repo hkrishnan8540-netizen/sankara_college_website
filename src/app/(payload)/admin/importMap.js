@@ -1,5 +1,6 @@
 import { DocumentLiveBar as DocumentLiveBar_1a4b5edee111018a76f6e4ed7e8304eb } from '@/components/admin/DocumentLiveBar'
 import { ImageUploadField as ImageUploadField_2f76223493317a4deabc2be214a877b2 } from '@/components/admin/ImageUploadField'
+import { RichParagraphEditorField as RichParagraphEditorField_670b339b478e304929ed873b5fbd857b } from '@/components/admin/RichParagraphEditor'
 import { SmartRowLabel as SmartRowLabel_b1c0778746dc3c043e8d599042ac3985 } from '@/components/admin/ArrayRowLabels'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -33,8 +34,8 @@ import { QuickAddCircularBar as QuickAddCircularBar_bc6743a0fe7c49ccbe0f6f6cd744
 import { RowCircularPickerField as RowCircularPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
 import { QuickAddAnnouncementBar as QuickAddAnnouncementBar_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
 import { RowAnnouncementPickerField as RowAnnouncementPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9 } from '@/components/admin/HomepagePickers'
-import { ColorValuesChartField as ColorValuesChartField_d2f82273ac106887c6be337bbede6a09 } from '@/components/admin/ColorValuesChartField'
 import { WebsiteDesignPreviewField as WebsiteDesignPreviewField_63c2b601f09fa73f8f860f0f8f208176 } from '@/components/admin/WebsiteDesignPreviewField'
+import { ColorValuesChartField as ColorValuesChartField_d2f82273ac106887c6be337bbede6a09 } from '@/components/admin/ColorValuesChartField'
 import { ColorPickerField as ColorPickerField_d572ded1c017fe858839e8cdc754e090 } from '@/components/admin/ColorPickerField'
 import { AdminNav as AdminNav_2623bc737c612ce9420322f2210a7f19 } from '@/components/admin/AdminNav'
 import { AdminIcon as AdminIcon_cf05759dc79b7737cf5272e2ef70392b } from '@/components/admin/AdminGraphics'
@@ -48,6 +49,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 export const importMap = {
   "@/components/admin/DocumentLiveBar#DocumentLiveBar": DocumentLiveBar_1a4b5edee111018a76f6e4ed7e8304eb,
   "@/components/admin/ImageUploadField#ImageUploadField": ImageUploadField_2f76223493317a4deabc2be214a877b2,
+  "@/components/admin/RichParagraphEditor#RichParagraphEditorField": RichParagraphEditorField_670b339b478e304929ed873b5fbd857b,
   "@/components/admin/ArrayRowLabels#SmartRowLabel": SmartRowLabel_b1c0778746dc3c043e8d599042ac3985,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -81,8 +83,8 @@ export const importMap = {
   "@/components/admin/HomepagePickers#RowCircularPickerField": RowCircularPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
   "@/components/admin/HomepagePickers#QuickAddAnnouncementBar": QuickAddAnnouncementBar_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
   "@/components/admin/HomepagePickers#RowAnnouncementPickerField": RowAnnouncementPickerField_bc6743a0fe7c49ccbe0f6f6cd7441dd9,
-  "@/components/admin/ColorValuesChartField#ColorValuesChartField": ColorValuesChartField_d2f82273ac106887c6be337bbede6a09,
   "@/components/admin/WebsiteDesignPreviewField#WebsiteDesignPreviewField": WebsiteDesignPreviewField_63c2b601f09fa73f8f860f0f8f208176,
+  "@/components/admin/ColorValuesChartField#ColorValuesChartField": ColorValuesChartField_d2f82273ac106887c6be337bbede6a09,
   "@/components/admin/ColorPickerField#ColorPickerField": ColorPickerField_d572ded1c017fe858839e8cdc754e090,
   "@/components/admin/AdminNav#AdminNav": AdminNav_2623bc737c612ce9420322f2210a7f19,
   "@/components/admin/AdminGraphics#AdminIcon": AdminIcon_cf05759dc79b7737cf5272e2ef70392b,

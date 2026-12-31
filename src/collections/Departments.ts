@@ -6,6 +6,7 @@ import {
   livePageBarField,
   pdfUploadField,
   richAndLegacyCollapsible,
+  richParagraphAdminComponents,
   smartRowAdmin,
 } from '@/lib/adminFieldHelpers'
 import {
@@ -125,6 +126,7 @@ export const Departments: CollectionConfig = {
               type: 'textarea',
               label: 'Short Card Summary (Shown on /departments grid)',
               validate: validateTextareaField('Short Card Summary', { maxLen: 1200 }),
+              admin: { components: richParagraphAdminComponents },
             },
           ],
         },
@@ -140,6 +142,7 @@ export const Departments: CollectionConfig = {
               name: 'aboutIntroParagraph',
               type: 'textarea',
               label: 'Opening Paragraph',
+              admin: { components: richParagraphAdminComponents },
             },
             {
               type: 'row',
@@ -162,22 +165,34 @@ export const Departments: CollectionConfig = {
               type: 'array',
               label: 'Paragraphs Alongside Feature Photo',
               admin: smartRowAdmin,
-              fields: [{ name: 'text', type: 'textarea', required: true }],
+              fields: [{ name: 'text', type: 'textarea', required: true, admin: { components: richParagraphAdminComponents } }],
             },
             {
               name: 'aboutHighlights',
               type: 'array',
               label: 'Highlights Bullet Points',
               admin: smartRowAdmin,
-              fields: [{ name: 'text', type: 'textarea', required: true }],
+              fields: [{ name: 'text', type: 'textarea', required: true, admin: { components: richParagraphAdminComponents } }],
+            },
+            {
+              name: 'aboutExtraHtml',
+              type: 'textarea',
+              maxLength: 2000000,
+              label: 'Department Details (Mission, Vision, Chronology, Programmes, Achievements & Plans)',
+              admin: {
+                rows: 12,
+                components: richParagraphAdminComponents,
+                description:
+                  'Edit Mission, Vision, Chronology of events, Programmes, Achievements, and Future Plans using the visual text editor.',
+              },
             },
             {
               type: 'collapsible',
-              label: 'Additional Content (Rich Text & Legacy HTML)',
+              label: 'Additional Content (Optional Rich Text & Legacy Full HTML Snapshot)',
               admin: {
                 initCollapsed: true,
                 description:
-                  'Expand to add formatted Rich Text sections or inspect legacy extra tables/HTML.',
+                  'Expand only if you want extra Lexical content blocks or to inspect the original legacy HTML snapshot.',
               },
               fields: [
                 {
@@ -186,15 +201,6 @@ export const Departments: CollectionConfig = {
                   label: 'Additional Visual Rich Text Content (Optional)',
                 },
                 legacyHtmlCollapsible([
-                  {
-                    name: 'aboutExtraHtml',
-                    type: 'textarea',
-                    maxLength: 2000000,
-                    admin: {
-                      rows: 6,
-                      description: 'Optional extra tables/blocks rendered below About highlights.',
-                    },
-                  },
                   {
                     name: 'aboutHtml',
                     type: 'textarea',

@@ -5,6 +5,11 @@ import { resolveMediaUrl } from '@/lib/mediaUrl'
 import { HeroSlider } from '@/components/HeroSlider'
 import { LatestNewsCarousel } from '@/components/LatestNewsCarousel'
 import { CircularAnnouncementSplit } from '@/components/CircularAnnouncementSplit'
+import {
+  normalizePageLayoutConfig,
+  renderCustomSectionHtml,
+} from '@/lib/pageLayoutConfig'
+import { renderFormattedTextHtml } from '@/lib/richTextHtml'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,28 +24,53 @@ export default async function HomePage() {
   const welcomeImageSrc = resolveMediaUrl(homepage?.welcomeBgImage)
   const highlightImageSrc = resolveMediaUrl(homepage?.highlightImage)
 
-  const showHeroSlider = websiteDesign?.showHeroSlider !== false
-  const showPortalButtons = websiteDesign?.showPortalButtons !== false
-  const showQuickAccess = websiteDesign?.showQuickAccess !== false
-  const showWelcomeSection = websiteDesign?.showWelcomeSection !== false
-  const showHighlightBox = websiteDesign?.showHighlightBox !== false
-  const showLatestNews = websiteDesign?.showLatestNews !== false
-  const showCampusShowcase = websiteDesign?.showCampusShowcase !== false
-  const showCircularsSplit = websiteDesign?.showCircularsSplit !== false
+  const layoutConfig = normalizePageLayoutConfig(websiteDesign?.pageLayoutConfig)
+  const vis = layoutConfig.sectionVisibility
+
+  const showHeroSlider =
+    vis['home-hero'] !== undefined ? vis['home-hero'] !== false : websiteDesign?.showHeroSlider !== false
+  const showPortalButtons =
+    vis['home-portals'] !== undefined
+      ? vis['home-portals'] !== false
+      : websiteDesign?.showPortalButtons !== false
+  const showQuickAccess =
+    vis['home-quick'] !== undefined
+      ? vis['home-quick'] !== false
+      : websiteDesign?.showQuickAccess !== false
+  const showWelcomeSection =
+    vis['home-welcome'] !== undefined
+      ? vis['home-welcome'] !== false
+      : websiteDesign?.showWelcomeSection !== false
+  const showHighlightBox =
+    vis['home-highlight'] !== undefined
+      ? vis['home-highlight'] !== false
+      : websiteDesign?.showHighlightBox !== false
+  const showLatestNews =
+    vis['home-news'] !== undefined
+      ? vis['home-news'] !== false
+      : websiteDesign?.showLatestNews !== false
+  const showCampusShowcase =
+    vis['home-campus'] !== undefined
+      ? vis['home-campus'] !== false
+      : websiteDesign?.showCampusShowcase !== false
+  const showCircularsSplit =
+    vis['home-notices'] !== undefined
+      ? vis['home-notices'] !== false
+      : websiteDesign?.showCircularsSplit !== false
   const orderPreset = websiteDesign?.homeSectionOrder || 'default'
 
   const sectionsMap: Record<string, React.ReactNode> = {
-    hero: showHeroSlider ? (
+    'home-hero': showHeroSlider ? (
       <HeroSlider
-        key="hero"
+        key="home-hero"
         slides={heroSlides}
         portalButtons={portalButtons}
         showPortalButtons={showPortalButtons}
       />
     ) : null,
 
-    quickAccess: showQuickAccess ? (
-      <div key="quickAccess" className="facility-hm">
+    'home-quick': showQuickAccess ? (
+      <div key="home-quick" className="facility-hm">
         <div className="row">
           <ul>
             {quickAccessCards.map((card, idx) => {
@@ -50,7 +80,7 @@ export default async function HomePage() {
                   <Link href={card.href}>
                     {iconSrc && <img src={iconSrc} alt={card.title} />}
                     <div className="fac-txt">
-                      <h3>{card.title}</h3>
+                      <div className="fac-title">{card.title}</div>
                       <span>{card.linkLabel || 'Read More'}</span>
                     </div>
                   </Link>
@@ -62,8 +92,8 @@ export default async function HomePage() {
       </div>
     ) : null,
 
-    welcome: showWelcomeSection ? (
-      <div key="welcome" className="welcome-pad">
+    'home-welcome': showWelcomeSection ? (
+      <div key="home-welcome" className="welcome-pad">
         <div className="fullwid">
           <div className="wel-lft" style={!showHighlightBox ? { width: '100%' } : undefined}>
             {welcomeImageSrc && <img src={welcomeImageSrc} alt="Sri Sankara Arts and Science College Welcome" />}
@@ -72,7 +102,12 @@ export default async function HomePage() {
                 <span>{homepage?.welcomePrefix || 'Welcome to'}</span>
                 {homepage?.welcomeHeading || 'Sankara College'}
               </h1>
-              <p>{homepage?.welcomeDescription}</p>
+              <div
+                className="cms-rich-paragraph"
+                dangerouslySetInnerHTML={{
+                  __html: renderFormattedTextHtml(homepage?.welcomeDescription),
+                }}
+              />
               <p>
                 <Link href={homepage?.welcomeCtaHref || '/about-us/history'}>
                   {homepage?.welcomeCtaLabel || 'View More'}
@@ -96,16 +131,16 @@ export default async function HomePage() {
       </div>
     ) : null,
 
-    latestNews: showLatestNews ? (
+    'home-news': showLatestNews ? (
       <LatestNewsCarousel
-        key="latestNews"
+        key="home-news"
         heading={homepage?.latestNewsHeading || 'Latest News & Events'}
         items={featuredNews}
       />
     ) : null,
 
-    campus: showCampusShowcase ? (
-      <div key="campus" className="campus">
+    'home-campus': showCampusShowcase ? (
+      <div key="home-campus" className="campus">
         <div className="fullwid">
           <ul>
             {campusCards.map((card, idx) => (
@@ -133,9 +168,9 @@ export default async function HomePage() {
       </div>
     ) : null,
 
-    circulars: showCircularsSplit ? (
+    'home-notices': showCircularsSplit ? (
       <CircularAnnouncementSplit
-        key="circulars"
+        key="home-notices"
         circularHeading={homepage?.circularHeading || 'Circular'}
         announcementHeading={homepage?.announcementHeading || 'Announcement'}
         circulars={circularItems}
@@ -144,12 +179,39 @@ export default async function HomePage() {
     ) : null,
   }
 
-  const orderedKeys =
+  // Register custom sections added to Home Page via Dashboard "+ Add Section"
+  const customHomeSections = (layoutConfig.customSections['home-main'] || []).filter(
+    (cs) => cs.enabled !== false && vis[cs.id] !== false,
+  )
+  for (const cs of customHomeSections) {
+    sectionsMap[cs.id] = (
+      <div
+        key={cs.id}
+        className="sankara-home-custom-wrap"
+        dangerouslySetInnerHTML={{
+          __html: `<div class="row">${renderCustomSectionHtml(cs)}</div>`,
+        }}
+      />
+    )
+  }
+
+  const presetKeys =
     orderPreset === 'news-first'
-      ? ['hero', 'quickAccess', 'latestNews', 'circulars', 'welcome', 'campus']
+      ? ['home-hero', 'home-quick', 'home-news', 'home-notices', 'home-welcome', 'home-campus']
       : orderPreset === 'welcome-first'
-        ? ['hero', 'welcome', 'quickAccess', 'latestNews', 'campus', 'circulars']
-        : ['hero', 'quickAccess', 'welcome', 'latestNews', 'campus', 'circulars']
+        ? ['home-hero', 'home-welcome', 'home-quick', 'home-news', 'home-campus', 'home-notices']
+        : ['home-hero', 'home-quick', 'home-welcome', 'home-news', 'home-campus', 'home-notices']
+
+  const allDefaultKeys = [...presetKeys, ...customHomeSections.map((cs) => cs.id)]
+  const savedHomeOrder = layoutConfig.sectionOrder['home-main'] || []
+
+  const orderedKeys =
+    savedHomeOrder.length > 0
+      ? [
+          ...savedHomeOrder.filter((k) => k in sectionsMap),
+          ...allDefaultKeys.filter((k) => !savedHomeOrder.includes(k)),
+        ]
+      : allDefaultKeys
 
   return (
     <div id="primary" className="content-area">

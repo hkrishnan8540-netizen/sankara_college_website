@@ -3,8 +3,9 @@ import '@payloadcms/next/css'
 import type { ServerFunctionClient } from 'payload'
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts'
 import Script from 'next/script'
-import React from 'react'
+import React, { Suspense } from 'react'
 
+import { GlobalAdminLoader } from '@/components/admin/GlobalAdminLoader'
 import { importMap } from './admin/importMap.js'
 import './custom.scss'
 
@@ -30,6 +31,9 @@ const Layout = ({ children }: Args) => (
       strategy="beforeInteractive"
       dangerouslySetInnerHTML={{ __html: EXTENSION_CLEANUP_SCRIPT }}
     />
+    <Suspense fallback={null}>
+      <GlobalAdminLoader />
+    </Suspense>
     {children}
   </RootLayout>
 )

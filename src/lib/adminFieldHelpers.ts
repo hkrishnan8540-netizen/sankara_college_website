@@ -51,6 +51,10 @@ export function livePageBarField(name = 'livePageBar'): Field {
   }
 }
 
+export const richParagraphAdminComponents = {
+  Field: '@/components/admin/RichParagraphEditor#RichParagraphEditorField',
+}
+
 export function pdfUploadField(
   name = 'pdfFile',
   label = 'Upload PDF / File',

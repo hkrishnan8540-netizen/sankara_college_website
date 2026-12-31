@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import type { GlobalConfig } from 'payload'
 import { DESIGN_COLOR_PRESETS } from '../lib/designTheme'
 import { livePageBarField } from '../lib/adminFieldHelpers'
@@ -57,12 +58,52 @@ export const WebsiteDesign: GlobalConfig = {
             headingColor: p.headingColor,
           }
         }
+        // If user edited any individual color directly while preset stayed non-custom, auto-mark as custom
+        const colorKeys = [
+          'primaryColor',
+          'headerBgColor',
+          'secondaryColor',
+          'iconColor',
+          'accentColor',
+          'highlightTextColor',
+          'pageBgColor',
+          'sectionAltBgColor',
+          'textColor',
+          'headingColor',
+        ] as const
+        const editedIndividualColor = colorKeys.some((k) => {
+          const nextVal = (data as Record<string, unknown> | undefined)?.[k]
+          const prevVal = (originalDoc as Record<string, unknown> | undefined)?.[k]
+          return typeof nextVal === 'string' && typeof prevVal === 'string' && nextVal.toLowerCase() !== prevVal.toLowerCase()
+        })
+        if (editedIndividualColor && nextPreset !== 'custom' && nextPreset === prevPreset) {
+          return { ...data, colorPreset: 'custom' }
+        }
         return data
+      },
+    ],
+    afterChange: [
+      ({ doc }) => {
+        try {
+          revalidatePath('/', 'layout')
+        } catch {
+          // Ignore revalidation errors outside Next.js request context
+        }
+        return doc
       },
     ],
   },
   fields: [
     livePageBarField(),
+    {
+      name: 'websitePreview',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/admin/WebsiteDesignPreviewField#WebsiteDesignPreviewField',
+        },
+      },
+    },
     {
       type: 'tabs',
       tabs: [
@@ -94,15 +135,6 @@ export const WebsiteDesign: GlobalConfig = {
               admin: {
                 components: {
                   Field: '@/components/admin/ColorValuesChartField#ColorValuesChartField',
-                },
-              },
-            },
-            {
-              name: 'websitePreview',
-              type: 'ui',
-              admin: {
-                components: {
-                  Field: '@/components/admin/WebsiteDesignPreviewField#WebsiteDesignPreviewField',
                 },
               },
             },
@@ -489,6 +521,13 @@ export const WebsiteDesign: GlobalConfig = {
           ],
         },
       ],
+    },
+    {
+      name: 'pageLayoutConfig',
+      type: 'json',
+      admin: {
+        hidden: true,
+      },
     },
   ],
 }

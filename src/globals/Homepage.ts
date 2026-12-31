@@ -1,5 +1,11 @@
 import type { GlobalConfig } from 'payload'
-import { imageUploadField, livePageBarField, pdfUploadField, smartRowAdmin } from '@/lib/adminFieldHelpers'
+import {
+  imageUploadField,
+  livePageBarField,
+  pdfUploadField,
+  richParagraphAdminComponents,
+  smartRowAdmin,
+} from '@/lib/adminFieldHelpers'
 import {
   validateBadgeCode,
   validateLinkHref,
@@ -100,6 +106,9 @@ export const Homepage: GlobalConfig = {
               name: 'welcomeDescription',
               type: 'textarea',
               validate: validateTextareaField('Welcome Description', { maxLen: 2000 }),
+              admin: {
+                components: richParagraphAdminComponents,
+              },
               defaultValue:
                 'Kancheepuram, one of the Seven Mokshapuris has been blessed by the great Ascetic Preceptor Lord Sankara, in the guise of Sri Sankara Baghavdapada who had established the Sarvgna Peeta to foster Sanadhana Dharma.',
             },
@@ -198,7 +207,7 @@ export const Homepage: GlobalConfig = {
                   validate: validateLinkHref('News Target Link'),
                 },
                 pdfUploadField('pdfFile', 'Or Attach PDF Document'),
-                { name: 'summary', type: 'textarea', label: 'Short Summary (Optional)', validate: validateTextareaField('Summary', { maxLen: 1500 }) },
+                { name: 'summary', type: 'textarea', label: 'Short Summary (Optional)', validate: validateTextareaField('Summary', { maxLen: 1500 }), admin: { components: richParagraphAdminComponents } },
               ],
             },
           ],
@@ -281,7 +290,7 @@ export const Homepage: GlobalConfig = {
                     { name: 'showOnHome', type: 'checkbox', label: 'Show on Home', defaultValue: true, admin: { width: '20%' } },
                   ],
                 },
-                { name: 'excerpt', type: 'textarea', label: 'Short Excerpt', validate: validateTextareaField('Circular Excerpt', { maxLen: 1500 }) },
+                { name: 'excerpt', type: 'textarea', label: 'Short Excerpt', validate: validateTextareaField('Circular Excerpt', { maxLen: 1500 }), admin: { components: richParagraphAdminComponents } },
                 imageUploadField({
                   name: 'image',
                   label: 'Circular Thumbnail Photo (Optional)',

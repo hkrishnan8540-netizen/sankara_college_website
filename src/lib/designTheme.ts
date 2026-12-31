@@ -239,6 +239,7 @@ export interface WebsiteDesignDoc {
   showCampusShowcase?: boolean | null
   showCircularsSplit?: boolean | null
   customCss?: string | null
+  pageLayoutConfig?: unknown
 }
 
 /**
@@ -307,7 +308,7 @@ body :is(p, li, a, span, td, th, label, input, textarea, select, button, blockqu
   if (headingCol.toLowerCase() !== c.headingColor || headingFont !== 'roboto_slabregular') {
     const quotedHeadFont = headingFont.includes(',') ? headingFont : `'${headingFont}', serif`
     rules.push(
-      `h1, h2, h3, h4, .latest-news h1, .cir-lft h2, .cir-rht h2, .first-col h3 { color: ${headingCol}; font-family: ${quotedHeadFont}; }`,
+      `h1, h2, h3, h4, .latest-news h1, .latest-news h2, .cir-lft h2, .cir-rht h2, .first-col h3 { color: ${headingCol}; font-family: ${quotedHeadFont}; }`,
     )
   }
 

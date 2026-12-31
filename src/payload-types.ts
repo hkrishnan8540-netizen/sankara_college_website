@@ -191,6 +191,10 @@ export interface Department {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Edit Mission, Vision, Chronology of events, Programmes, Achievements, and Future Plans using the visual text editor.
+   */
+  aboutExtraHtml?: string | null;
   aboutRichContent?: {
     root: {
       type: string;
@@ -206,10 +210,6 @@ export interface Department {
     };
     [k: string]: unknown;
   } | null;
-  /**
-   * Optional extra tables/blocks rendered below About highlights.
-   */
-  aboutExtraHtml?: string | null;
   /**
    * Legacy full HTML snapshot (used only if structured fields above are empty).
    */
@@ -400,6 +400,11 @@ export interface Page {
    * Check to build this page cleanly from the Visual Rich Text editor, intro paragraphs, bullet boxes, and PDF download accordions below.
    */
   useStructuredContent?: boolean | null;
+  showPageHeading?: boolean | null;
+  showRichContent?: boolean | null;
+  showIntroParagraphs?: boolean | null;
+  showBulletGroups?: boolean | null;
+  showDownloadAccordions?: boolean | null;
   /**
    * Add formatted paragraphs, headings, lists, links & photos cleanly inside the main page column.
    */
@@ -458,6 +463,21 @@ export interface Page {
               id?: string | null;
             }[]
           | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Click "+ Add Section" to create extra sections on this page. Use the drag handle to reorder and the checkbox to show/hide each section.
+   */
+  customSections?:
+    | {
+        title: string;
+        style?: ('standard' | 'grey-box' | 'highlight-card' | 'cta-banner') | null;
+        enabled?: boolean | null;
+        body?: string | null;
+        image?: (number | null) | Media;
+        ctaLabel?: string | null;
+        ctaHref?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -815,8 +835,8 @@ export interface DepartmentsSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
-  aboutRichContent?: T;
   aboutExtraHtml?: T;
+  aboutRichContent?: T;
   aboutHtml?: T;
   staffMembers?:
     | T
@@ -918,6 +938,11 @@ export interface PagesSelect<T extends boolean = true> {
   path?: T;
   section?: T;
   useStructuredContent?: T;
+  showPageHeading?: T;
+  showRichContent?: T;
+  showIntroParagraphs?: T;
+  showBulletGroups?: T;
+  showDownloadAccordions?: T;
   richContent?: T;
   pageHeading?: T;
   introParagraphs?:
@@ -954,6 +979,18 @@ export interface PagesSelect<T extends boolean = true> {
               pdfUrl?: T;
               id?: T;
             };
+        id?: T;
+      };
+  customSections?:
+    | T
+    | {
+        title?: T;
+        style?: T;
+        enabled?: T;
+        body?: T;
+        image?: T;
+        ctaLabel?: T;
+        ctaHref?: T;
         id?: T;
       };
   contentHtml?: T;
@@ -1301,6 +1338,9 @@ export interface SiteSetting {
     | {
         platform: string;
         icon: number | Media;
+        /**
+         * Enter the full social profile URL to display this icon.
+         */
         href?: string | null;
         id?: string | null;
       }[]
@@ -2237,6 +2277,15 @@ export interface WebsiteDesign {
    * Example: .logo-pad { border-bottom: 3px solid #fccb84; }
    */
   customCss?: string | null;
+  pageLayoutConfig?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2975,6 +3024,7 @@ export interface WebsiteDesignSelect<T extends boolean = true> {
   showCampusShowcase?: T;
   showCircularsSplit?: T;
   customCss?: T;
+  pageLayoutConfig?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
